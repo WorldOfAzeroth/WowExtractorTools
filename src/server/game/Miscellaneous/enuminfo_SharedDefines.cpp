@@ -1427,7 +1427,7 @@ TC_API_EXPORT EnumText EnumUtils<SpellAttr9>::ToString(SpellAttr9 value)
         case SPELL_ATTR9_UNK10: return { "SPELL_ATTR9_UNK10", "Unknown attribute 10@Attr9", "" };
         case SPELL_ATTR9_UNK11: return { "SPELL_ATTR9_UNK11", "Unknown attribute 11@Attr9", "" };
         case SPELL_ATTR9_UNK12: return { "SPELL_ATTR9_UNK12", "Unknown attribute 12@Attr9", "" };
-        case SPELL_ATTR9_SLAM: return { "SPELL_ATTR9_SLAM", "Haste Affects Melee Ability Casttime", "" };
+        case SPELL_ATTR9_HASTE_AFFECTS_MELEE_ABILITY_CASTTIME: return { "SPELL_ATTR9_HASTE_AFFECTS_MELEE_ABILITY_CASTTIME", "Haste Affects Melee Ability Casttime", "" };
         case SPELL_ATTR9_USABLE_IN_RATED_BATTLEGROUNDS: return { "SPELL_ATTR9_USABLE_IN_RATED_BATTLEGROUNDS", "Ignore Default Rated Battleground Restrictions", "" };
         case SPELL_ATTR9_UNK15: return { "SPELL_ATTR9_UNK15", "Unknown attribute 15@Attr9", "" };
         case SPELL_ATTR9_UNK16: return { "SPELL_ATTR9_UNK16", "Unknown attribute 16@Attr9", "" };
@@ -1471,7 +1471,7 @@ TC_API_EXPORT SpellAttr9 EnumUtils<SpellAttr9>::FromIndex(size_t index)
         case 10: return SPELL_ATTR9_UNK10;
         case 11: return SPELL_ATTR9_UNK11;
         case 12: return SPELL_ATTR9_UNK12;
-        case 13: return SPELL_ATTR9_SLAM;
+        case 13: return SPELL_ATTR9_HASTE_AFFECTS_MELEE_ABILITY_CASTTIME;
         case 14: return SPELL_ATTR9_USABLE_IN_RATED_BATTLEGROUNDS;
         case 15: return SPELL_ATTR9_UNK15;
         case 16: return SPELL_ATTR9_UNK16;
@@ -1512,7 +1512,7 @@ TC_API_EXPORT size_t EnumUtils<SpellAttr9>::ToIndex(SpellAttr9 value)
         case SPELL_ATTR9_UNK10: return 10;
         case SPELL_ATTR9_UNK11: return 11;
         case SPELL_ATTR9_UNK12: return 12;
-        case SPELL_ATTR9_SLAM: return 13;
+        case SPELL_ATTR9_HASTE_AFFECTS_MELEE_ABILITY_CASTTIME: return 13;
         case SPELL_ATTR9_USABLE_IN_RATED_BATTLEGROUNDS: return 14;
         case SPELL_ATTR9_UNK15: return 15;
         case SPELL_ATTR9_UNK16: return 16;

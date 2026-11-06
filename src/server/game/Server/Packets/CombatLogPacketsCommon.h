@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef CombatLogPacketsCommon_h__
-#define CombatLogPacketsCommon_h__
+#ifndef TRINITYCORE_COMBAT_LOG_PACKETS_COMMON_H
+#define TRINITYCORE_COMBAT_LOG_PACKETS_COMMON_H
 
 #include "Packet.h"
 
@@ -128,4 +128,4 @@ namespace WorldPackets
 ByteBuffer& operator<<(ByteBuffer& data, WorldPackets::Spells::SpellCastLogData const& spellCastLogData);
 ByteBuffer& operator<<(ByteBuffer& data, WorldPackets::Spells::SandboxScalingData const& sandboxScalingData);
 
-#endif // CombatLogPacketsCommon_h__
+#endif // TRINITYCORE_COMBAT_LOG_PACKETS_COMMON_H

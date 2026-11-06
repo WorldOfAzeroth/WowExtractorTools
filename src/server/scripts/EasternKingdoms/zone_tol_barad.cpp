@@ -70,11 +70,8 @@ struct npc_tb_spirit_guide : public ScriptedAI
                 return true;
         }
 
-        if (WorldSafeLocsEntry const* safeLoc = sDB2Manager.GetWorldSafeLoc(areaId))
-        {
-            WorldLocation loc(safeLoc->MapID, safeLoc->GetPositionX(), safeLoc->GetPositionY(), safeLoc->GetPositionZ(), safeLoc->GetOrientation());
-            player->TeleportTo(loc);
-        }
+        if (WorldSafeLocsEntry const* safeLoc = sObjectMgr->GetWorldSafeLoc(areaId))
+            player->TeleportTo(safeLoc->Loc);
 
         return false;
     }

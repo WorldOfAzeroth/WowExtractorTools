@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2008-2018 TrinityCore <https://www.trinitycore.org/>
+ * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -285,16 +285,23 @@ void WorldPackets::Movement::CommonMovement::WriteCreateObjectSplineDataBlock(::
     if (!moveSpline.isCyclic())                                                 // Destination
         dest = moveSpline.FinalDestination();
     else
-        dest = G3D::Vector3::zero();
+    {
+        ::Movement::MoveSpline::MySpline const& spline = moveSpline._Spline();
+        if (spline.getPointCount() <= 1)
+            dest = G3D::Vector3::zero();
+        else
+            dest = spline.getPoint(spline.last() - 1);
+    }
 
     data << dest.x << dest.y << dest.z;
 
-    bool hasSplineMove = data.WriteBit(!moveSpline.Finalized() && !moveSpline.splineIsFacingOnly);
+    bool hasSplineMove = !moveSpline.Finalized() && !moveSpline.splineIsFacingOnly;
+    data << Bits<1>(hasSplineMove);
     data.FlushBits();
 
     if (hasSplineMove)                                                          // MovementSplineMove
     {
-        data << uint32(moveSpline.splineflags.raw());                           // SplineFlags
+        data << uint32(moveSpline.splineflags.Raw.AsUnderlyingType());          // SplineFlags
         data << int32(moveSpline.timePassed());                                 // Elapsed
         data << uint32(moveSpline.Duration());                                  // Duration
         data << float(1.0f);                                                    // DurationModifier

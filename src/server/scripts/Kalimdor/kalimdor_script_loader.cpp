@@ -63,6 +63,11 @@ void AddSC_instance_dire_maul();
 // Dragon Soul
 void AddSC_instance_dragon_soul();
 // Ragefire Chasm
+void AddSC_boss_adarogg();
+void AddSC_boss_dark_shaman_koranthal();
+void AddSC_boss_slagmaw();
+void AddSC_boss_lava_guard_gordoth();
+void AddSC_ragefire_chasm();
 void AddSC_instance_ragefire_chasm();
 // Maraudon
 void AddSC_boss_celebras_the_cursed();
@@ -91,6 +96,7 @@ void AddSC_boss_buru();
 void AddSC_boss_ayamiss();
 void AddSC_boss_ossirian();
 void AddSC_instance_ruins_of_ahnqiraj();
+void AddSC_ruins_of_ahnqiraj();
 // Temple of ahn'qiraj
 void AddSC_boss_cthun();
 void AddSC_boss_viscidus();
@@ -103,6 +109,7 @@ void AddSC_boss_twinemperors();
 void AddSC_boss_ouro();
 void AddSC_npc_anubisath_sentinel();
 void AddSC_instance_temple_of_ahnqiraj();
+void AddSC_temple_of_ahnqiraj();
 // Throne of the Four Winds
 void AddSC_instance_throne_of_the_four_winds();
 // The Lost City of the Tol'vir
@@ -204,6 +211,11 @@ void AddKalimdorScripts()
     // Dragon Soul
     AddSC_instance_dragon_soul();
     // Ragefire Chasm
+    AddSC_boss_adarogg();
+    AddSC_boss_dark_shaman_koranthal();
+    AddSC_boss_slagmaw();
+    AddSC_boss_lava_guard_gordoth();
+    AddSC_ragefire_chasm();
     AddSC_instance_ragefire_chasm();
     //Maraudon
     AddSC_boss_celebras_the_cursed();
@@ -232,6 +244,7 @@ void AddKalimdorScripts()
     AddSC_boss_ayamiss();
     AddSC_boss_ossirian();
     AddSC_instance_ruins_of_ahnqiraj();
+    AddSC_ruins_of_ahnqiraj();
     // Temple of ahn'qiraj
     AddSC_boss_cthun();
     AddSC_boss_viscidus();
@@ -244,6 +257,7 @@ void AddKalimdorScripts()
     AddSC_boss_ouro();
     AddSC_npc_anubisath_sentinel();
     AddSC_instance_temple_of_ahnqiraj();
+    AddSC_temple_of_ahnqiraj();
     // Throne of the Four Winds
     AddSC_instance_throne_of_the_four_winds();
     // The Lost City of the Tol'vir

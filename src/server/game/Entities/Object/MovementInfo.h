@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef MovementInfo_h__
-#define MovementInfo_h__
+#ifndef TRINITYCORE_MOVEMENT_INFO_H
+#define TRINITYCORE_MOVEMENT_INFO_H
 
 #include "ObjectGuid.h"
 #include "Position.h"
@@ -28,7 +28,7 @@ struct MovementInfo
     uint32 flags;
     uint32 flags2;
     Position pos;
-    uint32 time;
+    uint32 time = 0;
 
     // transport
     struct TransportInfo
@@ -45,14 +45,14 @@ struct MovementInfo
 
         ObjectGuid guid;
         Position pos;
-        int8 seat;
-        uint32 time;
-        uint32 prevTime;
-        uint32 vehicleId;
+        int8 seat = -1;
+        uint32 time = 0;
+        uint32 prevTime = 0;
+        uint32 vehicleId = 0;
     } transport;
 
     // swimming/flying
-    float pitch;
+    float pitch = 0.0f;
 
     // jumping
     struct JumpInfo
@@ -63,22 +63,17 @@ struct MovementInfo
             zspeed = sinAngle = cosAngle = xyspeed = 0.0f;
         }
 
-        uint32 fallTime;
+        uint32 fallTime = 0;
 
-        float zspeed, sinAngle, cosAngle, xyspeed;
+        float zspeed = 0.0f;
+        float sinAngle = 0.0f;
+        float cosAngle = 0.0f;
+        float xyspeed = 0.0f;
 
     } jump;
 
-    // spline
-    float stepUpStartElevation;
+    float stepUpStartElevation = 0.0f;
 
-    MovementInfo() :
-            flags(0), flags2(0), time(0), pitch(0.0f), stepUpStartElevation(0.0f)
-    {
-        pos.Relocate(0.0f, 0.0f, 0.0f, 0.0f);
-        transport.Reset();
-        jump.Reset();
-    }
 
     uint32 GetMovementFlags() const { return flags; }
     void SetMovementFlags(uint32 flag) { flags = flag; }
@@ -122,7 +117,7 @@ struct MovementForce
     uint32 TransportID = 0;
     float Magnitude = 0.0f;
     MovementForceType Type = MovementForceType::SingleDirectional;
-    int32 Unused910 = 0;
+    int32 MovementForceID = 0;
 };
 
 class MovementForces
@@ -170,4 +165,4 @@ private:
     float _modMagnitude = 1.0f;
 };
 
-#endif // MovementInfo_h__
+#endif // TRINITYCORE_MOVEMENT_INFO_H

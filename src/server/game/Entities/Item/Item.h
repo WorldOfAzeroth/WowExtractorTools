@@ -184,7 +184,7 @@ class TC_GAME_API Item : public Object
         void SetGiftCreator(ObjectGuid guid) { SetGuidValue(ITEM_FIELD_GIFTCREATOR, guid); }
         Player* GetOwner() const;
 
-        void SetExpiration(uint32 expiration) { SetUInt32Value(ITEM_FIELD_DURABILITY, expiration); }
+        void SetExpiration(uint32 expiration) { SetUInt32Value(ITEM_FIELD_DURATION, expiration); }
 
         ItemBondingType GetBonding() const { return _bonusData.Bonding; }
         void SetBinding(bool val)
@@ -197,7 +197,7 @@ class TC_GAME_API Item : public Object
         bool HasItemFlag(ItemFieldFlags flag) const { return HasFlag(ITEM_FIELD_FLAGS, flag); }
         void SetItemFlag(ItemFieldFlags flags) { SetFlag(ITEM_FIELD_FLAGS, flags); }
         void RemoveItemFlag(ItemFieldFlags flags) { RemoveFlag(ITEM_FIELD_FLAGS, flags); }
-        void ReplaceAllItemFlags(ItemFieldFlags flags) { ToggleFlag(ITEM_FIELD_FLAGS, flags); }
+        void ReplaceAllItemFlags(ItemFieldFlags flags) { SetUInt32Value(ITEM_FIELD_FLAGS, flags); }
 
         bool IsSoulBound() const { return HasItemFlag(ITEM_FIELD_FLAG_SOULBOUND); }
         bool IsBoundAccountWide() const { return GetTemplate()->HasFlag(ITEM_FLAG_IS_BOUND_TO_ACCOUNT); }
