@@ -1026,7 +1026,7 @@ void AreaTrigger::UpdatePolygonVertices()
     auto shape = std::get<AreaTriggerShapeInfo::Polygon>(GetShape().Data);
 
     // No need to recalculate, orientation didn't change
-    if (_verticesUpdatePreviousRotation == _rotation && shape.PolygonVerticesTarget.empty())
+    if (!_polygonVertices.empty() && _verticesUpdatePreviousRotation == _rotation && shape->VerticesTarget.empty())
         return;
 
     _polygonVertices.assign(shape.PolygonVertices.begin(), shape.PolygonVertices.end());
