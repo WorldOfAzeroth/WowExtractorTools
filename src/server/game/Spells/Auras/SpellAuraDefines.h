@@ -174,7 +174,7 @@ enum AuraType : uint32
     SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN                     = 87,
     SPELL_AURA_MOD_HEALTH_REGEN_PERCENT                     = 88,
     SPELL_AURA_PERIODIC_DAMAGE_PERCENT                      = 89,
-    SPELL_AURA_90                                           = 90,   // old SPELL_AURA_MOD_RESIST_CHANCE
+    SPELL_AURA_90                                           = 90,   // NYI
     SPELL_AURA_MOD_DETECT_RANGE                             = 91,
     SPELL_AURA_PREVENTS_FLEEING                             = 92,
     SPELL_AURA_MOD_UNATTACKABLE                             = 93,
@@ -209,7 +209,7 @@ enum AuraType : uint32
     SPELL_AURA_MOD_OFFHAND_DAMAGE_PCT                       = 122,
     SPELL_AURA_MOD_TARGET_RESISTANCE                        = 123,
     SPELL_AURA_MOD_RANGED_ATTACK_POWER                      = 124,
-    SPELL_AURA_MOD_MELEE_DAMAGE_TAKEN                       = 125,
+    SPELL_AURA_125                                          = 125,
     SPELL_AURA_MOD_MELEE_DAMAGE_TAKEN_PCT                   = 126,
     SPELL_AURA_RANGED_ATTACK_POWER_ATTACKER_BONUS           = 127,
     SPELL_AURA_MOD_FIXATE                                   = 128,
@@ -283,7 +283,7 @@ enum AuraType : uint32
     SPELL_AURA_MOD_COOLDOWN                                 = 196,  // only 24818 Noxious Breath
     SPELL_AURA_MOD_ATTACKER_SPELL_AND_WEAPON_CRIT_CHANCE    = 197,
     SPELL_AURA_MOD_COMBAT_RATING_FROM_COMBAT_RATING         = 198,
-    SPELL_AURA_199                                          = 199,  // old SPELL_AURA_MOD_INCREASES_SPELL_PCT_TO_HIT. unused 4.3.4
+    SPELL_AURA_199                                          = 199,  // NYI
     SPELL_AURA_MOD_XP_PCT                                   = 200,
     SPELL_AURA_FLY                                          = 201,
     SPELL_AURA_IGNORE_COMBAT_RESULT                         = 202,
@@ -309,7 +309,7 @@ enum AuraType : uint32
     SPELL_AURA_REMOVE_TRANSMOG_COST                         = 222,
     SPELL_AURA_REMOVE_BARBER_SHOP_COST                      = 223,
     SPELL_AURA_MOD_TRAIT_NODE_ENTRY_RANK                    = 224,  // NYI; Amount = ranks, MiscValue[0] = TraitNodeEntryID, MiscValue[1] = TraitNodeID (there are leftover deprecated spells that still have data referring to its old implementation, SPELL_AURA_LEARN_TALENT)
-    SPELL_AURA_MOD_VISIBILITY_RANGE                         = 225,
+    SPELL_AURA_MOD_VISIBILITY_RANGE                         = 225,  // NYI
     SPELL_AURA_PERIODIC_DUMMY                               = 226,
     SPELL_AURA_PERIODIC_TRIGGER_SPELL_WITH_VALUE            = 227,
     SPELL_AURA_DETECT_STEALTH                               = 228,
@@ -321,8 +321,8 @@ enum AuraType : uint32
     SPELL_AURA_MECHANIC_DURATION_MOD_NOT_STACK              = 234,
     SPELL_AURA_MOD_HOVER_NO_HEIGHT_OFFSET                   = 235,
     SPELL_AURA_CONTROL_VEHICLE                              = 236,
-    SPELL_AURA_237                                          = 237,
-    SPELL_AURA_238                                          = 238,
+    SPELL_AURA_237                                          = 237,  // NYI
+    SPELL_AURA_238                                          = 238,  // NYI
     SPELL_AURA_MOD_SCALE_2                                  = 239,
     SPELL_AURA_MOD_EXPERTISE                                = 240,
     SPELL_AURA_FORCE_MOVE_FORWARD                           = 241,
@@ -341,7 +341,7 @@ enum AuraType : uint32
     SPELL_AURA_MOD_DISARM_OFFHAND                           = 254,
     SPELL_AURA_MOD_MECHANIC_DAMAGE_TAKEN_PERCENT            = 255,
     SPELL_AURA_NO_REAGENT_USE                               = 256,
-    SPELL_AURA_MOD_TARGET_RESIST_BY_SPELL_CLASS             = 257,
+    SPELL_AURA_257                                          = 257,  // NYI
     SPELL_AURA_OVERRIDE_SUMMONED_OBJECT                     = 258,
     SPELL_AURA_MOD_HOT_PCT                                  = 259,
     SPELL_AURA_SCREEN_EFFECT                                = 260,
@@ -349,7 +349,7 @@ enum AuraType : uint32
     SPELL_AURA_ABILITY_IGNORE_AURASTATE                     = 262,
     SPELL_AURA_DISABLE_CASTING_EXCEPT_ABILITIES             = 263,
     SPELL_AURA_DISABLE_ATTACKING_EXCEPT_ABILITIES           = 264,
-    SPELL_AURA_265                                          = 265,
+    SPELL_AURA_265                                          = 265,  // NYI
     SPELL_AURA_SET_VIGNETTE                                 = 266,
     SPELL_AURA_MOD_IMMUNE_AURA_APPLY_SCHOOL                 = 267,
     SPELL_AURA_MOD_ARMOR_PCT_FROM_STAT                      = 268,
@@ -361,7 +361,7 @@ enum AuraType : uint32
     SPELL_AURA_MOD_BLOCK_VALUE_FLAT                         = 274,  // NYI
     SPELL_AURA_MOD_IGNORE_SHAPESHIFT                        = 275,
     SPELL_AURA_MOD_DAMAGE_DONE_FOR_MECHANIC                 = 276,
-    SPELL_AURA_277                                          = 277,  // old SPELL_AURA_MOD_MAX_AFFECTED_TARGETS. unused 4.3.4
+    SPELL_AURA_277                                          = 277,  // NYI
     SPELL_AURA_MOD_DISARM_RANGED                            = 278,
     SPELL_AURA_INITIALIZE_IMAGES                            = 279,
     SPELL_AURA_MOD_ARMOR_PENETRATION_PCT                    = 280,
@@ -383,7 +383,7 @@ enum AuraType : uint32
     SPELL_AURA_SET_VEHICLE_ID                               = 296,
     SPELL_AURA_MOD_ROOT_DISABLE_GRAVITY                     = 297,
     SPELL_AURA_MOD_STUN_DISABLE_GRAVITY                     = 298,
-    SPELL_AURA_299                                          = 299,
+    SPELL_AURA_299                                          = 299,  // NYI
     SPELL_AURA_SHARE_DAMAGE_PCT                             = 300,
     SPELL_AURA_SCHOOL_HEAL_ABSORB                           = 301,
     SPELL_AURA_302                                          = 302,
@@ -401,14 +401,14 @@ enum AuraType : uint32
     SPELL_AURA_PREVENT_RESURRECTION                         = 314,
     SPELL_AURA_UNDERWATER_WALKING                           = 315,
     SPELL_AURA_SCHOOL_ABSORB_OVERKILL                       = 316,
-    SPELL_AURA_MOD_SPELL_POWER_PCT                          = 317,
+    SPELL_AURA_MOD_SPELL_POWER_PCT                          = 317,  // NYI
     SPELL_AURA_MASTERY                                      = 318,
     SPELL_AURA_MOD_MELEE_HASTE_NO_REGEN                     = 319,
-    SPELL_AURA_320                                          = 320,
+    SPELL_AURA_320                                          = 320,  // NYI
     SPELL_AURA_MOD_NO_ACTIONS                               = 321,
     SPELL_AURA_INTERFERE_ENEMY_TARGETING                    = 322,
-    SPELL_AURA_323                                          = 323,  // Not used in 4.3.4
-    SPELL_AURA_OVERRIDE_UNLOCKED_AZERITE_ESSENCE_RANK       = 324,  // testing aura
+    SPELL_AURA_323                                          = 323,  // NYI
+    SPELL_AURA_OVERRIDE_UNLOCKED_AZERITE_ESSENCE_RANK       = 324,  // NYI (testing aura)
     SPELL_AURA_LEARN_PVP_TALENT                             = 325,  // NYI
     SPELL_AURA_PHASE_GROUP                                  = 326,  // Puts the player in all the phases that are in the group with id = miscB
     SPELL_AURA_PHASE_ALWAYS_VISIBLE                         = 327,  // Sets PhaseShiftFlags::AlwaysVisible
@@ -424,7 +424,7 @@ enum AuraType : uint32
     SPELL_AURA_MOD_VENDOR_ITEMS_PRICES                      = 337,
     SPELL_AURA_MOD_DURABILITY_LOSS                          = 338,
     SPELL_AURA_MOD_CRIT_CHANCE_FOR_CASTER_PET               = 339,
-    SPELL_AURA_MOD_RESURRECTED_HEALTH_BY_GUILD_MEMBER       = 340,  // Increases health gained when resurrected by a guild member by X
+    SPELL_AURA_MOD_RESURRECTED_HEALTH_BY_GUILD_MEMBER       = 340,  // NYI Increases health gained when resurrected by a guild member by X
     SPELL_AURA_MOD_SPELL_CATEGORY_COOLDOWN                  = 341,  // Modifies cooldown of all spells using affected category
     SPELL_AURA_MOD_MELEE_RANGED_HASTE_NO_REGEN              = 342,
     SPELL_AURA_MOD_MELEE_DAMAGE_FROM_CASTER                 = 343,
@@ -434,27 +434,27 @@ enum AuraType : uint32
     SPELL_AURA_MOD_SPELL_COOLDOWN_BY_HASTE                  = 347,
     SPELL_AURA_MOD_MONEY_GAIN                               = 348,  // Modifies gold gains from source: [Misc = 0, Quests][Misc = 1, Loot]
     SPELL_AURA_MOD_CURRENCY_GAIN                            = 349,
-    SPELL_AURA_350                                          = 350,
+    SPELL_AURA_350                                          = 350,  // NYI
     SPELL_AURA_MOD_CURRENCY_CATEGORY_GAIN_PCT               = 351,
-    SPELL_AURA_352                                          = 352,
-    SPELL_AURA_MOD_CAMOUFLAGE                               = 353,  // NYI
+    SPELL_AURA_352                                          = 352,  // NYI
+    SPELL_AURA_353                                          = 353,  // NYI
     SPELL_AURA_MOD_HEALING_DONE_PCT_VERSUS_TARGET_HEALTH    = 354,  // Restoration Shaman mastery - mod healing based on target's health (less = more healing)
     SPELL_AURA_MOD_CASTING_SLOW_NO_STACK                    = 355,
     SPELL_AURA_PROVIDE_TOTEM_CATEGORY                       = 356,
-    SPELL_AURA_ENABLE_BOSS1_UNIT_FRAME                      = 357,
-    SPELL_AURA_WORGEN_ALTERED_FORM                          = 358,
+    SPELL_AURA_ENABLE_BOSS1_UNIT_FRAME                      = 357,  // NYI
+    SPELL_AURA_WORGEN_ALTERED_FORM                          = 358,  // NYI
     SPELL_AURA_MOD_HEALING_DONE_VERSUS_AURASTATE            = 359,
     SPELL_AURA_PROC_TRIGGER_SPELL_COPY                      = 360,  // Procs the same spell that caused this proc (Dragonwrath, Tarecgosa's Rest)
     SPELL_AURA_OVERRIDE_AUTOATTACK_WITH_MELEE_SPELL         = 361,
-    SPELL_AURA_362                                          = 362,  // Not used in 4.3.4
+    SPELL_AURA_362                                          = 362,  // NYI
     SPELL_AURA_MOD_NEXT_SPELL                               = 363,  // Used by 101601 Throw Totem - causes the client to initialize spell cast with specified spell
-    SPELL_AURA_364                                          = 364,  // Not used in 4.3.4
+    SPELL_AURA_364                                          = 364,
     SPELL_AURA_MAX_FAR_CLIP_PLANE                           = 365,  // Overrides client's View Distance setting to max("Fair", current_setting) and turns off terrain display
     SPELL_AURA_OVERRIDE_SPELL_POWER_BY_AP_PCT               = 366,  // NYI - Sets spellpower equal to % of attack power, discarding all other bonuses (from gear and buffs)
     SPELL_AURA_OVERRIDE_AUTOATTACK_WITH_RANGED_SPELL        = 367,  // NYI
-    SPELL_AURA_368                                          = 368,  // Not used in 4.3.4
-    SPELL_AURA_ENABLE_POWER_BAR_TIMER                       = 369,
-    SPELL_AURA_SPELL_OVERRIDE_NAME_GROUP                    = 370,  // picks a random SpellOverrideName id from a group (group id in miscValue)
+    SPELL_AURA_368                                          = 368,  // NYI
+    SPELL_AURA_ENABLE_POWER_BAR_TIMER                       = 369,  // NYI
+    SPELL_AURA_SPELL_OVERRIDE_NAME_GROUP                    = 370,  // NYI picks a random SpellOverrideName id from a group (group id in miscValue)
     SPELL_AURA_DISABLE_AUTOATTACK                           = 371,
     SPELL_AURA_OVERRIDE_MOUNT_FROM_SET                      = 372,  // NYI
     SPELL_AURA_MOD_INCREASE_SPEED_NO_CONTROL                = 373,
@@ -464,12 +464,12 @@ enum AuraType : uint32
     SPELL_AURA_CAST_WHILE_WALKING_ALL                       = 377,  // Enables casting all spells while moving
     SPELL_AURA_MOD_POSSESS_PET                              = 378,
     SPELL_AURA_MOD_MANA_REGEN_PCT                           = 379,
-    SPELL_AURA_380                                          = 380,
+    SPELL_AURA_380                                          = 380,  // NYI
     SPELL_AURA_MOD_DAMAGE_TAKEN_FROM_CASTER_PET             = 381,  // NYI
     SPELL_AURA_MOD_PET_STAT_PCT                             = 382,  // NYI
     SPELL_AURA_IGNORE_SPELL_COOLDOWN                        = 383,
-    SPELL_AURA_384                                          = 384,
-    SPELL_AURA_385                                          = 385,
+    SPELL_AURA_384                                          = 384,  // NYI
+    SPELL_AURA_385                                          = 385,  // NYI
     SPELL_AURA_386                                          = 386,
     SPELL_AURA_387                                          = 387,
     SPELL_AURA_MOD_TAXI_FLIGHT_SPEED                        = 388,  // NYI
@@ -483,7 +483,7 @@ enum AuraType : uint32
     SPELL_AURA_TRIGGER_SPELL_ON_POWER_AMOUNT                = 396,  // Triggers spell when power goes above (MiscA = 0) or falls below (MiscA = 1) specified percent value (once, not every time condition has meet)
     SPELL_AURA_BATTLEGROUND_PLAYER_POSITION_FACTIONAL       = 397,
     SPELL_AURA_BATTLEGROUND_PLAYER_POSITION                 = 398,
-    SPELL_AURA_MOD_TIME_RATE                                = 399,
+    SPELL_AURA_MOD_TIME_RATE                                = 399,  // NYI
     SPELL_AURA_MOD_SKILL_2                                  = 400,
     SPELL_AURA_ACT_AS_CONTROL_ZONE                          = 401,
     SPELL_AURA_MOD_OVERRIDE_POWER_DISPLAY                   = 402,
@@ -499,7 +499,7 @@ enum AuraType : uint32
     SPELL_AURA_412                                          = 412,
     SPELL_AURA_MOD_RANGED_ATTACK_DEFLECT_CHANCE             = 413,  // NYI
     SPELL_AURA_MOD_RANGED_ATTACK_BLOCK_CHANCE_IN_FRONT      = 414,  // NYI
-    SPELL_AURA_415                                          = 415,
+    SPELL_AURA_415                                          = 415,  // NYI
     SPELL_AURA_MOD_COOLDOWN_BY_HASTE_REGEN                  = 416,
     SPELL_AURA_MOD_GLOBAL_COOLDOWN_BY_HASTE_REGEN           = 417,
     SPELL_AURA_MOD_MAX_POWER                                = 418,
@@ -509,8 +509,8 @@ enum AuraType : uint32
     SPELL_AURA_MOD_ABSORB_TAKEN_PCT                         = 422,
     SPELL_AURA_MOD_MANA_COST_PCT                            = 423,
     SPELL_AURA_CASTER_IGNORE_LOS                            = 424,  // NYI
-    SPELL_AURA_425                                          = 425,
-    SPELL_AURA_426                                          = 426,
+    SPELL_AURA_425                                          = 425,  // NYI
+    SPELL_AURA_426                                          = 426,  // NYI
     SPELL_AURA_SCALE_PLAYER_LEVEL                           = 427,  // NYI
     SPELL_AURA_LINKED_SUMMON                                = 428,
     SPELL_AURA_MOD_DAMAGE_PCT_DONE_PET                      = 429,  // Only affects pets
@@ -518,15 +518,15 @@ enum AuraType : uint32
     SPELL_AURA_MOD_OVERRIDE_ZONE_PVP_TYPE                   = 431,
     SPELL_AURA_432                                          = 432,
     SPELL_AURA_433                                          = 433,
-    SPELL_AURA_434                                          = 434,
+    SPELL_AURA_434                                          = 434,  // NYI
     SPELL_AURA_435                                          = 435,
     SPELL_AURA_MOD_ENVIRONMENTAL_DAMAGE_TAKEN               = 436,
     SPELL_AURA_SET_SPEED                                    = 437,
     SPELL_AURA_PRELOAD_PHASE                                = 438,  // NYI
     SPELL_AURA_439                                          = 439,
-    SPELL_AURA_MOD_MULTISTRIKE_DAMAGE                       = 440,  // NYI
-    SPELL_AURA_MOD_MULTISTRIKE_CHANCE                       = 441,  // NYI
-    SPELL_AURA_MOD_READINESS                                = 442,  // NYI
+    SPELL_AURA_440                                          = 440,
+    SPELL_AURA_441                                          = 441,  // NYI
+    SPELL_AURA_MOD_READINESS                                = 442,
     SPELL_AURA_MOD_LEECH                                    = 443,  // NYI
     SPELL_AURA_444                                          = 444,
     SPELL_AURA_445                                          = 445,
@@ -546,9 +546,9 @@ enum AuraType : uint32
     SPELL_AURA_IGNORE_MOVEMENT_FORCES                       = 459,
     SPELL_AURA_RESET_COOLDOWNS_ON_DUEL_START                = 460,  // NYI
     SPELL_AURA_461                                          = 461,
-    SPELL_AURA_MOD_HEALING_AND_ABSORB_FROM_CASTER           = 462,  // NYI
+    SPELL_AURA_MOD_HEALING_AND_ABSORB_FROM_CASTER           = 462,  // Deprecated
     SPELL_AURA_CONVERT_CRIT_RATING_PCT_TO_PARRY_RATING      = 463,
-    SPELL_AURA_MOD_ATTACK_POWER_OF_BONUS_ARMOR              = 464,  // NYI
+    SPELL_AURA_MOD_ATTACK_POWER_OF_BONUS_ARMOR              = 464,  // Deprecated
     SPELL_AURA_MOD_BONUS_ARMOR                              = 465,
     SPELL_AURA_MOD_BONUS_ARMOR_PCT                          = 466,  // Affects bonus armor gain from all sources except base stats
     SPELL_AURA_MOD_STAT_BONUS_PCT                           = 467,  // Affects stat gain from all sources except base stats
@@ -556,17 +556,17 @@ enum AuraType : uint32
     SPELL_AURA_SHOW_CONFIRMATION_PROMPT_WITH_DIFFICULTY     = 469,
     SPELL_AURA_MOD_AURA_TIME_RATE_BY_SPELL_LABEL            = 470,  // NYI
     SPELL_AURA_MOD_VERSATILITY                              = 471,
-    SPELL_AURA_472                                          = 472,
+    SPELL_AURA_472                                          = 472,  // NYI
     SPELL_AURA_PREVENT_DURABILITY_LOSS_FROM_COMBAT          = 473,  // Prevents durability loss from dealing/taking damage
     SPELL_AURA_REPLACE_ITEM_BONUS_TREE                      = 474,  // NYI
     SPELL_AURA_ALLOW_USING_GAMEOBJECTS_WHILE_MOUNTED        = 475,
-    SPELL_AURA_MOD_CURRENCY_GAIN_LOOTED                     = 476,
-    SPELL_AURA_477                                          = 477,
+    SPELL_AURA_MOD_CURRENCY_GAIN_LOOTED                     = 476,  // NYI
+    SPELL_AURA_477                                          = 477,  // NYI
     SPELL_AURA_478                                          = 478,
-    SPELL_AURA_479                                          = 479,
+    SPELL_AURA_479                                          = 479,  // NYI
     SPELL_AURA_MOD_ARTIFACT_ITEM_LEVEL                      = 480,
     SPELL_AURA_CONVERT_CONSUMED_RUNE                        = 481,
-    SPELL_AURA_482                                          = 482,
+    SPELL_AURA_482                                          = 482,  // NYI
     SPELL_AURA_SUPPRESS_TRANSFORMS                          = 483,  // NYI
     SPELL_AURA_ALLOW_INTERRUPT_SPELL                        = 484,
     SPELL_AURA_MOD_MOVEMENT_FORCE_MAGNITUDE                 = 485,
@@ -574,7 +574,7 @@ enum AuraType : uint32
     SPELL_AURA_COSMETIC_MOUNTED                             = 487,
     SPELL_AURA_DISABLE_GRAVITY                              = 488,
     SPELL_AURA_MOD_ALTERNATIVE_DEFAULT_LANGUAGE             = 489,
-    SPELL_AURA_490                                          = 490,
+    SPELL_AURA_490                                          = 490,  // NYI
     SPELL_AURA_MOD_HONOR_GAIN_PCT                           = 491,
     TOTAL_AURAS
 };
