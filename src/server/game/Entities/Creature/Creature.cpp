@@ -216,9 +216,8 @@ WorldPacket CreatureTemplate::BuildQueryData(LocaleConstant loc, Difficulty diff
     stats.TitleAlt = TitleAlt;
     stats.CursorName = IconName;
 
-    if (std::vector<uint32> const* items = sObjectMgr->GetCreatureQuestItemList(Entry, difficulty))
-        stats.QuestItems.assign(items->begin(), items->end());
-
+    stats.QuestItems = sObjectMgr->GetCreatureQuestItemList(Entry, difficulty);
+    stats.QuestCurrencies = sObjectMgr->GetCreatureQuestCurrencyList(Entry);
 
     if (loc != LOCALE_enUS)
         if (CreatureLocale const* creatureLocale = sObjectMgr->GetCreatureLocale(Entry))
