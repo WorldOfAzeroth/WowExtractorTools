@@ -72,8 +72,8 @@
 #include "VMapManager.h"
 #include "Vehicle.h"
 #include "World.h"
-#include "advstd.h"
 #include <G3D/g3dmath.h>
+#include <algorithm>
 #include <limits>
 #include <numeric>
 
@@ -1532,7 +1532,7 @@ void ObjectMgr::LoadEquipmentTemplates()
                 continue;
             }
 
-            if (!advstd::ranges::contains(InventoryTypesEquipable, dbcItem->InventoryType))
+            if (!std::ranges::contains(InventoryTypesEquipable, dbcItem->InventoryType))
             {
                 TC_LOG_ERROR("sql.sql", "Item (ID={}) in creature_equip_template.ItemID{} for CreatureID = {} and ID = {} is not equipable in a hand, forced to 0.",
                     equipmentInfo.Items[i].ItemId, i + 1, entry, id);
@@ -10790,8 +10790,11 @@ void ObjectMgr::LoadCreatureStaticFlagsOverride()
 
         if (std::find(creatureData->spawnDifficulties.begin(), creatureData->spawnDifficulties.end(), difficultyId) == creatureData->spawnDifficulties.end())
         {
-            TC_LOG_ERROR("sql.sql", "Table `creature_static_flags_override` has data for a creature that is not available for the specified DifficultyId (SpawnId: {}, DifficultyId: {}), skipped", spawnId, difficultyId);
-            continue;
+            if (!std::ranges::contains(creatureData->spawnDifficulties, difficultyId))
+            {
+                TC_LOG_ERROR("sql.sql", "Table `creature_static_flags_override` has data for a creature that is not available for the specified DifficultyId (SpawnId: {}, DifficultyId: {}), skipped", spawnId, difficultyId);
+                continue;
+            }
         }
 
         CreatureStaticFlagsOverride& staticFlagsOverride = _creatureStaticFlagsOverrideStore[std::make_pair(spawnId, difficultyId)];
@@ -11556,7 +11559,7 @@ SpawnTrackingTemplateData const* ObjectMgr::GetSpawnTrackingData(uint32 spawnTra
 bool ObjectMgr::IsQuestObjectiveForSpawnTracking(uint32 spawnTrackingId, uint32 questObjectiveId) const
 {
     if (std::vector<QuestObjective const*> const* questObjectiveList = Trinity::Containers::MapGetValuePtr(_spawnTrackingQuestObjectiveStore, spawnTrackingId))
-        return advstd::ranges::contains(*questObjectiveList, questObjectiveId, &QuestObjective::ID);
+        return std::ranges::contains(*questObjectiveList, questObjectiveId, &QuestObjective::ID);
 
     return false;
 }

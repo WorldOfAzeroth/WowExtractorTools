@@ -137,7 +137,7 @@ bool CanApplyBonusTreeToItem(uint32 itemBonusTreeId, ItemBonusGenerationParams c
 
     if (std::set<ItemBonusTreeNodeEntry const*>* bonusTreeNodes = Trinity::Containers::MapGetValuePtr(_itemBonusTrees, itemBonusTreeId))
     {
-        
+
         bool anyNodeMatched = false;
         for (ItemBonusTreeNodeEntry const* bonusTreeNode : *bonusTreeNodes)
         {

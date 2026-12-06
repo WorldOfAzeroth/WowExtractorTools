@@ -16,6 +16,8 @@
  */
 
 #include "TransmogrificationPackets.h"
+#include "PacketOperators.h"
+#include <algorithm>
 
 ByteBuffer& operator>>(ByteBuffer& data, WorldPackets::Transmogrification::TransmogrifyItem& transmogItem)
 {

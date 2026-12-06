@@ -43,7 +43,6 @@
 #include "Unit.h"
 #include "UpdateData.h"
 #include "ZoneScript.h"
-#include "advstd.h"
 #include <G3D/AABox.h>
 #include <G3D/Box.h>
 #include <G3D/CollisionDetection.h>
@@ -482,8 +481,8 @@ float AreaTrigger::GetOverrideCurveValueAtProgress(uint16 scaleCurveAt, float x)
 
     // unpack ParameterCurve
     uint32 parameterCurve = GetUInt32Value(scaleCurveAt + PARAMETER_CURVE_OFFSET);
-    if (parameterCurve & 1)
-        return std::bit_cast<float>(parameterCurve & ~1);
+    if (parameterCurve & 1u)
+        return std::bit_cast<float>(parameterCurve & ~1u);
 
     std::array<DBCPosition2D, 2> points;
 
@@ -542,7 +541,7 @@ void AreaTrigger::SetOverrideCurve(uint16 scaleCurveAt, Optional<OverrideCurveDa
 
     if (float const* simpleFloat = std::get_if<float>(&curve->Curve))
     {
-        uint32 packedCurve = advstd::bit_cast<uint32>(*simpleFloat);
+        uint32 packedCurve = std::bit_cast<uint32>(*simpleFloat);
         packedCurve |= 1;
 
         SetUInt32Value(scaleCurveAt + PARAMETER_CURVE_OFFSET, packedCurve);
