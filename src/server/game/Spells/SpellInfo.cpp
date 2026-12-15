@@ -1419,6 +1419,8 @@ SpellInfo::SpellInfo(SpellEntry const* spellName, ::Difficulty difficulty, Spell
         RequiresSpellFocus = _castreq->RequiresSpellFocus;
         FacingCasterFlags = _castreq->FacingCasterFlags;
         RequiredAreasID = _castreq->RequiredAreasID;
+        MinFactionID = _castreq->MinFactionID;
+        MinReputation = _castreq->MinReputation;
     }
 
     // SpellCategoriesEntry
