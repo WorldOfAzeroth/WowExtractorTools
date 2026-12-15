@@ -805,6 +805,17 @@ void Spell::EffectTriggerRitualOfSummoning()
         .SetTriggeringSpell(this));
 }
 
+static std::pair<std::variant<std::monostate, float, Milliseconds>, Optional<float>> GetJumpSpeedOrMultiplier(SpellInfo const* spellInfo, SpellEffectInfo const& effectInfo)
+{
+    if (effectInfo.Amplitude <= 0.0f)
+        return { };
+
+    if (spellInfo->HasAttribute(SPELL_ATTR10_CHARGE_JUMPCHARGE_USE_ABSOLUTE_SPEED))
+        return { effectInfo.Amplitude, std::nullopt };
+
+    return { std::monostate(), effectInfo.Amplitude };
+}
+
 void Spell::EffectJump()
 {
     if (effectHandleMode != SPELL_EFFECT_HANDLE_LAUNCH_TARGET)
@@ -820,7 +831,7 @@ void Spell::EffectJump()
     if (!unitTarget)
         return;
 
-    Optional<float> speedMultiplier = effectInfo->Amplitude > 0.0f ? Optional<float>(effectInfo->Amplitude) : std::nullopt;
+    auto [speed, speedMultiplier] = GetJumpSpeedOrMultiplier(m_spellInfo, *effectInfo);
     Optional<float> minHeight = effectInfo->MiscValue ? Optional<float>(effectInfo->MiscValue / 10.0f) : std::nullopt;
     Optional<float> maxHeight = effectInfo->MiscValueB ? Optional<float>(effectInfo->MiscValueB / 10.0f) : std::nullopt;
 
@@ -834,8 +845,9 @@ void Spell::EffectJump()
     JumpArrivalCastArgs arrivalCast;
     arrivalCast.SpellId = effectInfo->TriggerSpell;
     arrivalCast.Target = unitTarget->GetGUID();
-    unitCaster->GetMotionMaster()->MoveJump(EVENT_JUMP, *unitTarget, {}, minHeight, maxHeight,
-        facing, false, false, speedMultiplier, &arrivalCast);
+    unitCaster->GetMotionMaster()->MoveJump(EVENT_JUMP, *unitTarget, speed, minHeight, maxHeight,
+        facing, m_spellInfo->HasAttribute(SPELL_ATTR9_JUMPCHARGE__NO_FACING_CONTROL),
+        false, speedMultiplier, &arrivalCast);
 }
 
 void Spell::EffectJumpDest()
@@ -853,7 +865,7 @@ void Spell::EffectJumpDest()
     if (!m_targets.HasDst())
         return;
 
-    Optional<float> speedMultiplier = effectInfo->Amplitude > 0.0f ? Optional<float>(effectInfo->Amplitude) : std::nullopt;
+    auto [speed, speedMultiplier] = GetJumpSpeedOrMultiplier(m_spellInfo, *effectInfo);
     Optional<float> minHeight = effectInfo->MiscValue ? Optional<float>(effectInfo->MiscValue / 10.0f) : std::nullopt;
     Optional<float> maxHeight = effectInfo->MiscValueB ? Optional<float>(effectInfo->MiscValueB / 10.0f) : std::nullopt;
 
@@ -868,8 +880,9 @@ void Spell::EffectJumpDest()
 
     JumpArrivalCastArgs arrivalCast;
     arrivalCast.SpellId = effectInfo->TriggerSpell;
-    unitCaster->GetMotionMaster()->MoveJump(EVENT_JUMP, *destTarget, {}, minHeight, maxHeight,
-        facing, false, false, speedMultiplier, &arrivalCast);
+    unitCaster->GetMotionMaster()->MoveJump(EVENT_JUMP, *destTarget, speed, minHeight, maxHeight,
+        facing, m_spellInfo->HasAttribute(SPELL_ATTR9_JUMPCHARGE__NO_FACING_CONTROL),
+        false, speedMultiplier, &arrivalCast);
 }
 
 TeleportToOptions GetTeleportOptions(WorldObject const* caster, Unit const* unitTarget, SpellDestination const& targetDest)
