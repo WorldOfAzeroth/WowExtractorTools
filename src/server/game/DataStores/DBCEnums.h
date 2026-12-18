@@ -1714,6 +1714,21 @@ enum class MountFlags : int32
     DisablePlayerMountPreview               = 0x00001000,
 };
 
+DEFINE_ENUM_FLAG(MountFlags);
+
+enum class OverrideSpellDataFlags : int32
+{
+    CanUseItems                 = 0x01,
+    CanAutoAttack               = 0x02,
+    CanCastSpells               = 0x04, // allow casting own spells, not only the ones from OverrideSpellData
+    IsExtraBar                  = 0x08, // shows extra action bar instead of overriding primary action bar
+    ShowHealthBar               = 0x10,
+    ShowManaBar                 = 0x20
+};
+
+DEFINE_ENUM_FLAG(OverrideSpellDataFlags);
+
+
 enum class PathPropertyIndex : uint8
 {
     UseNewLiquidGenerateCode    = 0,
