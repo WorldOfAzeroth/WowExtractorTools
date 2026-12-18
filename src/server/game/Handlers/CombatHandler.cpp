@@ -20,7 +20,7 @@
 #include "CombatPackets.h"
 #include "Common.h"
 #include "CreatureAI.h"
-#include "DB2Structure.h"
+#include "DB2Stores.h"
 #include "Log.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
@@ -42,6 +42,15 @@ void WorldSession::HandleAttackSwingOpcode(WorldPackets::Combat::AttackSwing& pa
         // stop attack state at client
         SendAttackStop(enemy);
         return;
+    }
+
+    if (OverrideSpellDataEntry const* overrideSpellData = sOverrideSpellDataStore.LookupEntry(_player->GetOverrideSpellsId()))
+    {
+        if (!overrideSpellData->HasFlag(OverrideSpellDataFlags::CanAutoAttack | OverrideSpellDataFlags::IsExtraBar))
+        {
+            _player->SendMeleeAttackStop(enemy);
+            return;
+        }
     }
 
     //! Client explicitly checks the following before sending CMSG_ATTACKSWING packet,
