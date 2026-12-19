@@ -38,8 +38,6 @@
 class ChatHandler;
 
 namespace Trinity::ChatCommands
-
-
 {
     enum class Console : bool
     {

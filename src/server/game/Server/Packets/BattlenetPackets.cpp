@@ -52,7 +52,7 @@ WorldPacket const* WorldPackets::Battlenet::Response::Write()
     return &_worldPacket;
 }
 
-WorldPacket const* WorldPackets::Battlenet::SetSessionState::Write()
+WorldPacket const* WorldPackets::Battlenet::ConnectionStatus::Write()
 {
     _worldPacket.WriteBits(State, 2);
     _worldPacket.FlushBits();

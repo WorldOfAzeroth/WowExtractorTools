@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2008-2018 TrinityCore <https://www.trinitycore.org/>
+ * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -16,13 +16,17 @@
  */
 
 #include "QuestPackets.h"
+#include "PacketOperators.h"
 
-void WorldPackets::Quest::QuestGiverStatusQuery::Read()
+namespace WorldPackets::Quest
+{
+
+void QuestGiverStatusQuery::Read()
 {
     _worldPacket >> QuestGiverGUID;
 }
 
-WorldPacket const* WorldPackets::Quest::QuestGiverStatus::Write()
+WorldPacket const* QuestGiverStatus::Write()
 {
     _worldPacket << QuestGiver.Guid;
     _worldPacket << uint32(QuestGiver.Status);
@@ -30,9 +34,9 @@ WorldPacket const* WorldPackets::Quest::QuestGiverStatus::Write()
     return &_worldPacket;
 }
 
-WorldPacket const* WorldPackets::Quest::QuestGiverStatusMultiple::Write()
+WorldPacket const* QuestGiverStatusMultiple::Write()
 {
-    _worldPacket << int32(QuestGiver.size());
+    _worldPacket << Size<int32>(QuestGiver);
     for (QuestGiverInfo const& questGiver : QuestGiver)
     {
         _worldPacket << questGiver.Guid;
@@ -42,18 +46,18 @@ WorldPacket const* WorldPackets::Quest::QuestGiverStatusMultiple::Write()
     return &_worldPacket;
 }
 
-void WorldPackets::Quest::QuestGiverHello::Read()
+void QuestGiverHello::Read()
 {
     _worldPacket >> QuestGiverGUID;
 }
 
-void WorldPackets::Quest::QueryQuestInfo::Read()
+void QueryQuestInfo::Read()
 {
     _worldPacket >> QuestID;
     _worldPacket >> QuestGiver;
 }
 
-WorldPacket const* WorldPackets::Quest::QueryQuestInfoResponse::Write()
+WorldPacket const* QueryQuestInfoResponse::Write()
 {
     _worldPacket << uint32(QuestID);
 
@@ -190,7 +194,7 @@ WorldPacket const* WorldPackets::Quest::QueryQuestInfoResponse::Write()
     return &_worldPacket;
 }
 
-WorldPacket const* WorldPackets::Quest::QuestUpdateAddCredit::Write()
+WorldPacket const* QuestUpdateAddCredit::Write()
 {
     _worldPacket << VictimGUID;
     _worldPacket << int32(QuestID);
@@ -202,7 +206,7 @@ WorldPacket const* WorldPackets::Quest::QuestUpdateAddCredit::Write()
     return &_worldPacket;
 };
 
-WorldPacket const* WorldPackets::Quest::QuestUpdateAddCreditSimple::Write()
+WorldPacket const* QuestUpdateAddCreditSimple::Write()
 {
     _worldPacket << int32(QuestID);
     _worldPacket << int32(ObjectID);
@@ -211,7 +215,7 @@ WorldPacket const* WorldPackets::Quest::QuestUpdateAddCreditSimple::Write()
     return &_worldPacket;
 }
 
-WorldPacket const* WorldPackets::Quest::QuestUpdateAddPvPCredit::Write()
+WorldPacket const* QuestUpdateAddPvPCredit::Write()
 {
     _worldPacket << int32(QuestID);
     _worldPacket << uint16(Count);
@@ -219,7 +223,7 @@ WorldPacket const* WorldPackets::Quest::QuestUpdateAddPvPCredit::Write()
     return &_worldPacket;
 }
 
-ByteBuffer& operator<<(ByteBuffer& data, WorldPackets::Quest::QuestRewards const& questRewards)
+ByteBuffer& operator<<(ByteBuffer& data, QuestRewards const& questRewards)
 {
     data << int32(questRewards.ChoiceItemCount);
 
@@ -274,7 +278,7 @@ ByteBuffer& operator<<(ByteBuffer& data, WorldPackets::Quest::QuestRewards const
     return data;
 }
 
-ByteBuffer& operator<<(ByteBuffer& data, WorldPackets::Quest::QuestGiverOfferReward const& offer)
+ByteBuffer& operator<<(ByteBuffer& data, QuestGiverOfferReward const& offer)
 {
     data << offer.QuestGiverGUID;
     data << int32(offer.QuestGiverCreatureID);
@@ -283,7 +287,7 @@ ByteBuffer& operator<<(ByteBuffer& data, WorldPackets::Quest::QuestGiverOfferRew
     data << int32(offer.QuestFlags[1]); // FlagsEx
     data << int32(offer.SuggestedPartyMembers);
     data << int32(offer.Emotes.size());
-    for (WorldPackets::Quest::QuestDescEmote const& emote : offer.Emotes)
+    for (QuestDescEmote const& emote : offer.Emotes)
     {
         data << int32(emote.Type);
         data << uint32(emote.Delay);
@@ -292,14 +296,14 @@ ByteBuffer& operator<<(ByteBuffer& data, WorldPackets::Quest::QuestGiverOfferRew
     data.WriteBit(offer.AutoLaunched);
     data.FlushBits();
 
-    data << offer.Rewards; // WorldPackets::Quest::QuestRewards
+    data << offer.Rewards; // QuestRewards
 
     return data;
 }
 
-WorldPacket const* WorldPackets::Quest::QuestGiverOfferRewardMessage::Write()
+WorldPacket const* QuestGiverOfferRewardMessage::Write()
 {
-    _worldPacket << QuestData; // WorldPackets::Quest::QuestGiverOfferReward
+    _worldPacket << QuestData; // QuestGiverOfferReward
     _worldPacket << int32(QuestPackageID);
     _worldPacket << int32(PortraitGiver);
     _worldPacket << int32(PortraitTurnIn);
@@ -322,14 +326,14 @@ WorldPacket const* WorldPackets::Quest::QuestGiverOfferRewardMessage::Write()
     return &_worldPacket;
 };
 
-void WorldPackets::Quest::QuestGiverChooseReward::Read()
+void QuestGiverChooseReward::Read()
 {
     _worldPacket >> QuestGiverGUID;
     _worldPacket >> QuestID;
     _worldPacket >> ItemChoiceID;
 }
 
-WorldPacket const* WorldPackets::Quest::QuestGiverQuestComplete::Write()
+WorldPacket const* QuestGiverQuestComplete::Write()
 {
     _worldPacket << int32(QuestID);
     _worldPacket << int32(XPReward);
@@ -346,14 +350,14 @@ WorldPacket const* WorldPackets::Quest::QuestGiverQuestComplete::Write()
     return &_worldPacket;
 }
 
-void WorldPackets::Quest::QuestGiverCompleteQuest::Read()
+void QuestGiverCompleteQuest::Read()
 {
     _worldPacket >> QuestGiverGUID;
     _worldPacket >> QuestID;
     FromScript = _worldPacket.ReadBit();
 }
 
-WorldPacket const* WorldPackets::Quest::QuestGiverQuestDetails::Write()
+WorldPacket const* QuestGiverQuestDetails::Write()
 {
     _worldPacket << QuestGiverGUID;
     _worldPacket << InformUnit;
@@ -372,13 +376,13 @@ WorldPacket const* WorldPackets::Quest::QuestGiverQuestDetails::Write()
     for (int32 spell : LearnSpells)
         _worldPacket << int32(spell);
 
-    for (WorldPackets::Quest::QuestDescEmote const& emote : DescEmotes)
+    for (QuestDescEmote const& emote : DescEmotes)
     {
         _worldPacket << int32(emote.Type);
         _worldPacket << uint32(emote.Delay);
     }
 
-    for (WorldPackets::Quest::QuestObjectiveSimple const& obj : Objectives)
+    for (QuestObjectiveSimple const& obj : Objectives)
     {
         _worldPacket << int32(obj.ID);
         _worldPacket << int32(obj.ObjectID);
@@ -398,7 +402,7 @@ WorldPacket const* WorldPackets::Quest::QuestGiverQuestDetails::Write()
     _worldPacket.WriteBit(DisplayPopup);
     _worldPacket.FlushBits();
 
-    _worldPacket << Rewards; // WorldPackets::Quest::QuestRewards
+    _worldPacket << Rewards; // QuestRewards
     _worldPacket.WriteString(QuestTitle);
     _worldPacket.WriteString(DescriptionText);
     _worldPacket.WriteString(LogDescription);
@@ -410,7 +414,7 @@ WorldPacket const* WorldPackets::Quest::QuestGiverQuestDetails::Write()
     return &_worldPacket;
 }
 
-WorldPacket const* WorldPackets::Quest::QuestGiverRequestItems::Write()
+WorldPacket const* QuestGiverRequestItems::Write()
 {
     _worldPacket << QuestGiverGUID;
     _worldPacket << int32(QuestGiverCreatureID);
@@ -451,32 +455,32 @@ WorldPacket const* WorldPackets::Quest::QuestGiverRequestItems::Write()
     return &_worldPacket;
 }
 
-void WorldPackets::Quest::QuestGiverRequestReward::Read()
+void QuestGiverRequestReward::Read()
 {
     _worldPacket >> QuestGiverGUID;
     _worldPacket >> QuestID;
 }
 
-void WorldPackets::Quest::QuestGiverQueryQuest::Read()
+void QuestGiverQueryQuest::Read()
 {
     _worldPacket >> QuestGiverGUID;
     _worldPacket >> QuestID;
     RespondToGiver = _worldPacket.ReadBit();
 }
 
-void WorldPackets::Quest::QuestGiverAcceptQuest::Read()
+void QuestGiverAcceptQuest::Read()
 {
     _worldPacket >> QuestGiverGUID;
     _worldPacket >> QuestID;
     StartCheat = _worldPacket.ReadBit();
 }
 
-void WorldPackets::Quest::QuestLogRemoveQuest::Read()
+void QuestLogRemoveQuest::Read()
 {
     _worldPacket >> Entry;
 }
 
-WorldPacket const* WorldPackets::Quest::QuestGiverQuestListMessage::Write()
+WorldPacket const* QuestGiverQuestListMessage::Write()
 {
     _worldPacket << QuestGiverGUID;
     _worldPacket << uint32(GreetEmoteDelay);
@@ -493,14 +497,14 @@ WorldPacket const* WorldPackets::Quest::QuestGiverQuestListMessage::Write()
     return &_worldPacket;
 }
 
-WorldPacket const* WorldPackets::Quest::QuestUpdateComplete::Write()
+WorldPacket const* QuestUpdateComplete::Write()
 {
     _worldPacket << int32(QuestID);
 
     return &_worldPacket;
 }
 
-WorldPacket const* WorldPackets::Quest::QuestConfirmAcceptResponse::Write()
+WorldPacket const* QuestConfirmAcceptResponse::Write()
 {
     _worldPacket << uint32(QuestID);
     _worldPacket << InitiatedBy;
@@ -513,12 +517,12 @@ WorldPacket const* WorldPackets::Quest::QuestConfirmAcceptResponse::Write()
     return &_worldPacket;
 }
 
-void WorldPackets::Quest::QuestConfirmAccept::Read()
+void QuestConfirmAccept::Read()
 {
     _worldPacket >> QuestID;
 }
 
-WorldPacket const* WorldPackets::Quest::QuestPushResultResponse::Write()
+WorldPacket const* QuestPushResultResponse::Write()
 {
     _worldPacket << SenderGUID;
     _worldPacket << uint8(Result);
@@ -526,14 +530,14 @@ WorldPacket const* WorldPackets::Quest::QuestPushResultResponse::Write()
     return &_worldPacket;
 }
 
-void WorldPackets::Quest::QuestPushResult::Read()
+void QuestPushResult::Read()
 {
     _worldPacket >> SenderGUID;
     _worldPacket >> QuestID;
     _worldPacket >> Result;
 }
 
-WorldPacket const* WorldPackets::Quest::QuestGiverInvalidQuest::Write()
+WorldPacket const* QuestGiverInvalidQuest::Write()
 {
     _worldPacket << uint32(Reason);
     _worldPacket << int32(ContributionRewardID);
@@ -548,14 +552,14 @@ WorldPacket const* WorldPackets::Quest::QuestGiverInvalidQuest::Write()
     return &_worldPacket;
 }
 
-WorldPacket const* WorldPackets::Quest::QuestUpdateFailedTimer::Write()
+WorldPacket const* QuestUpdateFailedTimer::Write()
 {
     _worldPacket << uint32(QuestID);
 
     return &_worldPacket;
 }
 
-WorldPacket const* WorldPackets::Quest::QuestGiverQuestFailed::Write()
+WorldPacket const* QuestGiverQuestFailed::Write()
 {
     _worldPacket << uint32(QuestID);
     _worldPacket << uint32(Reason);
@@ -563,32 +567,32 @@ WorldPacket const* WorldPackets::Quest::QuestGiverQuestFailed::Write()
     return &_worldPacket;
 }
 
-void WorldPackets::Quest::PushQuestToParty::Read()
+void PushQuestToParty::Read()
 {
     _worldPacket >> QuestID;
 }
 
-WorldPacket const* WorldPackets::Quest::DailyQuestsReset::Write()
+WorldPacket const* DailyQuestsReset::Write()
 {
     _worldPacket << int32(Count);
 
     return &_worldPacket;
 }
 
-WorldPacket const* WorldPackets::Quest::QuestForceRemoved::Write()
+WorldPacket const* QuestForceRemoved::Write()
 {
     _worldPacket << int32(QuestID);
 
     return &_worldPacket;
 }
 
-WorldPacket const* WorldPackets::Quest::WorldQuestUpdate::Write()
+WorldPacket const* WorldQuestUpdateResponse::Write()
 {
     _worldPacket << uint32(WorldQuestUpdates.size());
 
     for (WorldQuestUpdateInfo const& worldQuestUpdate : WorldQuestUpdates)
     {
-        _worldPacket << int32(worldQuestUpdate.LastUpdate);
+        _worldPacket << worldQuestUpdate.LastUpdate;
         _worldPacket << uint32(worldQuestUpdate.QuestID);
         _worldPacket << uint32(worldQuestUpdate.Timer);
         _worldPacket << int32(worldQuestUpdate.VariableID);
@@ -598,14 +602,14 @@ WorldPacket const* WorldPackets::Quest::WorldQuestUpdate::Write()
     return &_worldPacket;
 }
 
-ByteBuffer& operator<<(ByteBuffer& data, WorldPackets::Quest::PlayerChoiceResponseRewardEntry const& playerChoiceResponseRewardEntry)
+ByteBuffer& operator<<(ByteBuffer& data, PlayerChoiceResponseRewardEntry const& playerChoiceResponseRewardEntry)
 {
     data << playerChoiceResponseRewardEntry.Item;
     data << int32(playerChoiceResponseRewardEntry.Quantity);
     return data;
 }
 
-ByteBuffer& operator<<(ByteBuffer& data, WorldPackets::Quest::PlayerChoiceResponseReward const& playerChoiceResponseReward)
+ByteBuffer& operator<<(ByteBuffer& data, PlayerChoiceResponseReward const& playerChoiceResponseReward)
 {
     data << int32(playerChoiceResponseReward.TitleID);
     data << int32(playerChoiceResponseReward.PackageID);
@@ -620,22 +624,22 @@ ByteBuffer& operator<<(ByteBuffer& data, WorldPackets::Quest::PlayerChoiceRespon
     data << uint32(playerChoiceResponseReward.Factions.size());
     data << uint32(playerChoiceResponseReward.ItemChoices.size());
 
-    for (WorldPackets::Quest::PlayerChoiceResponseRewardEntry const& item : playerChoiceResponseReward.Items)
+    for (PlayerChoiceResponseRewardEntry const& item : playerChoiceResponseReward.Items)
         data << item;
 
-    for (WorldPackets::Quest::PlayerChoiceResponseRewardEntry const& currency : playerChoiceResponseReward.Currencies)
+    for (PlayerChoiceResponseRewardEntry const& currency : playerChoiceResponseReward.Currencies)
         data << currency;
 
-    for (WorldPackets::Quest::PlayerChoiceResponseRewardEntry const& faction : playerChoiceResponseReward.Factions)
+    for (PlayerChoiceResponseRewardEntry const& faction : playerChoiceResponseReward.Factions)
         data << faction;
 
-    for (WorldPackets::Quest::PlayerChoiceResponseRewardEntry const& itemChoice : playerChoiceResponseReward.ItemChoices)
+    for (PlayerChoiceResponseRewardEntry const& itemChoice : playerChoiceResponseReward.ItemChoices)
         data << itemChoice;
 
     return data;
 }
 
-ByteBuffer& operator<<(ByteBuffer& data, WorldPackets::Quest::PlayerChoiceResponse const& playerChoiceResponse)
+ByteBuffer& operator<<(ByteBuffer& data, PlayerChoiceResponse const& playerChoiceResponse)
 {
     data << int32(playerChoiceResponse.ResponseID);
     data << int32(playerChoiceResponse.ChoiceArtFileID);
@@ -657,7 +661,7 @@ ByteBuffer& operator<<(ByteBuffer& data, WorldPackets::Quest::PlayerChoiceRespon
     return data;
 }
 
-WorldPacket const* WorldPackets::Quest::DisplayPlayerChoice::Write()
+WorldPacket const* DisplayPlayerChoice::Write()
 {
     _worldPacket << int32(ChoiceID);
     _worldPacket << uint32(Responses.size());
@@ -675,8 +679,9 @@ WorldPacket const* WorldPackets::Quest::DisplayPlayerChoice::Write()
     return &_worldPacket;
 }
 
-void WorldPackets::Quest::ChoiceResponse::Read()
+void ChoiceResponse::Read()
 {
     _worldPacket >> ChoiceID;
     _worldPacket >> ResponseID;
+}
 }

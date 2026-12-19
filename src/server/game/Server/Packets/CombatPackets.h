@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2008-2018 TrinityCore <https://www.trinitycore.org/>
+ * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef CombatPackets_h__
-#define CombatPackets_h__
+#ifndef TRINITYCORE_COMBAT_PACKETS_H
+#define TRINITYCORE_COMBAT_PACKETS_H
 
 #include "Packet.h"
 #include "ObjectGuid.h"
@@ -141,36 +141,6 @@ namespace WorldPackets
             WorldPacket const* Write() override { return &_worldPacket; }
         };
 
-        struct PowerUpdatePower
-        {
-            PowerUpdatePower(int32 power, uint8 powerType) : Power(power), PowerType(powerType) { }
-
-            int32 Power = 0;
-            uint8 PowerType = 0;
-        };
-
-        class PowerUpdate final : public ServerPacket
-        {
-        public:
-            PowerUpdate() : ServerPacket(SMSG_POWER_UPDATE, 16 + 4 + 1) { }
-
-            WorldPacket const* Write() override;
-
-            ObjectGuid Guid;
-            std::vector<PowerUpdatePower> Powers;
-        };
-
-        class SetSheathed final : public ClientPacket
-        {
-        public:
-            SetSheathed(WorldPacket&& packet) : ClientPacket(CMSG_SET_SHEATHED, std::move(packet)) { }
-
-            void Read() override;
-
-            int32 CurrentSheathState = 0;
-            bool Animate = true;
-        };
-
         class CancelAutoRepeat final : public ServerPacket
         {
         public:
@@ -190,6 +160,46 @@ namespace WorldPackets
 
             ObjectGuid Guid;
             int64 Health = 0;
+        };
+
+        struct PowerUpdatePower
+        {
+            PowerUpdatePower(int32 power, uint8 powerType) : Power(power), PowerType(powerType) { }
+
+            int32 Power = 0;
+            uint8 PowerType = 0;
+        };
+
+        class PowerUpdate final : public ServerPacket
+        {
+        public:
+            PowerUpdate() : ServerPacket(SMSG_POWER_UPDATE, 16 + 4 + 1) { }
+
+            WorldPacket const* Write() override;
+
+            ObjectGuid Guid;
+            std::vector<PowerUpdatePower> Powers;
+        };
+
+        class InterruptPowerRegen final : public ServerPacket
+        {
+        public:
+            explicit InterruptPowerRegen(Powers powerType) : ServerPacket(SMSG_INTERRUPT_POWER_REGEN, 4), PowerType(powerType) { }
+
+            WorldPacket const* Write() override;
+
+            Powers PowerType;
+        };
+
+        class SetSheathed final : public ClientPacket
+        {
+        public:
+            SetSheathed(WorldPacket&& packet) : ClientPacket(CMSG_SET_SHEATHED, std::move(packet)) { }
+
+            void Read() override;
+
+            int32 CurrentSheathState = 0;
+            bool Animate = true;
         };
 
         class ThreatClear final : public ServerPacket
@@ -227,4 +237,4 @@ namespace WorldPackets
     }
 }
 
-#endif // CombatPackets_h__
+#endif // TRINITYCORE_COMBAT_PACKETS_H

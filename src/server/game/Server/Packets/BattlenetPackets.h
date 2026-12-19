@@ -60,10 +60,10 @@ namespace WorldPackets
             ByteBuffer Data;
         };
 
-        class SetSessionState final : public ServerPacket
+        class ConnectionStatus final : public ServerPacket
         {
         public:
-            SetSessionState() : ServerPacket(SMSG_BATTLENET_SET_SESSION_STATE, 1) { }
+            ConnectionStatus() : ServerPacket(SMSG_BATTLENET_SET_SESSION_STATE, 1) { }
 
             WorldPacket const* Write() override;
 

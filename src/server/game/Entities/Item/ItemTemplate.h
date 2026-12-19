@@ -164,13 +164,6 @@ enum ItemFieldFlags : uint32
 
 DEFINE_ENUM_FLAG(ItemFieldFlags);
 
-enum ItemFieldFlags2 : uint32
-{
-    ITEM_FIELD_FLAG2_EQUIPPED   = 0x1
-};
-
-DEFINE_ENUM_FLAG(ItemFieldFlags2);
-
 enum ItemFlags : uint32
 {
     ITEM_FLAG_NO_PICKUP                         = 0x00000001,
@@ -314,22 +307,6 @@ enum ItemFlagsCustom
     ITEM_FLAGS_CU_UNUSED                = 0x0001,
     ITEM_FLAGS_CU_IGNORE_QUEST_STATUS   = 0x0002,   // No quest status will be checked when this item drops
     ITEM_FLAGS_CU_FOLLOW_LOOT_RULES     = 0x0004    // Item will always follow group/master/need before greed looting rules
-};
-
-enum CurrencyFlags
-{
-    CURRENCY_FLAG_TRADEABLE          = 0x01,
-    // ...
-    CURRENCY_FLAG_HIGH_PRECISION     = 0x08,
-    // ...
-    CURRENCY_FLAG_COUNT_SEASON_TOTAL = 0x80,
-};
-
-enum CurrencyCategory
-{
-    // ...
-    CURRENCY_CATEGORY_META_CONQUEST = 89,
-    // ...
 };
 
 enum BAG_FAMILY_MASK
@@ -735,6 +712,27 @@ enum ItemLevelConstants : uint32
 {
     MIN_ITEM_LEVEL = 1,
     MAX_ITEM_LEVEL = 1300
+};
+
+enum ItemIdConstants
+{
+    ITEM_HEARTHSTONE                             = 6948,    // Hearthstone
+    ITEM_GARRISON_HEARTHSTONE                    = 110560,  // Garrison Hearthstone
+    ITEM_DALARAN_HEARTHSTONE                     = 140192,  // Dalaran Hearthstone
+    ITEM_FLIGHT_MASTER_WHISTLE                   = 141605,  // Flight Master Whistle
+
+    ITEM_RED_RIBBONED_WRAPPING_PAPER             = 5042,    // Red Ribboned Wrapping Paper
+    ITEM_RED_RIBBONED_GIFT                       = 5043,    // Red Ribboned Gift
+    ITEM_BLUE_RIBBONED_WRAPPING_PAPER            = 5048,    // Blue Ribboned Wrapping Paper
+    ITEM_BLUE_RIBBONED_GIFT                      = 5044,    // Blue Ribboned Gift
+    ITEM_BLUE_RIBBONED_HOLIDAY_WRAPPING_PAPER    = 17303,   // Blue Ribboned Wrapping Paper
+    ITEM_BLUE_RIBBONED_HOLIDAY_GIFT              = 17302,   // Blue Ribboned Holiday Gift
+    ITEM_GREEN_RIBBONED_WRAPPING_PAPER           = 17304,   // Green Ribboned Wrapping Paper
+    ITEM_GREEN_RIBBONED_HOLIDAY_GIFT             = 17305,   // Green Ribboned Holiday Gift
+    ITEM_PURPLE_RIBBONED_WRAPPING_PAPER          = 17307,   // Purple Ribboned Wrapping Paper
+    ITEM_PURPLE_RIBBONED_HOLIDAY_GIFT            = 17308,   // Purple Ribboned Holiday Gift
+    ITEM_EMPTY_WRAPPER                           = 21830,   // Empty Wrapper
+    ITEM_WRAPPED_GIFT                            = 21831,   // Wrappered Gift
 };
 
 class Player;

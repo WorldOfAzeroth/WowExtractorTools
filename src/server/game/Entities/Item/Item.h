@@ -24,7 +24,6 @@
 #include "ItemDefines.h"
 #include "ItemEnchantmentMgr.h"
 #include "ItemTemplate.h"
-#include "IteratorPair.h"
 
 class SpellInfo;
 class Bag;
@@ -38,14 +37,10 @@ namespace WorldPackets
     }
 }
 
-struct ItemSetEffect
-{
-    uint32 ItemSetID;
-    std::unordered_set<Item const*> EquippedItems;
-    std::unordered_set<ItemSetSpellEntry const*> SetBonuses;
-};
-
 #define MAX_GEM_SOCKETS               MAX_ITEM_PROTO_SOCKETS// (BONUS_ENCHANTMENT_SLOT-SOCK_ENCHANTMENT_SLOT) and item proto size, equal value expected
+
+#define MAX_ENCHANTMENT_OFFSET    3
+#define MAX_SPELL_CHARGES_OFFSET    6
 
 enum EnchantmentOffset
 {
@@ -75,6 +70,7 @@ extern int32 const ItemTransmogrificationSlots[MAX_INVTYPE];
 struct BonusData
 {
     uint32 Quality;
+    uint32 ItemLevel;
     int32 ItemLevelBonus;
     int32 RequiredLevel;
     int32 ItemStatType[MAX_ITEM_PROTO_STATS];
@@ -95,11 +91,26 @@ struct BonusData
     int32 RequiredLevelOverride;
     uint32 Suffix;
     int32 RequiredLevelCurve;
+    uint16 PvpItemLevel;
+    int16 PvpItemLevelBonus;
+    uint32 ItemLevelOffsetCurveId;
+    uint32 ItemLevelOffsetItemLevel;
+    int32 ItemLevelOffset;
+    uint32 ItemSquishEraID;
+    int32 ScalingConfigCraftingQualityItemLevelBonus;
+    int32 ScalingConfigItemLevelBonus;
     std::array<ItemEffectEntry const*, 13> Effects;
     std::size_t EffectCount;
+    uint32 LimitCategory;
     bool CanDisenchant;
     bool CanScrap;
+    bool CanSalvage;
+    bool CanRecraft;
     bool HasFixedLevel;
+    bool CannotTradeBindOnPickup;
+    bool IgnoreSquish;
+    bool RestrictScalingToContentTuning;
+    bool ScalingConfigUsesPlayerLevel;
 
     void Initialize(ItemTemplate const* proto);
     void Initialize(WorldPackets::Item::ItemInstance const& itemInstance);
@@ -111,18 +122,21 @@ private:
     {
         int32 SuffixPriority;
         int32 AppearanceModPriority;
+        int32 DisenchantLootPriority;
         int32 ScalingStatDistributionPriority;
+        int32 AzeriteTierUnlockSetPriority;
+        int32 RequiredLevelCurvePriority;
+        int32 ItemLevelPriority;
+        int32 PvpItemLevelPriority;
+        int32 BondingPriority;
+        int32 ScalingConfigItemLevelBonusPriority;
+        int32 ScalingConfigCraftingQualityItemLevelBonusPriority;
         bool HasQualityBonus;
+        bool HasItemLimitCategory;
     } _state;
 };
 
-struct ItemDynamicFieldArtifactPowers
-{
-    uint32 ArtifactPowerId;
-    uint8 PurchasedRank;
-    uint8 CurrentRankWithBonus;
-    uint16 Padding;
-};
+
 struct ArtifactPowerData
 {
     uint32 ArtifactPowerId = 0;
@@ -146,12 +160,33 @@ struct ItemAdditionalLoadInfo
     Optional<ArtifactData> Artifact;
 };
 
+#pragma pack(push, 1)
+
+struct ItemDynamicFieldArtifactPower
+{
+    uint32 ArtifactPowerId;
+    uint8 PurchasedRank;
+    uint8 CurrentRankWithBonus;
+    uint16 Padding;
+};
 struct ItemDynamicFieldGems
 {
     uint32 ItemId;
     uint16 BonusListIDs[16];
     uint8 Context;
+    uint8 Padding[3];
 };
+
+struct ArtifactSocket
+{
+    uint32 unk1;
+    uint32 socketIndex;
+    uint32 firstTier;
+    uint32 secondTier;
+    uint32 thirdTier;
+    uint32 additionalThirdTier;
+};
+#pragma pack(pop)
 
 Item* NewItemOrBag(ItemTemplate const* proto);
 
@@ -180,8 +215,8 @@ class TC_GAME_API Item : public Object
         void SetContainedIn(ObjectGuid guid) { SetGuidValue(ITEM_FIELD_CONTAINED, guid); }
         ObjectGuid GetCreator()    const { return GetGuidValue(ITEM_FIELD_CREATOR); }
         void SetCreator(ObjectGuid guid) { SetGuidValue(ITEM_FIELD_CREATOR, guid); }
-        ObjectGuid GetGiftCreator()    const { return GetGuidValue(ITEM_FIELD_GIFTCREATOR); }
-        void SetGiftCreator(ObjectGuid guid) { SetGuidValue(ITEM_FIELD_GIFTCREATOR, guid); }
+        ObjectGuid GetGiftCreator()    const { return GetGuidValue(ITEM_FIELD_GIFT_CREATOR); }
+        void SetGiftCreator(ObjectGuid guid) { SetGuidValue(ITEM_FIELD_GIFT_CREATOR, guid); }
         Player* GetOwner() const;
 
         void SetExpiration(uint32 expiration) { SetUInt32Value(ITEM_FIELD_DURATION, expiration); }
@@ -206,11 +241,12 @@ class TC_GAME_API Item : public Object
         bool IsBoundByEnchant() const;
         virtual void SaveToDB(CharacterDatabaseTransaction trans);
         virtual bool LoadFromDB(ObjectGuid::LowType guid, ObjectGuid ownerGuid, Field* fields, uint32 entry);
+        void LoadAdditionalDataFromDB(Player const* owner, ItemAdditionalLoadInfo* addionalData);
         void LoadArtifactData(Player const* owner, uint64 xp, uint32 artifactAppearanceId, uint32 artifactTier, std::vector<ArtifactPowerData>& powers);  // must be called after LoadFromDB to have gems (relics) initialized
         void CheckArtifactRelicSlotUnlock(Player const* owner);
 
         void AddBonuses(uint32 bonusListID);
-        std::vector<int32> GetBonuses() const;
+        std::vector<uint32> const& GetBonusListIDs() const { return GetDynamicValues(ITEM_DYNAMIC_FIELD_BONUS_LIST_IDS); }
         void SetBonuses(std::vector<int32> bonusListIDs);
         void ClearBonuses();
 
@@ -232,14 +268,14 @@ class TC_GAME_API Item : public Object
         bool IsBag() const { return GetTemplate()->GetInventoryType() == INVTYPE_BAG; }
         bool IsCurrencyToken() const { return GetTemplate()->IsCurrencyToken(); }
         bool IsNotEmptyBag() const;
-        bool IsBroken() const { return GetUInt32Value(ITEM_FIELD_MAXDURABILITY) > 0 && GetUInt32Value(ITEM_FIELD_DURABILITY) == 0; }
+        bool IsBroken() const { return GetUInt32Value(ITEM_FIELD_MAX_DURABILITY) > 0 && GetUInt32Value(ITEM_FIELD_DURABILITY) == 0; }
         void SetDurability(uint32 durability) { SetUInt32Value(ITEM_FIELD_DURABILITY, durability); }
-        void SetMaxDurability(uint32 maxDurability) { SetUInt32Value(ITEM_FIELD_MAXDURABILITY, maxDurability); }
+        void SetMaxDurability(uint32 maxDurability) { SetUInt32Value(ITEM_FIELD_MAX_DURABILITY, maxDurability); }
         bool CanBeTraded(bool mail = false, bool trade = false) const;
         void SetInTrade(bool b = true) { mb_in_trade = b; }
         bool IsInTrade() const { return mb_in_trade; }
 
-        uint64 CalculateDurabilityRepairCost(float discount) const;
+        uint64 CalculateDurabilityRepairCost(float discount, bool useRateConfig = true) const;
 
         bool HasEnchantRequiredSkill(Player const* player) const;
         uint32 GetEnchantRequiredLevel() const;
@@ -281,7 +317,7 @@ class TC_GAME_API Item : public Object
         uint32 GetEnchantmentId(EnchantmentSlot slot)       const { return GetUInt32Value(ITEM_FIELD_ENCHANTMENT + slot * MAX_ENCHANTMENT_OFFSET + ENCHANTMENT_ID_OFFSET); }
         uint32 GetEnchantmentDuration(EnchantmentSlot slot) const { return GetUInt32Value(ITEM_FIELD_ENCHANTMENT + slot * MAX_ENCHANTMENT_OFFSET + ENCHANTMENT_DURATION_OFFSET); }
         uint32 GetEnchantmentCharges(EnchantmentSlot slot)  const { return GetUInt32Value(ITEM_FIELD_ENCHANTMENT + slot * MAX_ENCHANTMENT_OFFSET + ENCHANTMENT_CHARGES_OFFSET); }
-        DynamicFieldStructuredView<ItemDynamicFieldGems> GetGems() const;
+        std::span<ItemDynamicFieldGems const> GetGems() const;
         ItemDynamicFieldGems const* GetGem(uint16 slot) const;
         void SetGem(uint16 slot, ItemDynamicFieldGems const* gem, uint32 gemScalingLevel);
 
@@ -293,7 +329,6 @@ class TC_GAME_API Item : public Object
         void SendTimeUpdate(Player* owner);
         void UpdateDuration(Player* owner, uint32 diff);
         void SetCreatePlayedTime(uint32 createPlayedTime) { SetUInt32Value(ITEM_FIELD_CREATE_PLAYED_TIME, createPlayedTime); }
-
         // spell charges (signed but stored as unsigned)
         int32 GetSpellCharges(uint8 index/*0..5*/ = 0) const { return GetInt32Value(ITEM_FIELD_SPELL_CHARGES + index); }
         void SetSpellCharges(uint8 index/*0..5*/, int32 value) { SetInt32Value(ITEM_FIELD_SPELL_CHARGES + index, value); }
@@ -334,10 +369,12 @@ class TC_GAME_API Item : public Object
         ItemModifiedAppearanceEntry const* GetItemModifiedAppearance() const;
         float GetRepairCostMultiplier() const { return _bonusData.RepairCostMultiplier; }
         uint32 GetScalingStatDistribution() const { return _bonusData.ScalingStatDistribution; }
+        uint32 GetSandboxScalingId() const { return _bonusData.SandboxScalingId; }
         ItemDisenchantLootEntry const* GetDisenchantLoot(Player const* owner) const;
         static ItemDisenchantLootEntry const* GetDisenchantLoot(ItemTemplate const* itemTemplate, uint32 quality, uint32 itemLevel);
         void SetFixedLevel(uint8 level);
-        Trinity::IteratorPair<ItemEffectEntry const* const*> GetEffects() const { return { std::make_pair(&_bonusData.Effects[0], &_bonusData.Effects[0] + _bonusData.EffectCount) }; }
+        std::span<ItemEffectEntry const* const> GetEffects() const { return { _bonusData.Effects.data(), _bonusData.EffectCount }; }
+        uint32 GetItemLimitCategory() const { return _bonusData.LimitCategory; }
 
         // Item Refund system
         void SetNotRefundable(Player* owner, bool changestate = true, CharacterDatabaseTransaction* trans = nullptr, bool addToCollection = true);
@@ -349,9 +386,8 @@ class TC_GAME_API Item : public Object
         uint64 GetPaidMoney() const { return m_paidMoney; }
         uint32 GetPaidExtendedCost() const { return m_paidExtendedCost; }
 
-        void UpdatePlayedTime(Player* owner);
-        uint32 GetPlayedTime();
-        bool IsRefundExpired();
+        uint32 GetPlayedTime() const;
+        bool IsRefundExpired() const;
 
         // Soulbound trade system
         void SetSoulboundTradeable(GuidSet const& allowedLooters);
@@ -359,7 +395,7 @@ class TC_GAME_API Item : public Object
         bool CheckSoulboundTradeExpire();
 
         void BuildUpdate(UpdateDataMapType&) override;
-        void BuildDynamicValuesUpdate(uint8 updatetype, ByteBuffer* data, Player* target) const override;
+        void BuildDynamicValuesUpdate(uint8 updateType, ByteBuffer& data, Player const* target) const override;
         bool AddToObjectUpdate() override;
         void RemoveFromObjectUpdate() override;
 
@@ -371,7 +407,7 @@ class TC_GAME_API Item : public Object
         static bool CanTransmogrifyItemWithItem(Item const* item, ItemModifiedAppearanceEntry const* itemModifiedAppearance);
         uint32 GetBuyPrice(Player const* owner, bool& standardPrice) const;
         static uint32 GetBuyPrice(ItemTemplate const* proto, uint32 quality, uint32 itemLevel, bool& standardPrice);
-        uint32 GetSellPrice(Player const* owner) const;
+        uint32 GetSellPrice(Player const* owner, bool forVendor = false) const;
         static uint32 GetSellPrice(ItemTemplate const* proto, uint32 quality, uint32 itemLevel);
 
         uint32 GetVisibleEntry(Player const* owner) const;
@@ -387,8 +423,8 @@ class TC_GAME_API Item : public Object
 
         bool IsArtifactDisabled() const;
 
-        DynamicFieldStructuredView<ItemDynamicFieldArtifactPowers> GetArtifactPowers() const { return GetDynamicStructuredValues<ItemDynamicFieldArtifactPowers>(ITEM_DYNAMIC_FIELD_ARTIFACT_POWERS); }
-        ItemDynamicFieldArtifactPowers const* GetArtifactPower(uint32 artifactPowerId) const;
+        std::span<ItemDynamicFieldArtifactPower const> GetArtifactPowers() const { return GetDynamicValues<ItemDynamicFieldArtifactPower>(ITEM_DYNAMIC_FIELD_ARTIFACT_POWERS); }
+        ItemDynamicFieldArtifactPower const* GetArtifactPower(uint32 artifactPowerId) const;
         void AddArtifactPower(ArtifactPowerData const* artifactPower);
         void SetArtifactPower(uint16 artifactPowerId, uint8 purchasedRank, uint8 currentRankWithBonus);
 
@@ -426,7 +462,8 @@ class TC_GAME_API Item : public Object
         GuidSet allowedGUIDs;
         ItemRandomBonusListId m_randomBonusListId;          // store separately to easily find which bonus list is the one randomly given for stat rerolling
         ObjectGuid m_childItem;
-        std::unordered_map<uint32, uint16> m_artifactPowerIdToIndex;
         std::array<uint32, MAX_ITEM_PROTO_SOCKETS> m_gemScalingLevels;
+
+        int32 GetArtifactPowerIndex(uint32 artifactPowerId) const;
 };
 #endif

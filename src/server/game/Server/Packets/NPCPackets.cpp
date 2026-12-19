@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2008-2018 TrinityCore <https://www.trinitycore.org/>
+ * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -45,13 +45,13 @@ WorldPacket const* WorldPackets::NPC::GossipMessage::Write()
     _worldPacket << GossipGUID;
     _worldPacket << int32(GossipID);
     _worldPacket << int32(FriendshipFactionID);
-    _worldPacket << int32(TextID);
+    _worldPacket << OptionalInit(BroadcastTextID);
     _worldPacket << uint32(GossipOptions.size());
     _worldPacket << uint32(GossipText.size());
 
     for (ClientGossipOptions const& options : GossipOptions)
     {
-        _worldPacket << int32(options.ClientOption);
+        _worldPacket << int32(options.GossipOptionID);
         _worldPacket << uint8(options.OptionNPC);
         _worldPacket << int8(options.OptionFlags);
         _worldPacket << int32(options.OptionCost);

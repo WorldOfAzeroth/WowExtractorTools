@@ -16,9 +16,12 @@
  */
 
 #include "HotfixPackets.h"
+#include "PacketOperators.h"
 #include "PacketUtilities.h"
 
-void WorldPackets::Hotfix::DBQueryBulk::Read()
+namespace WorldPackets::Hotfix
+{
+void DBQueryBulk::Read()
 {
     _worldPacket >> TableHash;
 
@@ -32,29 +35,29 @@ void WorldPackets::Hotfix::DBQueryBulk::Read()
     }
 }
 
-WorldPacket const* WorldPackets::Hotfix::DBReply::Write()
+WorldPacket const* DBReply::Write()
 {
     _worldPacket << uint32(TableHash);
     _worldPacket << uint32(RecordID);
     _worldPacket << uint32(Timestamp);
     _worldPacket.WriteBit(Allow);
-    _worldPacket << uint32(Data.size());
+    _worldPacket << Size<uint32>(Data);
     _worldPacket.append(Data);
 
     return &_worldPacket;
 }
 
-WorldPacket const* WorldPackets::Hotfix::AvailableHotfixes::Write()
+WorldPacket const* AvailableHotfixes::Write()
 {
     _worldPacket << int32(HotfixCacheVersion);
-    _worldPacket << uint32(Hotfixes.size());
-    for (auto const& hotfixEntry : Hotfixes)
-        _worldPacket << uint64(hotfixEntry.first);
+    _worldPacket << Size<uint32>(Hotfixes);
+    for (auto const& hotfixId : Hotfixes)
+        _worldPacket << uint64(hotfixId);
 
     return &_worldPacket;
 }
 
-void WorldPackets::Hotfix::HotfixRequest::Read()
+void HotfixRequest::Read()
 {
     uint32 hotfixCount = _worldPacket.read<uint32>();
     if (hotfixCount > sDB2Manager.GetHotfixData().size())
@@ -65,7 +68,7 @@ void WorldPackets::Hotfix::HotfixRequest::Read()
         _worldPacket >> hotfixId;
 }
 
-ByteBuffer& operator<<(ByteBuffer& data, WorldPackets::Hotfix::HotfixResponse::HotfixData const& hotfixData)
+ByteBuffer& operator<<(ByteBuffer& data, HotfixResponse::HotfixData const& hotfixData)
 {
     data << uint64(hotfixData.ID);
     data << int32(hotfixData.RecordID);
@@ -81,11 +84,12 @@ ByteBuffer& operator<<(ByteBuffer& data, WorldPackets::Hotfix::HotfixResponse::H
     return data;
 }
 
-WorldPacket const* WorldPackets::Hotfix::HotfixResponse::Write()
+WorldPacket const* HotfixResponse::Write()
 {
-    _worldPacket << uint32(Hotfixes.size());
+    _worldPacket << Size<uint32>(Hotfixes);
     for (HotfixData const& hotfix : Hotfixes)
         _worldPacket << hotfix;
 
     return &_worldPacket;
+}
 }

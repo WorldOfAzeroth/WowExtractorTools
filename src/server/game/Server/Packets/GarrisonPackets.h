@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2008-2018 TrinityCore <https://www.trinitycore.org/>
+ * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -73,9 +73,9 @@ namespace WorldPackets
         {
             uint32 GarrPlotInstanceID = 0;
             uint32 GarrBuildingID = 0;
-            time_t TimeBuilt = time_t(0);
+            Timestamp<> TimeBuilt;
             uint32 CurrentGarSpecID = 0;
-            time_t TimeSpecCooldown = time_t(2288912640);   // 06/07/1906 18:35:44 - another in the series of magic blizz dates
+            Timestamp<> TimeSpecCooldown = time_t(2288912640);   // 06/07/1906 18:35:44 - another in the series of magic blizz dates
             bool Active = false;
         };
 
@@ -101,11 +101,11 @@ namespace WorldPackets
         {
             uint64 DbID = 0;
             uint32 MissionRecID = 0;
-            time_t OfferTime = time_t(0);
-            uint32 OfferDuration = 0;
-            time_t StartTime = time_t(2288912640);
-            uint32 TravelDuration = 0;
-            uint32 MissionDuration = 0;
+            Timestamp<> OfferTime;
+            Duration<Seconds> OfferDuration;
+            Timestamp<> StartTime = time_t(2288912640);
+            Duration<Seconds> TravelDuration;
+            Duration<Seconds> MissionDuration;
             uint32 MissionState = 0;
             uint32 Unknown1 = 0;
             uint32 Unknown2 = 0;
@@ -125,13 +125,13 @@ namespace WorldPackets
         struct GarrisonMissionAreaBonus
         {
             uint32 GarrMssnBonusAbilityID = 0;
-            time_t StartTime = time_t(0);
+            Timestamp<> StartTime;
         };
 
         struct GarrisonTalent
         {
             int32 GarrTalentID = 0;
-            time_t ResearchStartTime = time_t(0);
+            Timestamp<> ResearchStartTime;
             int32 Flags = 0;
         };
 

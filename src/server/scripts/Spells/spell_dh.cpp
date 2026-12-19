@@ -1149,8 +1149,8 @@ class spell_dh_demonic : public SpellScript
         Spell* spell = new Spell(caster, sSpellMgr->AssertSpellInfo(_transformSpellId, DIFFICULTY_NONE),
             TRIGGERED_IGNORE_SPELL_AND_CATEGORY_CD | TRIGGERED_IGNORE_CAST_IN_PROGRESS | TRIGGERED_DONT_REPORT_CAST_ERROR,
             ObjectGuid::Empty, GetSpell()->m_castId);
-        spell->m_SpellVisual.SpellXSpellVisualID = 0;
-        spell->m_SpellVisual.ScriptVisualID = 0;
+        spell->m_spellXSpellVisualID.SpellXSpellVisualID = 0;
+        spell->m_spellXSpellVisualID.ScriptVisualID = 0;
         spell->SetSpellValue({ SPELLVALUE_DURATION, duration });
         spell->prepare(targets);
     }

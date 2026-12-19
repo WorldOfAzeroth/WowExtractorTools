@@ -84,7 +84,6 @@ namespace Movement
         int32           point_Idx_offset;
         float           velocity;
         Optional<SpellEffectExtraData> spell_effect_extra;
-        Optional<TurnData> turn;
         Optional<AnimTierTransition> anim_tier;
 
         void init_spline(MoveSplineInitArgs const& args);

@@ -209,44 +209,7 @@ OSSL_DISPATCH const HMAC_SHA256_method[] =
 
 namespace Trinity::Crypto
 {
-void RsaSignature::DigestGenerator::EVP_MD_Deleter::operator()(EVP_MD* md) const
-{
-    EVP_MD_free(md);
-}
 
-std::unique_ptr<EVP_MD, RsaSignature::DigestGenerator::EVP_MD_Deleter> RsaSignature::SHA256::GetGenerator() const
-{
-    return std::unique_ptr<EVP_MD, EVP_MD_Deleter>(EVP_MD_fetch(nullptr, OSSL_DIGEST_NAME_SHA2_256, "provider=default"));
-}
-
-OSSL_LIB_CTX* RsaSignature::SHA256::GetLib() const
-{
-    return nullptr;
-}
-
-std::unique_ptr<OSSL_PARAM[]> RsaSignature::SHA256::GetParams() const
-{
-    return nullptr;
-}
-
-std::unique_ptr<EVP_MD, RsaSignature::DigestGenerator::EVP_MD_Deleter> RsaSignature::HMAC_SHA256::GetGenerator() const
-{
-    return std::unique_ptr<EVP_MD, EVP_MD_Deleter>(EVP_MD_fetch(HmacSha256Md.GetLib(), OSSL_DIGEST_NAME_SHA2_256, "provider=trinity-rsa-hmac-sha256"));
-}
-
-OSSL_LIB_CTX* RsaSignature::HMAC_SHA256::GetLib() const
-{
-    return HmacSha256Md.GetLib();
-}
-
-std::unique_ptr<OSSL_PARAM[]> RsaSignature::HMAC_SHA256::GetParams() const
-{
-    return std::unique_ptr<OSSL_PARAM[]>(new OSSL_PARAM[2]
-    {
-        OSSL_PARAM_octet_ptr("hmac-key", const_cast<void**>(reinterpret_cast<void const* const*>(&_key)), _keyLength),
-        OSSL_PARAM_END
-    });
-}
 
 RsaSignature::RsaSignature() : _ctx(Impl::GenericHashImpl::MakeCTX())
 {
@@ -329,31 +292,35 @@ bool RsaSignature::LoadKeyFromString(std::string const& keyPem)
     return true;
 }
 
-bool RsaSignature::Sign(uint8 const* message, std::size_t messageLength, DigestGenerator& generator, std::vector<uint8>& output)
+std::size_t RsaSignature::GetOutputSize() const
 {
-    std::unique_ptr<EVP_MD, DigestGenerator::EVP_MD_Deleter> digestGenerator = generator.GetGenerator();
+    int outputSize = _key ? EVP_PKEY_get_size(_key) : 0;
+    return outputSize > 0 ? std::size_t(outputSize) : 0;
+}
 
-    auto keyCtx = make_unique_ptr_with_deleter<&EVP_PKEY_CTX_free>(EVP_PKEY_CTX_new_from_pkey(generator.GetLib(), _key, nullptr));
-    EVP_MD_CTX_set_pkey_ctx(_ctx, keyCtx.get());
-
-    std::unique_ptr<OSSL_PARAM[]> params = generator.GetParams();
-    int result = EVP_DigestSignInit_ex(_ctx, nullptr, EVP_MD_get0_name(digestGenerator.get()), generator.GetLib(),  nullptr, _key, params.get());
-
-    if (result == 0)
+bool RsaSignature::Sign(uint8 const* message, std::size_t messageLength, std::vector<uint8>& output) const
+{
+    if (!_key || messageLength != GetOutputSize())
         return false;
 
-    result = EVP_DigestSignUpdate(_ctx, message, messageLength);
-    if (result == 0)
+    auto keyCtx = make_unique_ptr_with_deleter<&EVP_PKEY_CTX_free>(EVP_PKEY_CTX_new_from_pkey(nullptr, _key, nullptr));
+    if (!keyCtx || EVP_PKEY_sign_init(keyCtx.get()) <= 0 || EVP_PKEY_CTX_set_rsa_padding(keyCtx.get(), RSA_NO_PADDING) <= 0)
         return false;
 
-    size_t signatureLength = 0;
-    result = EVP_DigestSignFinal(_ctx, nullptr, &signatureLength);
-    if (result == 0)
+    std::vector<uint8> input(message, message + messageLength);
+    std::reverse(input.begin(), input.end());
+
+    std::size_t signatureLength = GetOutputSize();
+    output.resize(signatureLength);
+    if (EVP_PKEY_sign(keyCtx.get(), output.data(), &signatureLength, input.data(), input.size()) <= 0)
+    {
+        output.clear();
         return false;
+    }
 
     output.resize(signatureLength);
-    result = EVP_DigestSignFinal(_ctx, output.data(), &signatureLength);
     std::reverse(output.begin(), output.end());
-    return result != 0;
+    return true;
 }
+
 }

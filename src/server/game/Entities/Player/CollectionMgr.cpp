@@ -16,6 +16,7 @@
  */
 
 #include "CollectionMgr.h"
+#include "CollectionPackets.h"
 #include "DatabaseEnv.h"
 #include "DB2Stores.h"
 #include "Item.h"
@@ -24,6 +25,7 @@
 #include "ObjectMgr.h"
 #include "Player.h"
 #include "Timer.h"
+#include "TransmogMgr.h"
 #include "TransmogrificationPackets.h"
 #include "WorldSession.h"
 #include <boost/dynamic_bitset.hpp>
@@ -31,6 +33,7 @@
 namespace
 {
     MountDefinitionMap FactionSpecificMounts;
+    std::vector<uint32> DefaultWarbandScenes;
 }
 
 void CollectionMgr::LoadMountDefinitions()
@@ -85,18 +88,33 @@ namespace
     }
 }
 
-CollectionMgr::CollectionMgr(WorldSession* owner) : _owner(owner), _appearances(std::make_unique<boost::dynamic_bitset<uint32>>())
+CollectionMgr::CollectionMgr(WorldSession* owner) : _owner(owner),
+    _appearances(std::make_unique<boost::dynamic_bitset<uint32>>())
 {
 }
 
-CollectionMgr::~CollectionMgr()
+CollectionMgr::~CollectionMgr() = default;
+
+void CollectionMgr::LoadCharacterData()
 {
+    LoadToys();
+    LoadHeirlooms();
+    LoadMounts();
+    LoadItemAppearances();
+}
+
+void CollectionMgr::SaveToDB(LoginDatabaseTransaction trans)
+{
+    SaveAccountToys(trans);
+    SaveAccountHeirlooms(trans);
+    SaveAccountMounts(trans);
+    SaveAccountItemAppearances(trans);
 }
 
 void CollectionMgr::LoadToys()
 {
-    for (auto const& t : _toys)
-        _owner->GetPlayer()->AddToy(t.first, t.second.AsUnderlyingType());
+    for (auto const& [itemId, flags] : _toys)
+        _owner->GetPlayer()->AddToy(itemId, flags.AsUnderlyingType());
 }
 
 bool CollectionMgr::AddToy(uint32 itemId, bool isFavourite, bool hasFanfare)
@@ -104,6 +122,8 @@ bool CollectionMgr::AddToy(uint32 itemId, bool isFavourite, bool hasFanfare)
     if (UpdateAccountToys(itemId, isFavourite, hasFanfare))
     {
         _owner->GetPlayer()->AddToy(itemId, GetToyFlags(isFavourite, hasFanfare).AsUnderlyingType());
+        _owner->GetPlayer()->UpdateCriteria(CriteriaType::LearnToy, itemId);
+        _owner->GetPlayer()->UpdateCriteria(CriteriaType::LearnAnyToy, 1);
         return true;
     }
 
@@ -237,7 +257,11 @@ void CollectionMgr::LoadHeirlooms()
 void CollectionMgr::AddHeirloom(uint32 itemId, uint32 flags)
 {
     if (UpdateAccountHeirlooms(itemId, flags))
+    {
+        _owner->GetPlayer()->UpdateCriteria(CriteriaType::LearnHeirloom, itemId);
+        _owner->GetPlayer()->UpdateCriteria(CriteriaType::LearnAnyHeirloom, 1);
         _owner->GetPlayer()->AddHeirloom(itemId, flags);
+    }
 }
 
 void CollectionMgr::UpgradeHeirloom(uint32 itemId, int32 castItem)
@@ -270,8 +294,8 @@ void CollectionMgr::UpgradeHeirloom(uint32 itemId, int32 castItem)
         item->AddBonuses(bonusId);
 
     // Get heirloom offset to update only one part of dynamic field
-    std::vector<uint32> const& fields = player->GetDynamicValues(PLAYER_DYNAMIC_FIELD_HEIRLOOMS);
-    uint16 offset = uint16(std::find(fields.begin(), fields.end(), itemId) - fields.begin());
+    auto const& heirlooms = player->GetDynamicValues(PLAYER_DYNAMIC_FIELD_HEIRLOOMS);
+    uint32 offset = uint32(std::ranges::distance(heirlooms.begin(), std::ranges::find(heirlooms, int32(itemId))));
 
     player->SetHeirloomFlags(offset, flags);
     itr->second.flags = flags;
@@ -310,8 +334,8 @@ void CollectionMgr::CheckHeirloomUpgrades(Item* item)
 
         if (newItemId)
         {
-            std::vector<uint32> const& fields = player->GetDynamicValues(PLAYER_DYNAMIC_FIELD_HEIRLOOMS);
-            uint16 offset = uint16(std::find(fields.begin(), fields.end(), itr->first) - fields.begin());
+            auto const& heirlooms = player->GetDynamicValues(PLAYER_DYNAMIC_FIELD_HEIRLOOMS);
+            uint32 offset = uint32(std::ranges::distance(heirlooms.begin(), std::ranges::find(heirlooms, int32(itemId))));
 
             player->SetHeirloom(offset, newItemId);
             player->SetHeirloomFlags(offset, 0);
@@ -322,7 +346,7 @@ void CollectionMgr::CheckHeirloomUpgrades(Item* item)
             return;
         }
 
-        std::vector<uint32> const& bonusListIDs = item->GetDynamicValues(ITEM_DYNAMIC_FIELD_BONUSLIST_IDS);
+        std::vector<int32> const& bonusListIDs = item->GetBonusListIDs();
 
         for (uint32 bonusId : bonusListIDs)
         {
@@ -333,7 +357,7 @@ void CollectionMgr::CheckHeirloomUpgrades(Item* item)
             }
         }
 
-        if (std::find(bonusListIDs.begin(), bonusListIDs.end(), int32(itr->second.bonusId)) == bonusListIDs.end())
+        if (!advstd::ranges::contains(bonusListIDs, int32(itr->second.bonusId)))
             item->AddBonuses(itr->second.bonusId);
     }
 }
@@ -391,12 +415,8 @@ bool CollectionMgr::AddMount(uint32 spellId, MountStatusFlags flags, bool factio
     _mounts.insert(MountContainer::value_type(spellId, flags));
 
     // Mount condition only applies to using it, should still learn it.
-    if (mount->PlayerConditionID)
-    {
-        PlayerConditionEntry const* playerCondition = sPlayerConditionStore.LookupEntry(mount->PlayerConditionID);
-        if (playerCondition && !ConditionMgr::IsPlayerMeetingCondition(player, playerCondition))
-            return false;
-    }
+    if (!ConditionMgr::IsPlayerMeetingCondition(player, mount->PlayerConditionID))
+        return false;
 
     if (!learned)
     {
@@ -439,6 +459,7 @@ void CollectionMgr::SendSingleMountUpdate(std::pair<uint32, MountStatusFlags> mo
     player->SendDirectMessage(mountUpdate.Write());
 }
 
+template <std::invocable<uint32> OutputAction>
 struct DynamicBitsetBlockOutputIterator
 {
     using iterator_category = std::output_iterator_tag;
@@ -447,11 +468,11 @@ struct DynamicBitsetBlockOutputIterator
     using pointer = void;
     using reference = void;
 
-    explicit DynamicBitsetBlockOutputIterator(std::function<void(uint32)>&& action) : _action(std::forward<std::function<void(uint32)>>(action)) { }
+    explicit DynamicBitsetBlockOutputIterator(OutputAction const& action) : _action(&action) { }
 
     DynamicBitsetBlockOutputIterator& operator=(uint32 value)
     {
-        _action(value);
+        std::invoke(*_action, value);
         return *this;
     }
 
@@ -460,7 +481,7 @@ struct DynamicBitsetBlockOutputIterator
     DynamicBitsetBlockOutputIterator operator++(int) { return *this; }
 
 private:
-    std::function<void(uint32)> _action;
+    OutputAction const* _action;
 };
 
 void CollectionMgr::LoadItemAppearances()
@@ -471,8 +492,8 @@ void CollectionMgr::LoadItemAppearances()
         owner->AddTransmogBlock(blockValue);
     }));
 
-    for (auto itr = _temporaryAppearances.begin(); itr != _temporaryAppearances.end(); ++itr)
-        owner->AddConditionalTransmog(itr->first);
+    for (auto const& [itemModifiedAppearanceId, _] : _temporaryAppearances)
+        owner->AddConditionalTransmog(itemModifiedAppearanceId);
 }
 
 void CollectionMgr::LoadAccountItemAppearances(PreparedQueryResult knownAppearances, PreparedQueryResult favoriteAppearances)
@@ -491,14 +512,15 @@ void CollectionMgr::LoadAccountItemAppearances(PreparedQueryResult knownAppearan
 
         } while (knownAppearances->NextRow());
 
-        _appearances->init_from_block_range(blocks.begin(), blocks.end());
+        _appearances->resize(blocks.size() * 32);
+        boost::from_block_range(blocks.begin(), blocks.end(), *_appearances);
     }
 
     if (favoriteAppearances)
     {
         do
         {
-            _favoriteAppearances[favoriteAppearances->Fetch()[0].GetUInt32()] = FavoriteAppearanceState::Unchanged;
+            _favoriteAppearances[favoriteAppearances->Fetch()[0].GetUInt32()] = CollectionItemState::Unchanged;
         } while (favoriteAppearances->NextRow());
     }
 
@@ -508,14 +530,18 @@ void CollectionMgr::LoadAccountItemAppearances(PreparedQueryResult knownAppearan
         134110, // Hidden Helm
         134111, // Hidden Cloak
         134112, // Hidden Shoulder
+        168659, // Hidden Chestpiece
         142503, // Hidden Shirt
         142504, // Hidden Tabard
-        143539  // Hidden Belt
+        168665, // Hidden Bracers
+        158329, // Hidden Gloves
+        143539, // Hidden Belt
+        168664  // Hidden Boots
     };
 
     for (uint32 hiddenItem : hiddenAppearanceItems)
     {
-        ItemModifiedAppearanceEntry const* hiddenAppearance = sDB2Manager.GetItemModifiedAppearance(hiddenItem, 0);
+        ItemModifiedAppearanceEntry const* hiddenAppearance = TransmogMgr::GetDefaultItemModifiedAppearance(hiddenItem);
         ASSERT(hiddenAppearance);
         if (_appearances->size() <= hiddenAppearance->ID)
             _appearances->resize(hiddenAppearance->ID + 1);
@@ -527,7 +553,7 @@ void CollectionMgr::LoadAccountItemAppearances(PreparedQueryResult knownAppearan
 void CollectionMgr::SaveAccountItemAppearances(LoginDatabaseTransaction trans)
 {
     uint16 blockIndex = 0;
-    boost::to_block_range(*_appearances, DynamicBitsetBlockOutputIterator([this, &blockIndex, trans](uint32 blockValue)
+    boost::to_block_range(*_appearances, DynamicBitsetBlockOutputIterator([this, &blockIndex, trans = trans.get()](uint32 blockValue)
     {
         if (blockValue) // this table is only appended/bits are set (never cleared) so don't save empty blocks
         {
@@ -546,43 +572,28 @@ void CollectionMgr::SaveAccountItemAppearances(LoginDatabaseTransaction trans)
     {
         switch (itr->second)
         {
-            case FavoriteAppearanceState::New:
+            case CollectionItemState::New:
                 stmt = LoginDatabase.GetPreparedStatement(LOGIN_INS_BNET_ITEM_FAVORITE_APPEARANCE);
                 stmt->setUInt32(0, _owner->GetBattlenetAccountId());
                 stmt->setUInt32(1, itr->first);
                 trans->Append(stmt);
-                itr->second = FavoriteAppearanceState::Unchanged;
+                itr->second = CollectionItemState::Unchanged;
                 ++itr;
                 break;
-            case FavoriteAppearanceState::Removed:
+            case CollectionItemState::Removed:
                 stmt = LoginDatabase.GetPreparedStatement(LOGIN_DEL_BNET_ITEM_FAVORITE_APPEARANCE);
                 stmt->setUInt32(0, _owner->GetBattlenetAccountId());
                 stmt->setUInt32(1, itr->first);
                 trans->Append(stmt);
                 itr = _favoriteAppearances.erase(itr);
                 break;
-            case FavoriteAppearanceState::Unchanged:
+            case CollectionItemState::Unchanged:
+            case CollectionItemState::Changed:
                 ++itr;
                 break;
         }
     }
 }
-
-uint32 const PlayerClassByArmorSubclass[MAX_ITEM_SUBCLASS_ARMOR] =
-{
-    CLASSMASK_ALL_PLAYABLE,                                                                                                 //ITEM_SUBCLASS_ARMOR_MISCELLANEOUS
-    (1 << (CLASS_PRIEST - 1)) | (1 << (CLASS_MAGE - 1)) | (1 << (CLASS_WARLOCK - 1)),                                       //ITEM_SUBCLASS_ARMOR_CLOTH
-    (1 << (CLASS_ROGUE - 1)) | (1 << (CLASS_MONK - 1)) | (1 << (CLASS_DRUID - 1)) | (1 << (CLASS_DEMON_HUNTER - 1)),        //ITEM_SUBCLASS_ARMOR_LEATHER
-    (1 << (CLASS_HUNTER - 1)) | (1 << (CLASS_SHAMAN - 1)),                                                                  //ITEM_SUBCLASS_ARMOR_MAIL
-    (1 << (CLASS_WARRIOR - 1)) | (1 << (CLASS_PALADIN - 1)) | (1 << (CLASS_DEATH_KNIGHT - 1)),                              //ITEM_SUBCLASS_ARMOR_PLATE
-    CLASSMASK_ALL_PLAYABLE,                                                                                                 //ITEM_SUBCLASS_ARMOR_BUCKLER
-    (1 << (CLASS_WARRIOR - 1)) | (1 << (CLASS_PALADIN - 1)) | (1 << (CLASS_SHAMAN - 1)),                                    //ITEM_SUBCLASS_ARMOR_SHIELD
-    1 << (CLASS_PALADIN - 1),                                                                                               //ITEM_SUBCLASS_ARMOR_LIBRAM
-    1 << (CLASS_DRUID - 1),                                                                                                 //ITEM_SUBCLASS_ARMOR_IDOL
-    1 << (CLASS_SHAMAN - 1),                                                                                                //ITEM_SUBCLASS_ARMOR_TOTEM
-    1 << (CLASS_DEATH_KNIGHT - 1),                                                                                          //ITEM_SUBCLASS_ARMOR_SIGIL
-    (1 << (CLASS_PALADIN - 1)) | (1 << (CLASS_DEATH_KNIGHT - 1)) | (1 << (CLASS_SHAMAN - 1)) | (1 << (CLASS_DRUID - 1)),    //ITEM_SUBCLASS_ARMOR_RELIC
-};
 
 void CollectionMgr::AddItemAppearance(Item* item)
 {
@@ -604,7 +615,7 @@ void CollectionMgr::AddItemAppearance(Item* item)
 
 void CollectionMgr::AddItemAppearance(uint32 itemId, uint32 appearanceModId /*= 0*/)
 {
-    ItemModifiedAppearanceEntry const* itemModifiedAppearance = sDB2Manager.GetItemModifiedAppearance(itemId, appearanceModId);
+    ItemModifiedAppearanceEntry const* itemModifiedAppearance = TransmogMgr::GetItemModifiedAppearance(itemId, appearanceModId);
     if (!CanAddAppearance(itemModifiedAppearance))
         return;
 
@@ -613,11 +624,7 @@ void CollectionMgr::AddItemAppearance(uint32 itemId, uint32 appearanceModId /*= 
 
 void CollectionMgr::AddTransmogSet(uint32 transmogSetId)
 {
-    std::vector<TransmogSetItemEntry const*> const* items = sDB2Manager.GetTransmogSetItems(transmogSetId);
-    if (!items)
-        return;
-
-    for (TransmogSetItemEntry const* item : *items)
+    for (TransmogSetItemEntry const* item : TransmogMgr::GetTransmogSetItems(transmogSetId))
     {
         ItemModifiedAppearanceEntry const* itemModifiedAppearance = sItemModifiedAppearanceStore.LookupEntry(item->ItemModifiedAppearanceID);
         if (!itemModifiedAppearance)
@@ -629,13 +636,13 @@ void CollectionMgr::AddTransmogSet(uint32 transmogSetId)
 
 bool CollectionMgr::IsSetCompleted(uint32 transmogSetId) const
 {
-    std::vector<TransmogSetItemEntry const*> const* transmogSetItems = sDB2Manager.GetTransmogSetItems(transmogSetId);
-    if (!transmogSetItems)
+    std::span<TransmogSetItemEntry const* const> transmogSetItems = TransmogMgr::GetTransmogSetItems(transmogSetId);
+    if (transmogSetItems.empty())
         return false;
 
     std::array<int8, EQUIPMENT_SLOT_END> knownPieces;
     knownPieces.fill(-1);
-    for (TransmogSetItemEntry const* transmogSetItem : *transmogSetItems)
+    for (TransmogSetItemEntry const* transmogSetItem : transmogSetItems)
     {
         ItemModifiedAppearanceEntry const* itemModifiedAppearance = sItemModifiedAppearanceStore.LookupEntry(transmogSetItem->ItemModifiedAppearanceID);
         if (!itemModifiedAppearance)
@@ -654,7 +661,7 @@ bool CollectionMgr::IsSetCompleted(uint32 transmogSetId) const
         knownPieces[transmogSlot] = (hasAppearance && !isTemporary) ? 1 : 0;
     }
 
-    return std::find(knownPieces.begin(), knownPieces.end(), 0) == knownPieces.end();
+    return !advstd::ranges::contains(knownPieces, 0);
 }
 
 bool CollectionMgr::CanAddAppearance(ItemModifiedAppearanceEntry const* itemModifiedAppearance) const
@@ -672,12 +679,6 @@ bool CollectionMgr::CanAddAppearance(ItemModifiedAppearanceEntry const* itemModi
     if (!itemTemplate)
         return false;
 
-    if (!_owner->GetPlayer())
-        return false;
-
-    if (_owner->GetPlayer()->CanUseItem(itemTemplate) != EQUIP_ERR_OK)
-        return false;
-
     if (itemTemplate->HasFlag(ITEM_FLAG2_NO_SOURCE_FOR_ITEM_VISUAL) || itemTemplate->GetQuality() == ITEM_QUALITY_ARTIFACT)
         return false;
 
@@ -685,8 +686,6 @@ bool CollectionMgr::CanAddAppearance(ItemModifiedAppearanceEntry const* itemModi
     {
         case ITEM_CLASS_WEAPON:
         {
-            if (!(_owner->GetPlayer()->GetWeaponProficiency() & (1 << itemTemplate->GetSubClass())))
-                return false;
             if (itemTemplate->GetSubClass() == ITEM_SUBCLASS_WEAPON_EXOTIC ||
                 itemTemplate->GetSubClass() == ITEM_SUBCLASS_WEAPON_EXOTIC2 ||
                 itemTemplate->GetSubClass() == ITEM_SUBCLASS_WEAPON_MISCELLANEOUS ||
@@ -721,18 +720,11 @@ bool CollectionMgr::CanAddAppearance(ItemModifiedAppearanceEntry const* itemModi
                 default:
                     return false;
             }
-            if (itemTemplate->GetInventoryType() != INVTYPE_CLOAK)
-                if (!(PlayerClassByArmorSubclass[itemTemplate->GetSubClass()] & _owner->GetPlayer()->GetClassMask()))
-                    return false;
             break;
         }
         default:
             return false;
     }
-
-    if (itemTemplate->GetQuality() < ITEM_QUALITY_UNCOMMON)
-        if (!itemTemplate->HasFlag(ITEM_FLAG2_IGNORE_QUALITY_FOR_ITEM_VISUAL_SOURCE) || !itemTemplate->HasFlag(ITEM_FLAG3_ACTS_AS_TRANSMOG_HIDDEN_VISUAL_OPTION))
-            return false;
 
     if (itemModifiedAppearance->ID < _appearances->size() && _appearances->test(itemModifiedAppearance->ID))
         return false;
@@ -763,17 +755,26 @@ void CollectionMgr::AddItemAppearance(ItemModifiedAppearanceEntry const* itemMod
         _temporaryAppearances.erase(temporaryAppearance);
     }
 
+    owner->UpdateCriteria(CriteriaType::LearnAnyTransmog, 1);
+    owner->UpdateCriteria(CriteriaType::LearnTransmog, itemModifiedAppearance->ID);
+
     if (ItemEntry const* item = sItemStore.LookupEntry(itemModifiedAppearance->ItemID))
     {
         int32 transmogSlot = ItemTransmogrificationSlots[item->InventoryType];
         if (transmogSlot >= 0)
-            _owner->GetPlayer()->UpdateCriteria(CriteriaType::LearnAnyTransmogInSlot, transmogSlot, itemModifiedAppearance->ID);
+            owner->UpdateCriteria(CriteriaType::LearnAnyTransmogInSlot, transmogSlot, itemModifiedAppearance->ID);
     }
 
-    if (std::vector<TransmogSetEntry const*> const* sets = sDB2Manager.GetTransmogSetsForItemModifiedAppearance(itemModifiedAppearance->ID))
-        for (TransmogSetEntry const* set : *sets)
-            if (IsSetCompleted(set->ID))
-                _owner->GetPlayer()->UpdateCriteria(CriteriaType::CollectTransmogSetFromGroup, set->TransmogSetGroupID);
+    for (TransmogSetEntry const* set : TransmogMgr::GetTransmogSetsForItemModifiedAppearance(itemModifiedAppearance->ID))
+    {
+        if (IsSetCompleted(set->ID))
+        {
+            if (Quest const* quest = sObjectMgr->GetQuestTemplate(set->TrackingQuestID))
+                owner->RewardQuest(quest, LootItemType::Item, 0, owner, false);
+
+            owner->UpdateCriteria(CriteriaType::CollectTransmogSetFromGroup, set->TransmogSetGroupID);
+        }
+    }
 }
 
 void CollectionMgr::AddTemporaryAppearance(ObjectGuid const& itemGuid, ItemModifiedAppearanceEntry const* itemModifiedAppearance)
@@ -806,12 +807,12 @@ void CollectionMgr::RemoveTemporaryAppearance(Item* item)
 std::pair<bool, bool> CollectionMgr::HasItemAppearance(uint32 itemModifiedAppearanceId) const
 {
     if (itemModifiedAppearanceId < _appearances->size() && _appearances->test(itemModifiedAppearanceId))
-        return{ true, false };
+        return { true, false };
 
-    if (_temporaryAppearances.find(itemModifiedAppearanceId) != _temporaryAppearances.end())
-        return{ true,true };
+    if (_temporaryAppearances.contains(itemModifiedAppearanceId))
+        return { true, true };
 
-    return{ false,false };
+    return { false, false };
 }
 
 std::unordered_set<ObjectGuid> CollectionMgr::GetItemsProvidingTemporaryAppearance(uint32 itemModifiedAppearanceId) const
@@ -842,18 +843,18 @@ void CollectionMgr::SetAppearanceIsFavorite(uint32 itemModifiedAppearanceId, boo
     if (apply)
     {
         if (itr == _favoriteAppearances.end())
-            _favoriteAppearances[itemModifiedAppearanceId] = FavoriteAppearanceState::New;
-        else if (itr->second == FavoriteAppearanceState::Removed)
-            itr->second = FavoriteAppearanceState::Unchanged;
+            _favoriteAppearances[itemModifiedAppearanceId] = CollectionItemState::New;
+        else if (itr->second == CollectionItemState::Removed)
+            itr->second = CollectionItemState::Unchanged;
         else
             return;
     }
     else if (itr != _favoriteAppearances.end())
     {
-        if (itr->second == FavoriteAppearanceState::New)
+        if (itr->second == CollectionItemState::New)
             _favoriteAppearances.erase(itemModifiedAppearanceId);
         else
-            itr->second = FavoriteAppearanceState::Removed;
+            itr->second = CollectionItemState::Removed;
     }
     else
         return;
@@ -871,9 +872,9 @@ void CollectionMgr::SendFavoriteAppearances() const
     WorldPackets::Transmogrification::TransmogCollectionUpdate accountTransmogUpdate;
     accountTransmogUpdate.IsFullUpdate = true;
     accountTransmogUpdate.FavoriteAppearances.reserve(_favoriteAppearances.size());
-    for (auto itr = _favoriteAppearances.begin(); itr != _favoriteAppearances.end(); ++itr)
-        if (itr->second != FavoriteAppearanceState::Removed)
-            accountTransmogUpdate.FavoriteAppearances.push_back(itr->first);
+    for (auto [itemModifiedAppearanceId, state] : _favoriteAppearances)
+        if (state != CollectionItemState::Removed)
+            accountTransmogUpdate.FavoriteAppearances.push_back(itemModifiedAppearanceId);
 
     _owner->SendPacket(accountTransmogUpdate.Write());
 }

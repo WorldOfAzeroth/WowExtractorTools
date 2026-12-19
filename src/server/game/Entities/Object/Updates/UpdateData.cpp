@@ -1,6 +1,5 @@
 /*
- * Copyright (C) 2008-2018 TrinityCore <https://www.trinitycore.org/>
- * Copyright (C) 2005-2009 MaNGOS <http://getmangos.com/>
+ * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -19,13 +18,36 @@
 #include "UpdateData.h"
 #include "Errors.h"
 #include "WorldPacket.h"
-#include "Opcodes.h"
+#include <utility>
 
 UpdateData::UpdateData(uint32 map) : m_map(map), m_blockCount(0) { }
 
-void UpdateData::AddOutOfRangeGUID(GuidSet& guids)
+UpdateData::UpdateData(UpdateData&& right) noexcept :
+    m_map(right.m_map), m_blockCount(std::exchange(right.m_blockCount, 0)),
+    m_destroyGUIDs(std::move(right.m_destroyGUIDs)),
+    m_outOfRangeGUIDs(std::move(right.m_outOfRangeGUIDs)),
+    m_data(std::move(right.m_data))
 {
-    m_outOfRangeGUIDs.insert(guids.begin(), guids.end());
+}
+
+UpdateData& UpdateData::operator=(UpdateData&& right) noexcept
+{
+    if (this != &right)
+    {
+        m_map = right.m_map;
+        m_blockCount = std::exchange(right.m_blockCount, 0);
+        m_destroyGUIDs = std::move(right.m_destroyGUIDs);
+        m_outOfRangeGUIDs = std::move(right.m_outOfRangeGUIDs);
+        m_data = std::move(right.m_data);
+    }
+    return *this;
+}
+
+UpdateData::~UpdateData() = default;
+
+void UpdateData::AddDestroyObject(ObjectGuid guid)
+{
+    m_destroyGUIDs.insert(guid);
 }
 
 void UpdateData::AddOutOfRangeGUID(ObjectGuid guid)
@@ -33,27 +55,24 @@ void UpdateData::AddOutOfRangeGUID(ObjectGuid guid)
     m_outOfRangeGUIDs.insert(guid);
 }
 
-void UpdateData::AddUpdateBlock(const ByteBuffer &block)
-{
-    m_data.append(block);
-    ++m_blockCount;
-}
-
 bool UpdateData::BuildPacket(WorldPacket* packet)
 {
     ASSERT(packet->empty());                                // shouldn't happen
-    packet->Initialize(SMSG_UPDATE_OBJECT, 2 + 4 + (m_outOfRangeGUIDs.empty() ? 0 : 1 + 4 + 9 * m_outOfRangeGUIDs.size()) + m_data.wpos());
+    packet->Initialize(SMSG_UPDATE_OBJECT, 4 + 2 + 1 + (2 + 4 + 17 * (m_destroyGUIDs.size() + m_outOfRangeGUIDs.size())) + m_data.wpos());
 
     *packet << uint32(m_blockCount);
     *packet << uint16(m_map);
 
-    if (packet->WriteBit(!m_outOfRangeGUIDs.empty()))
+    if (packet->WriteBit(!m_outOfRangeGUIDs.empty() || !m_destroyGUIDs.empty()))
     {
-        *packet << uint16(0);   // object limit to instantly destroy - objects before this index on m_outOfRangeGUIDs list get "smoothly phased out"
-        *packet << uint32(m_outOfRangeGUIDs.size());
+        *packet << uint16(m_destroyGUIDs.size());
+        *packet << uint32(m_destroyGUIDs.size() + m_outOfRangeGUIDs.size());
 
-        for (GuidSet::const_iterator i = m_outOfRangeGUIDs.begin(); i != m_outOfRangeGUIDs.end(); ++i)
-            *packet << *i;
+        for (ObjectGuid const& destroyGuid : m_destroyGUIDs)
+            *packet << destroyGuid;
+
+        for (ObjectGuid const& outOfRangeGuid : m_outOfRangeGUIDs)
+            *packet << outOfRangeGuid;
     }
 
     *packet << uint32(m_data.size());
@@ -64,6 +83,7 @@ bool UpdateData::BuildPacket(WorldPacket* packet)
 void UpdateData::Clear()
 {
     m_data.clear();
+    m_destroyGUIDs.clear();
     m_outOfRangeGUIDs.clear();
     m_blockCount = 0;
     m_map = 0;

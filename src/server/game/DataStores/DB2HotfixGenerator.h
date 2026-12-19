@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2008-2018 TrinityCore <https://www.trinitycore.org/>
+ * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,10 +15,11 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef DB2HotfixGenerator_h__
-#define DB2HotfixGenerator_h__
+#ifndef TRINITYCORE_DB2_HOTFIX_GENERATOR_H
+#define TRINITYCORE_DB2_HOTFIX_GENERATOR_H
 
 #include "DB2Store.h"
+#include <initializer_list>
 #include <span>
 
 class TC_GAME_API DB2HotfixGeneratorBase
@@ -35,6 +36,7 @@ public:
     explicit DB2HotfixGenerator(DB2Storage<T>& storage) : _storage(storage), _count(0) { }
 
     void ApplyHotfix(uint32 id, void(*fixer)(T*), bool notifyClient = false) { ApplyHotfix({ &id, 1 }, fixer, notifyClient); }
+    void ApplyHotfix(std::initializer_list<uint32> ids, void(*fixer)(T*), bool notifyClient = false) { ApplyHotfix({ ids.begin(), ids.end() }, fixer, notifyClient); }
 
     uint32 GetAppliedHotfixesCount() const { return _count; }
 
@@ -57,10 +59,9 @@ public:
         }
     }
 
-
 private:
     DB2Storage<T>& _storage;
     uint32 _count;
 };
 
-#endif // DB2HotfixGenerator_h__
+#endif // TRINITYCORE_DB2_HOTFIX_GENERATOR_H

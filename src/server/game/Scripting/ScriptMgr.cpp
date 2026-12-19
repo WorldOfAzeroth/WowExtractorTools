@@ -2022,12 +2022,12 @@ void ScriptMgr::OnPlayerTalentsReset(Player* player, bool involuntarily)
     FOREACH_SCRIPT(PlayerScript)->OnTalentsReset(player, involuntarily);
 }
 
-void ScriptMgr::OnPlayerMoneyChanged(Player* player, int64& amount)
+void ScriptMgr::OnPlayerMoneyChanged(Player* player, int32& amount)
 {
     FOREACH_SCRIPT(PlayerScript)->OnMoneyChanged(player, amount);
 }
 
-void ScriptMgr::OnPlayerMoneyLimit(Player* player, int64 amount)
+void ScriptMgr::OnPlayerMoneyLimit(Player* player, int32 amount)
 {
     FOREACH_SCRIPT(PlayerScript)->OnMoneyLimit(player, amount);
 }

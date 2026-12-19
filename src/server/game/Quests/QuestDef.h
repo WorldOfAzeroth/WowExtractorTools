@@ -21,23 +21,23 @@
 #include "Common.h"
 #include "DatabaseEnvFwd.h"
 #include "EnumFlag.h"
+#include "Hash.h"
 #include "LootItemType.h"
 #include "Optional.h"
 #include "RaceMask.h"
 #include "SharedDefines.h"
-#include "WorldPacket.h"
+#include "UniqueTrackablePtr.h"
 #include <bitset>
+#include <unordered_set>
 #include <vector>
 
 class Player;
+class WorldPacket;
 enum Difficulty : uint8;
 
-namespace WorldPackets
+namespace WorldPackets::Quest
 {
-    namespace Quest
-    {
-        struct QuestRewards;
-    }
+    struct QuestRewards;
 }
 
 #define MAX_QUEST_LOG_SIZE 25
@@ -45,7 +45,6 @@ namespace WorldPackets
 #define QUEST_ITEM_DROP_COUNT 4
 #define QUEST_REWARD_CHOICES_COUNT 6
 #define QUEST_REWARD_ITEM_COUNT 4
-#define QUEST_DEPLINK_COUNT 10
 #define QUEST_REWARD_REPUTATIONS_COUNT 5
 #define QUEST_EMOTE_COUNT 4
 #define QUEST_REWARD_CURRENCY_COUNT 4
@@ -152,29 +151,60 @@ enum class QuestGiverStatus : uint32
 {
     None                                = 0x000000,
     Future                              = 0x000002,
-    Trivial                             = 0x000004,
-    TrivialRepeatableTurnin             = 0x000008,
-    TrivialDailyQuest                   = 0x000010,
-    Reward                              = 0x000020,
-    JourneyReward                       = 0x000040,
-    CovenantCallingReward               = 0x000080,
-    RepeatableTurnin                    = 0x000100,
-    DailyQuest                          = 0x000200,
-    Quest                               = 0x000400,
-    RewardCompleteNoPOI                 = 0x000800,
-    RewardCompletePOI                   = 0x001000,
-    LegendaryQuest                      = 0x002000,
-    LegendaryRewardCompleteNoPOI        = 0x004000,
-    LegendaryRewardCompletePOI          = 0x008000,
-    JourneyQuest                        = 0x010000,
-    JourneyRewardCompleteNoPOI          = 0x020000,
-    JourneyRewardCompletePOI            = 0x040000,
-    CovenantCallingQuest                = 0x080000,
-    CovenantCallingRewardCompleteNoPOI  = 0x100000,
-    CovenantCallingRewardCompletePOI    = 0x200000,
+    FutureJourneyQuest                  = 0x000004,
+    FutureLegendaryQuest                = 0x000008,
+    FutureImportantQuest                = 0x000010,
+    TrivialRepeatableTurnin             = 0x000020,
+    Trivial                             = 0x000040,
+    TrivialDailyQuest                   = 0x000080,
+    TrivialRepeatableQuest              = 0x000100,
+    TrivialMetaQuest                    = 0x000200,
+    TrivialJourneyQuest                 = 0x000400,
+    TrivialLegendaryQuest               = 0x000800,
+    TrivialImportantQuest               = 0x001000,
+    Reward                              = 0x002000,
+    RepeatableReward                    = 0x004000,
+    MetaReward                          = 0x008000,
+    JourneyReward                       = 0x010000,
+    CovenantCallingReward               = 0x020000,
+    LegendaryReward                     = 0x040000,
+    ImportantReward                     = 0x080000,
+    RepeatableTurnin                    = 0x100000,
+    QuestAccountCompleted               = 0x200000,
+    Quest                               = 0x400000,
+    DailyQuest                          = 0x800000,
+    RepeatableQuest                     = 0x000001000000,
+    MetaQuest                           = 0x000002000000,
+    CovenantCallingQuest                = 0x000004000000,
+    JourneyQuestAccountCompleted        = 0x000008000000,
+    JourneyQuest                        = 0x000010000000,
+    LegendaryQuestAccountCompleted      = 0x000020000000,
+    LegendaryQuest                      = 0x000040000000,
+    ImportantQuestAccountCompleted      = 0x000080000000,
+    ImportantQuest                      = 0x000100000000,
+    RewardCompleteNoPOI                 = 0x000200000000,
+    RewardCompletePOI                   = 0x000400000000,
+    RepeatableRewardCompleteNoPOI       = 0x000800000000,
+    RepeatableRewardCompletePOI         = 0x001000000000,
+    MetaQuestRewardCompleteNoPOI        = 0x002000000000,
+    MetaQuestRewardCompletePOI          = 0x004000000000,
+    CovenantCallingRewardCompleteNoPOI  = 0x008000000000,
+    CovenantCallingRewardCompletePOI    = 0x010000000000,
+    JourneyRewardCompleteNoPOI          = 0x020000000000,
+    JourneyRewardCompletePOI            = 0x040000000000,
+    LegendaryRewardCompleteNoPOI        = 0x080000000000,
+    LegendaryRewardCompletePOI          = 0x100000000000,
+    ImportantQuestRewardCompleteNoPOI   = 0x200000000000,
+    ImportantQuestRewardCompletePOI     = 0x400000000000,
 };
 
 DEFINE_ENUM_FLAG(QuestGiverStatus);
+
+
+inline constexpr QuestGiverStatus QuestGiverStatusFutureMask = QuestGiverStatus::Future
+    | QuestGiverStatus::FutureJourneyQuest
+    | QuestGiverStatus::FutureLegendaryQuest
+    | QuestGiverStatus::FutureImportantQuest;
 
 enum QuestFlags : uint32
 {
@@ -481,9 +511,15 @@ class TC_GAME_API Quest
     friend class ObjectMgr;
     friend class Player;
     friend class PlayerMenu;
+    struct QuestTemplateQueryResult;
     public:
         // Loading data. All queries are in ObjectMgr::LoadQuests()
-        explicit Quest(Field* questRecord);
+        explicit Quest(QueryResult const& questRecord);
+        explicit Quest(QuestTemplateQueryResult const& questRecord);
+        Quest(Quest const&) = delete;
+        Quest(Quest&&) = delete;
+        Quest& operator=(Quest const&) = delete;
+        Quest& operator=(Quest&&) = delete;
         ~Quest();
         void LoadRewardChoiceItems(Field* fields);
         void LoadQuestDetails(Field* fields);
@@ -495,7 +531,10 @@ class TC_GAME_API Quest
         void LoadQuestObjectiveVisualEffect(Field* fields);
 
         uint32 XPValue(Player const* player) const;
-        uint32 MoneyValue() const;
+        static uint32 XPValue(Player const* player, uint32 contentTuningId, uint32 xpDifficulty, float xpMultiplier = 1.0f, int32 expansion = -1);
+        uint32 MoneyValue(Player const* player) const;
+        uint32 MaxMoneyValue() const;
+        uint32 GetMaxMoneyReward() const;
         Optional<QuestTagType> GetQuestTag() const;
 
         bool HasFlag(QuestFlags flag) const { return (_flags & uint32(flag)) != 0; }
@@ -525,7 +564,7 @@ class TC_GAME_API Quest
         int32  GetQuestMaxScalingLevel() const { return _maxScalingLevel; }
         uint32 GetQuestInfoID() const { return _questInfoID; }
         uint32 GetAllowableClasses() const { return _allowableClasses; }
-        Trinity::RaceMask<uint64> GetAllowableRaces() const { return _allowableRaces; }
+        Trinity::RaceMask<int32, 2> GetAllowableRaces() const { return _allowableRaces; }
         uint32 GetRequiredSkill() const { return _requiredSkillId; }
         uint32 GetRequiredSkillValue() const { return _requiredSkillPoints; }
         uint32 GetRequiredMinRepFaction() const { return _requiredMinRepFaction; }
@@ -538,7 +577,7 @@ class TC_GAME_API Quest
         uint32 GetNextQuestId() const { return _nextQuestID; }
         int32  GetExclusiveGroup() const { return _exclusiveGroup; }
         int32  GetBreadcrumbForQuestId() const { return _breadcrumbForQuestId; }
-        uint32 GetNextQuestInChain() const { return _nextQuestInChain; }
+        uint32 GetNextQuestInChain() const { return _rewardNextQuest; }
         int32  GetRewArenaPoints() const {return _rewardArenaPoints; }
         uint32 GetXPDifficulty() const { return _rewardXPDifficulty; }
         float  GetXPMultiplier() const { return _rewardXPMultiplier; }
@@ -571,8 +610,8 @@ class TC_GAME_API Quest
         uint32 GetRewMailSenderEntry() const { return _rewardMailSenderEntry; }
         uint32 GetRewTitle() const { return _rewardTitleId; }
         uint32 GetPOIContinent() const { return _poiContinent; }
-        float GetPOIx() const { return _poix; }
-        float GetPOIy() const { return _poiy; }
+        float GetPOIx() const { return _poiX; }
+        float GetPOIy() const { return _poiY; }
         uint32 GetPOIPriority() const { return _poiPriority; }
         uint32 GetSoundAccept() const { return _soundAccept; }
         uint32 GetSoundTurnIn() const { return _soundTurnIn; }
@@ -608,15 +647,15 @@ class TC_GAME_API Quest
         bool CanIncreaseRewardedQuestCounters() const;
 
         // multiple values
-        std::array<uint32, QUEST_REWARD_DISPLAY_SPELL_COUNT> RewardDisplaySpell;
-        std::array<uint32, QUEST_REWARD_ITEM_COUNT> RewardItemId = { };
-        std::array<uint32, QUEST_REWARD_ITEM_COUNT> RewardItemCount = { };
+        std::array<int32, QUEST_REWARD_DISPLAY_SPELL_COUNT> RewardDisplaySpell;
         std::array<uint32, QUEST_ITEM_DROP_COUNT> ItemDrop = { };
         std::array<uint32, QUEST_ITEM_DROP_COUNT> ItemDropQuantity = { };
         std::array<LootItemType, QUEST_REWARD_CHOICES_COUNT> RewardChoiceItemType = { };
         std::array<uint32, QUEST_REWARD_CHOICES_COUNT> RewardChoiceItemId = { };
         std::array<uint32, QUEST_REWARD_CHOICES_COUNT> RewardChoiceItemCount = { };
         std::array<uint32, QUEST_REWARD_CHOICES_COUNT> RewardChoiceItemDisplayId = { };
+        std::array<uint32, QUEST_REWARD_ITEM_COUNT> RewardItemId = { };
+        std::array<uint32, QUEST_REWARD_ITEM_COUNT> RewardItemCount = { };
         std::array<uint32, QUEST_REWARD_REPUTATIONS_COUNT> RewardFactionId = { };
         std::array<int32, QUEST_REWARD_REPUTATIONS_COUNT>  RewardFactionValue = { };
         std::array<int32, QUEST_REWARD_REPUTATIONS_COUNT>  RewardFactionOverride = { };
@@ -644,13 +683,15 @@ class TC_GAME_API Quest
         // Helpers
         static uint32 RoundXPValue(uint32 xp);
 
+        Trinity::unique_weak_ptr<Quest> GetWeakPtr() const { return _weakRef; }
+
         std::vector<uint32> DependentPreviousQuests;
         std::vector<uint32> DependentBreadcrumbQuests;
-        std::array<WorldPacket, TOTAL_LOCALES> QueryData;
+        std::unique_ptr<WorldPacket[]> QueryData;
 
     private:
-        uint32 _rewChoiceItemsCount = 0;
         uint32 _rewItemsCount = 0;
+        uint32 _rewChoiceItemsCount = 0;
         uint16 _eventIdForQuest = 0;
         uint32 _rewCurrencyCount = 0;
 
@@ -660,11 +701,11 @@ class TC_GAME_API Quest
         int32  _level;
         uint32 _packageID = 0;
         int32  _minLevel;
-        uint32 _maxScalingLevel = 0;
+        int32 _maxScalingLevel = 0;
         int32 _questSortID = 0;
         uint32 _questInfoID = 0;
         uint32 _suggestedPlayers = 0;
-        uint32 _nextQuestInChain = 0;
+        uint32 _rewardNextQuest = 0;
         uint32 _rewardXPDifficulty = 0;
         float _rewardXPMultiplier = 0.f;
         uint32 _rewardMoneyDifficulty = 0;
@@ -680,8 +721,8 @@ class TC_GAME_API Quest
         uint32 _flags = 0;
         uint32 _flagsEx = 0;
         uint32 _poiContinent = 0;
-        float _poix = 0.f;
-        float _poiy = 0.f;
+        float _poiX = 0.f;
+        float _poiY = 0.f;
         uint32 _poiPriority = 0;
         uint32 _rewardTitleId = 0;
         int32 _rewardArenaPoints = 0;
@@ -689,12 +730,12 @@ class TC_GAME_API Quest
         uint32 _rewardSkillPoints = 0;
         uint32 _questGiverPortrait = 0;
         uint32 _questTurnInPortrait = 0;
-        uint32 _rewardReputationMask;
+        uint32 _rewardReputationMask = 0;
         uint32 _soundAccept = 0;
         uint32 _soundTurnIn = 0;
         uint32 _areaGroupID = 0;
         uint32 _limitTime = 0;
-        Trinity::RaceMask<uint64> _allowableRaces;
+        Trinity::RaceMask<int32, 2> _allowableRaces;
         int32 _treasurePickerID = 0;
         int32 _expansion = 0;
         std::string _logTitle;
@@ -738,6 +779,8 @@ class TC_GAME_API Quest
         uint32 _specialFlags = 0; // custom flags, not sniffed/WDB
         std::bitset<MAX_QUEST_OBJECTIVE_TYPE> _usedQuestObjectiveTypes;
         uint32 _scriptId = 0;
+
+        Trinity::unique_weak_ptr<Quest> _weakRef;
 };
 
 struct QuestStatusData
@@ -747,7 +790,7 @@ struct QuestStatusData
     time_t AcceptTime = time_t(0);
     uint32 Timer = 0;
     bool Explored = false;
-    std::vector<int32> ObjectiveData;
+    std::unordered_set<std::pair<int8, uint32>> SpawnTrackingList;
 };
 
 #endif

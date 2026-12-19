@@ -22,9 +22,19 @@
 #include "QuaternionData.h"
 #include "SharedDefines.h"
 #include "SpawnData.h"
-#include "WorldPacket.h"
 #include <array>
+#include <memory>
+#include <set>
 #include <string>
+
+struct DestructibleHitpoint
+{
+    uint32 Id;
+    uint32 IntactNumHits;
+    uint32 DamagedNumHits;
+
+    uint32 GetMaxHealth() const { return IntactNumHits + DamagedNumHits; }
+};
 
 // from `gameobject_template`
 struct GameObjectTemplate
@@ -827,7 +837,7 @@ struct GameObjectTemplate
     std::string AIName;
     uint32 ScriptId;
     std::string StringId;
-    WorldPacket QueryData[TOTAL_LOCALES];
+    std::unique_ptr<WorldPacket[]> QueryData;
 
     // helpers
     bool IsDespawnAtAction() const
@@ -1192,6 +1202,29 @@ struct GameObjectTemplate
         }
     }
 
+    uint32 GetSpawnVignette() const
+    {
+        switch (type)
+        {
+            case GAMEOBJECT_TYPE_CHEST:             return chest.SpawnVignette;
+            case GAMEOBJECT_TYPE_GOOBER:            return goober.SpawnVignette;
+            case GAMEOBJECT_TYPE_NEW_FLAG:          return newflag.SpawnVignette;
+            case GAMEOBJECT_TYPE_NEW_FLAG_DROP:     return newflagdrop.SpawnVignette;
+            case GAMEOBJECT_TYPE_CAPTURE_POINT:     return capturePoint.SpawnVignette;
+            case GAMEOBJECT_TYPE_GATHERING_NODE:    return gatheringNode.SpawnVignette;
+            default: return 0;
+        }
+    }
+
+    bool ClearObjectVignetteonOpening() const
+    {
+        switch (type)
+        {
+            case GAMEOBJECT_TYPE_GATHERING_NODE:    return gatheringNode.ClearObjectVignetteonOpening != 0;
+            default: return false;
+        }
+    }
+
     uint32 GetSpellFocusType() const
     {
         switch (type)
@@ -1212,6 +1245,19 @@ struct GameObjectTemplate
         }
     }
 
+    bool IsDisplayMandatory() const
+    {
+        switch (type)
+        {
+            case GAMEOBJECT_TYPE_SPELL_FOCUS:
+            case GAMEOBJECT_TYPE_MULTI:
+            case GAMEOBJECT_TYPE_SIEGEABLE_MULTI:
+                return false;
+            default:
+                return true;
+        }
+    }
+
     void InitializeQueryData();
     WorldPacket BuildQueryData(LocaleConstant loc) const;
 };
@@ -1219,18 +1265,17 @@ struct GameObjectTemplate
 // From `gameobject_template_addon`, `gameobject_overrides`
 struct GameObjectOverride
 {
-    uint32 Faction = 0;
-    uint32 Flags = 0;
+    uint32 Faction;
+    uint32 Flags;
 };
 
 // From `gameobject_template_addon`
 struct GameObjectTemplateAddon : public GameObjectOverride
 {
-    uint32 Mingold = 0;
-    uint32 Maxgold = 0;
-    std::array<uint32, 5> ArtKits = { };
-    uint32 WorldEffectID = 0;
-    uint32 AIAnimKitID = 0;
+    uint32 Mingold;
+    uint32 Maxgold;
+    uint32 WorldEffectID;
+    uint32 AIAnimKitID;
 };
 
 struct GameObjectLocale

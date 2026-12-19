@@ -15,12 +15,13 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef CollectionMgr_h__
-#define CollectionMgr_h__
+#ifndef TRINITYCORE_COLLECTION_MGR_H
+#define TRINITYCORE_COLLECTION_MGR_H
 
 #include "Define.h"
 #include "DatabaseEnvFwd.h"
 #include "EnumFlag.h"
+#include "FlatSet.h"
 #include "ObjectGuid.h"
 #include <boost/dynamic_bitset_fwd.hpp>
 #include <map>
@@ -30,6 +31,14 @@
 class Item;
 class WorldSession;
 struct ItemModifiedAppearanceEntry;
+
+enum class CollectionItemState : uint8
+{
+    Unchanged,
+    New,
+    Changed,
+    Removed
+};
 
 enum HeirloomPlayerFlags
 {
@@ -83,9 +92,15 @@ class TC_GAME_API CollectionMgr
 {
 public:
     explicit CollectionMgr(WorldSession* owner);
+    CollectionMgr(CollectionMgr const&) = delete;
+    CollectionMgr(CollectionMgr&&) = delete;
+    CollectionMgr& operator=(CollectionMgr const&) = delete;
+    CollectionMgr& operator=(CollectionMgr&&) = delete;
     ~CollectionMgr();
 
     static void LoadMountDefinitions();
+    void LoadCharacterData();
+    void SaveToDB(LoginDatabaseTransaction trans);
 
     // Account-wide toys
     void LoadToys();
@@ -96,7 +111,7 @@ public:
 
     bool AddToy(uint32 itemId, bool isFavourite, bool hasFanfare);
     bool UpdateAccountToys(uint32 itemId, bool isFavourite, bool hasFanfare);
-    bool HasToy(uint32 itemId) const { return _toys.count(itemId) > 0; }
+    bool HasToy(uint32 itemId) const { return _toys.contains(itemId); }
 
     ToyBoxContainer const& GetAccountToys() const { return _toys; }
 
@@ -107,6 +122,7 @@ public:
     void LoadAccountHeirlooms(PreparedQueryResult result);
     void SaveAccountHeirlooms(LoginDatabaseTransaction trans);
     void AddHeirloom(uint32 itemId, uint32 flags);
+    bool HasHeirloom(uint32 itemId) const { return _heirlooms.contains(itemId); }
     void UpgradeHeirloom(uint32 itemId, int32 castItem);
     void CheckHeirloomUpgrades(Item* item);
 
@@ -138,13 +154,6 @@ public:
     // returns ItemAppearance::ID, not ItemModifiedAppearance::ID
     std::unordered_set<uint32> GetAppearanceIds() const;
 
-    enum class FavoriteAppearanceState
-    {
-        New,
-        Removed,
-        Unchanged
-    };
-
     void SetAppearanceIsFavorite(uint32 itemModifiedAppearanceId, bool apply);
     void SendFavoriteAppearances() const;
 
@@ -160,7 +169,7 @@ private:
     MountContainer _mounts;
     std::unique_ptr<boost::dynamic_bitset<uint32>> _appearances;
     std::unordered_map<uint32, std::unordered_set<ObjectGuid>> _temporaryAppearances;
-    std::unordered_map<uint32, FavoriteAppearanceState> _favoriteAppearances;
+    std::unordered_map<uint32, CollectionItemState> _favoriteAppearances;
 };
 
-#endif // CollectionMgr_h__
+#endif // TRINITYCORE_COLLECTION_MGR_H

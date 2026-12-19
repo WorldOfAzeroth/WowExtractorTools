@@ -17,6 +17,7 @@
 
 #include "Scenario.h"
 #include "Log.h"
+#include "Map.h"
 #include "ObjectAccessor.h"
 #include "ObjectMgr.h"
 #include "Player.h"
@@ -25,6 +26,7 @@
 #include "WorldSession.h"
 
 Scenario::Scenario(Map* map, ScenarioData const* scenarioData) : _map(map), _data(scenarioData),
+    _guid(ObjectGuid::Create<HighGuid::Scenario>(map->GetId(), scenarioData->Entry->ID, map->GenerateLowGuid<HighGuid::Scenario>())),
     _currentstep(nullptr)
 {
     ASSERT(_data);
@@ -85,7 +87,13 @@ void Scenario::CompleteStep(ScenarioStepEntry const* step)
 
 void Scenario::CompleteScenario()
 {
-    return SendPacket(WorldPackets::Scenario::ScenarioCompleted(_data->Entry->ID).Write());
+    SendPacket(WorldPackets::Scenario::ScenarioCompleted(_data->Entry->ID).Write());
+
+    DoForAllPlayers([&](Player* player)
+    {
+        player->UpdateCriteria(CriteriaType::CompleteAnyScenario, 1);
+        player->UpdateCriteria(CriteriaType::CompleteScenario, _data->Entry->ID);
+    });
 }
 
 void Scenario::SetStep(ScenarioStepEntry const* step)
@@ -149,12 +157,12 @@ ScenarioStepState Scenario::GetStepState(ScenarioStepEntry const* step) const
 
 void Scenario::SendCriteriaUpdate(Criteria const* criteria, CriteriaProgress const* progress, Seconds timeElapsed, bool timedCompleted) const
 {
-    DoForAllPlayers([=](Player const* receiver)
+    DoForAllPlayers([=, this](Player const* receiver)
     {
         WorldPackets::Scenario::ScenarioProgressUpdate progressUpdate;
         progressUpdate.CriteriaProgress.Id = criteria->ID;
         progressUpdate.CriteriaProgress.Quantity = progress->Counter;
-        progressUpdate.CriteriaProgress.Player = progress->PlayerGUID;
+        progressUpdate.CriteriaProgress.Player = _guid;
         progressUpdate.CriteriaProgress.Date.SetUtcTimeFromUnixTime(progress->Date);
         progressUpdate.CriteriaProgress.Date += receiver->GetSession()->GetTimezoneOffset();
         if (criteria->Entry->StartTimer)
@@ -243,6 +251,7 @@ void Scenario::SendPacket(WorldPacket const* data) const
 
 void Scenario::BuildScenarioStateFor(Player const* player, WorldPackets::Scenario::ScenarioState* scenarioState) const
 {
+    scenarioState->ScenarioGUID = _guid;
     scenarioState->ScenarioID = _data->Entry->ID;
     if (ScenarioStepEntry const* step = GetStep())
         scenarioState->CurrentStep = step->ID;
@@ -339,7 +348,7 @@ std::vector<WorldPackets::Achievement::CriteriaProgress> Scenario::GetCriteriasP
         criteriaProgress.Quantity = progress.Counter;
         criteriaProgress.Date.SetUtcTimeFromUnixTime(progress.Date);
         criteriaProgress.Date += player->GetSession()->GetTimezoneOffset();
-        criteriaProgress.Player = progress.PlayerGUID;
+        criteriaProgress.Player = _guid;
     }
 
     return criteriasProgress;
@@ -352,7 +361,8 @@ CriteriaList const& Scenario::GetCriteriaByType(CriteriaType type, uint32 /*asse
 
 void Scenario::SendBootPlayer(Player const* player) const
 {
-    WorldPackets::Scenario::ScenarioBoot scenarioBoot;
+    WorldPackets::Scenario::ScenarioVacate scenarioBoot;
+    scenarioBoot.ScenarioGUID = _guid;
     scenarioBoot.ScenarioID = _data->Entry->ID;
     player->SendDirectMessage(scenarioBoot.Write());
 }

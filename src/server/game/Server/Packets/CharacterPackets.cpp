@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2008-2018 TrinityCore <https://www.trinitycore.org/>
+ * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -43,9 +43,9 @@ WorldPackets::Character::EnumCharactersResult::CharacterInfo::CharacterInfo(Fiel
 
     Guid              = ObjectGuid::Create<HighGuid::Player>(fields[0].GetUInt64());
     Name              = fields[1].GetString();
-    Race              = fields[2].GetUInt8();
-    Class             = fields[3].GetUInt8();
-    Sex               = fields[4].GetUInt8();
+    RaceID              = fields[2].GetUInt8();
+    ClassID             = fields[3].GetUInt8();
+    SexID               = fields[4].GetUInt8();
     Skin              = fields[5].GetUInt8();
     Face              = fields[6].GetUInt8();
     HairStyle         = fields[7].GetUInt8();
@@ -98,7 +98,7 @@ WorldPackets::Character::EnumCharactersResult::CharacterInfo::CharacterInfo(Fiel
     FirstLogin = (atLoginFlags & AT_LOGIN_FIRST) != 0;
 
     // show pet at selection character in character list only for non-ghost character
-    if (!(playerFlags & PLAYER_FLAGS_GHOST) && (Class == CLASS_WARLOCK || Class == CLASS_HUNTER || Class == CLASS_DEATH_KNIGHT))
+    if (!(playerFlags & PLAYER_FLAGS_GHOST) && (ClassID == CLASS_WARLOCK || ClassID == CLASS_HUNTER || ClassID == CLASS_DEATH_KNIGHT))
     {
         if (CreatureTemplate const* creatureInfo = sObjectMgr->GetCreatureTemplate(fields[22].GetUInt32()))
         {
@@ -115,7 +115,7 @@ WorldPackets::Character::EnumCharactersResult::CharacterInfo::CharacterInfo(Fiel
     std::vector<std::string_view> equipment = Trinity::Tokenize(fields[25].GetStringView(), ' ', false);
     ListPosition = fields[27].GetUInt8();
     LastPlayedTime = fields[28].GetUInt32();
-    if (ChrSpecializationEntry const* spec = sDB2Manager.GetChrSpecializationByIndex(Class, fields[29].GetUInt8()))
+    if (ChrSpecializationEntry const* spec = sDB2Manager.GetChrSpecializationByIndex(ClassID, fields[29].GetUInt8()))
         SpecID = spec->ID;
 
     LastLoginBuild = fields[30].GetUInt32();
@@ -142,9 +142,9 @@ ByteBuffer& operator<<(ByteBuffer& data, WorldPackets::Character::EnumCharacters
 {
     data << charInfo.Guid;
     data << uint8(charInfo.ListPosition);
-    data << uint8(charInfo.Race);
-    data << uint8(charInfo.Class);
-    data << uint8(charInfo.Sex);
+    data << uint8(charInfo.RaceID);
+    data << uint8(charInfo.ClassID);
+    data << uint8(charInfo.SexID);
     data << uint8(charInfo.Skin);
     data << uint8(charInfo.Face);
     data << uint8(charInfo.HairStyle);
@@ -169,7 +169,7 @@ ByteBuffer& operator<<(ByteBuffer& data, WorldPackets::Character::EnumCharacters
     for (WorldPackets::Character::EnumCharactersResult::CharacterInfo::VisualItemInfo const& visualItem : charInfo.VisualItems)
         data << visualItem;
 
-    data << uint32(charInfo.LastPlayedTime);
+    data << charInfo.LastPlayedTime;
     data << uint16(charInfo.SpecID);
     data << uint32(charInfo.Unknown703);
     data << uint32(charInfo.LastLoginBuild);

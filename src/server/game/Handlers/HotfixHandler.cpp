@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2008-2018 TrinityCore <https://www.trinitycore.org/>
+ * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -16,34 +16,35 @@
  */
 
 #include "WorldSession.h"
-#include "Containers.h"
-#include "DB2Stores.h"
 #include "GameTime.h"
 #include "HotfixPackets.h"
 #include "Log.h"
+#include "MapUtils.h"
 #include "ObjectDefines.h"
-#include "World.h"
 
 void WorldSession::HandleDBQueryBulk(WorldPackets::Hotfix::DBQueryBulk& dbQuery)
 {
     DB2StorageBase const* store = sDB2Manager.GetStorage(dbQuery.TableHash);
-    if (!store)
-    {
-        TC_LOG_ERROR("network", "CMSG_DB_QUERY_BULK: {} requested unsupported unknown hotfix type: {}", GetPlayerInfo(), dbQuery.TableHash);
-        return;
-    }
-
     for (WorldPackets::Hotfix::DBQueryBulk::DBQueryRecord const& record : dbQuery.Queries)
     {
         WorldPackets::Hotfix::DBReply dbReply;
         dbReply.TableHash = dbQuery.TableHash;
         dbReply.RecordID = record.RecordID;
 
-        if (store->HasRecord(record.RecordID))
+        if (store && store->HasRecord(record.RecordID))
         {
             dbReply.Allow = true;
             dbReply.Timestamp = GameTime::GetGameTime();
             store->WriteRecord(record.RecordID, GetSessionDbcLocale(), dbReply.Data);
+
+            if (std::vector<DB2Manager::HotfixOptionalData> const* optionalDataEntries = sDB2Manager.GetHotfixOptionalData(dbQuery.TableHash, record.RecordID, GetSessionDbcLocale()))
+            {
+                for (DB2Manager::HotfixOptionalData const& optionalData : *optionalDataEntries)
+                {
+                    dbReply.Data << uint32(optionalData.Key);
+                    dbReply.Data.append(optionalData.Data.data(), optionalData.Data.size());
+                }
+            }
         }
         else
         {
@@ -57,13 +58,24 @@ void WorldSession::HandleDBQueryBulk(WorldPackets::Hotfix::DBQueryBulk& dbQuery)
 
 void WorldSession::SendAvailableHotfixes(int32 version)
 {
-    SendPacket(WorldPackets::Hotfix::AvailableHotfixes(version, sDB2Manager.GetHotfixData()).Write());
+    WorldPackets::Hotfix::AvailableHotfixes availableHotfixes;
+    availableHotfixes.VirtualRealmAddress = GetVirtualRealmAddress();
+
+    for (auto const& [pushId, push] : sDB2Manager.GetHotfixData())
+    {
+        if (!(push.AvailableLocalesMask & (1 << GetSessionDbcLocale())))
+            continue;
+
+        availableHotfixes.Hotfixes.insert(push.Records.front().ID);
+    }
+
+    SendPacket(availableHotfixes.Write());
 }
 
 void WorldSession::HandleHotfixRequest(WorldPackets::Hotfix::HotfixRequest& hotfixQuery)
 {
     std::map<uint64, int32> const& hotfixes = sDB2Manager.GetHotfixData();
-    WorldPackets::Hotfix::HotfixResponse hotfixQueryResponse;
+    WorldPackets::Hotfix::HotfixConnect hotfixQueryResponse;
     hotfixQueryResponse.Hotfixes.reserve(hotfixQuery.Hotfixes.size());
     for (uint64 hotfixId : hotfixQuery.Hotfixes)
     {
@@ -71,7 +83,7 @@ void WorldSession::HandleHotfixRequest(WorldPackets::Hotfix::HotfixRequest& hotf
         {
             DB2StorageBase const* storage = sDB2Manager.GetStorage(PAIR64_HIPART(hotfixId));
 
-            WorldPackets::Hotfix::HotfixResponse::HotfixData hotfixData;
+            WorldPackets::Hotfix::HotfixConnect::HotfixData hotfixData;
             hotfixData.ID = hotfixId;
             hotfixData.RecordID = *hotfix;
             if (storage->HasRecord(hotfixData.RecordID))

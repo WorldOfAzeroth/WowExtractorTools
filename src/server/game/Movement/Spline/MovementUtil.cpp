@@ -106,4 +106,11 @@ namespace Movement
         PrintFlags(flags, str);
         return str;
     }
+
+    std::string MovementFlagsExtra_ToString(MovementFlags2 flags)
+    {
+        std::string str;
+        PrintFlags(flags, str);
+        return str;
+    }
 }

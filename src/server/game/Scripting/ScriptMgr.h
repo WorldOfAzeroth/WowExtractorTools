@@ -86,7 +86,7 @@ struct WorldStateTemplate;
 namespace Trinity::ChatCommands { struct ChatCommandBuilder; }
 
 enum BattlegroundTypeId : uint32;
-enum Difficulty : int16;
+enum Difficulty : uint8;
 enum DuelCompleteType : uint8;
 enum Emote : uint32;
 enum QuestStatus : uint8;
@@ -1219,8 +1219,8 @@ class TC_GAME_API ScriptMgr
         void OnPlayerLevelChanged(Player* player, uint8 oldLevel);
         void OnPlayerFreeTalentPointsChanged(Player* player, uint32 newPoints);
         void OnPlayerTalentsReset(Player* player, bool involuntarily);
-        void OnPlayerMoneyChanged(Player* player, int64& amount);
-        void OnPlayerMoneyLimit(Player* player, int64 amount);
+        void OnPlayerMoneyChanged(Player* player, int32& amount);
+        void OnPlayerMoneyLimit(Player* player, int32 amount);
         void OnGivePlayerXP(Player* player, uint32& amount, Unit* victim);
         void OnPlayerReputationChange(Player* player, uint32 factionID, int32& standing, bool incremental);
         void OnPlayerDuelRequest(Player* target, Player* challenger);

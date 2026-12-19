@@ -75,13 +75,13 @@ struct AreaTrigger::MovementUpdateLocalResult
 
 AreaTrigger::AreaTrigger() : WorldObject(false), MapObject(), _spawnId(0), _aurEff(nullptr),
     _duration(0), _totalDuration(0), _timeCreated(0), _verticesUpdatePreviousOrientation(std::numeric_limits<float>::infinity()),
-    _isRemoved(false), _reachedDestination(true), _lastSplineIndex(0), _movementTime(0), _flags(AreaTriggerFieldFlags::None),
+    _isRemoved(false), _reachedDestination(true), _lastSplineIndex(0), _movementTime(0),
     _areaTriggerCreateProperties(nullptr), _areaTriggerTemplate(nullptr)
 {
-    m_objectType |= TYPEMASK_AREATRIGGER;
     m_objectTypeId = TYPEID_AREATRIGGER;
 
-    m_updateFlag = UPDATEFLAG_STATIONARY_POSITION | UPDATEFLAG_AREATRIGGER;
+    m_updateFlag.Stationary = true;
+    m_updateFlag.AreaTrigger = true;
 
     m_valuesCount = AREATRIGGER_END;
     _dynamicValuesCount = AREATRIGGER_DYNAMIC_END;
@@ -181,7 +181,7 @@ bool AreaTrigger::Create(AreaTriggerCreatePropertiesId areaTriggerCreateProperti
     if (spell)
         SetGuidValue(AREATRIGGER_CREATING_EFFECT_GUID, spell->m_castId);
     if (spellInfo && !IsStaticSpawn())
-        SetUInt32Value(AREATRIGGER_SPELLID, spellInfo->Id);
+        SetUInt32Value(AREATRIGGER_SPELL_ID, spellInfo->Id);
     if (spellInfo)
         SetUInt32Value(AREATRIGGER_SPELL_FOR_VISUALS, spellInfo->Id);
     SetUInt32Value(AREATRIGGER_SPELL_X_SPELL_VISUAL_ID, spellXSpellVisualId);

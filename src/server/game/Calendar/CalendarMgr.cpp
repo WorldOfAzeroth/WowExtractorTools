@@ -30,7 +30,6 @@
 #include "StringConvert.h"
 #include "WorldSession.h"
 #include "WowTime.h"
-#include <sstream>
 
 CalendarInvite::CalendarInvite() : _inviteId(1), _eventId(0), _invitee(), _senderGUID(), _responseTime(0),
 _status(CALENDAR_STATUS_INVITED), _rank(CALENDAR_RANK_PLAYER), _note() { }
@@ -202,7 +201,7 @@ void CalendarMgr::RemoveEvent(CalendarEvent* calendarEvent, ObjectGuid remover)
         if (!remover.IsEmpty() && invite->GetInviteeGUID() != remover)
         {
             MailDraft mail(calendarEvent->BuildCalendarMailSubject(remover), calendarEvent->BuildCalendarMailBody(ObjectAccessor::FindConnectedPlayer(invite->GetInviteeGUID())));
-            mail.SendMailTo(trans, MailReceiver(invite->GetInviteeGUID().GetCounter()), calendarEvent, MAIL_CHECK_MASK_COPIED);
+            mail.SendMailTo(trans, MailReceiver(invite->GetInviteeGUID().GetCounter()), calendarEvent, MAIL_CHECK_MASK_COPIED | MAIL_CHECK_MASK_CALENDAR_INVITE);
         }
 
         delete invite;
@@ -470,9 +469,7 @@ uint32 CalendarMgr::GetPlayerNumPending(ObjectGuid guid)
 
 std::string CalendarEvent::BuildCalendarMailSubject(ObjectGuid remover) const
 {
-    std::ostringstream strm;
-    strm << remover.ToString() << ':' << _title;
-    return strm.str();
+    return Trinity::StringFormat("{}:{}", remover.ToString(), _title);
 }
 
 std::string CalendarEvent::BuildCalendarMailBody(Player const* invitee) const
@@ -528,10 +525,11 @@ void CalendarMgr::SendCalendarEventUpdateAlert(CalendarEvent const& calendarEven
     auto packetBuilder = [&](Player const* receiver)
     {
         WorldPackets::Calendar::CalendarEventUpdatedAlert packet;
-        packet.ClearPending = true; // FIXME
+        packet.ClearPending = calendarEvent.GetOwnerGUID() == receiver->GetGUID();
         packet.Date.SetUtcTimeFromUnixTime(calendarEvent.GetDate());
         packet.Date += receiver->GetSession()->GetTimezoneOffset();
         packet.Description = calendarEvent.GetDescription();
+        packet.EventClubID = calendarEvent.GetGuildId();
         packet.EventID = calendarEvent.GetEventId();
         packet.EventName = calendarEvent.GetTitle();
         packet.EventType = calendarEvent.GetType();
@@ -555,7 +553,7 @@ void CalendarMgr::SendCalendarEventStatus(CalendarEvent const& calendarEvent, Ca
     auto packetBuilder = [&](Player const* receiver)
     {
         WorldPackets::Calendar::CalendarInviteStatus packet;
-        packet.ClearPending = true; // FIXME
+        packet.ClearPending = invite.GetInviteeGUID() == receiver->GetGUID();
         packet.Date.SetUtcTimeFromUnixTime(calendarEvent.GetDate());
         packet.Date += receiver->GetSession()->GetTimezoneOffset();
         packet.EventID = calendarEvent.GetEventId();
@@ -577,7 +575,7 @@ void CalendarMgr::SendCalendarEventRemovedAlert(CalendarEvent const& calendarEve
     auto packetBuilder = [&](Player const* receiver)
     {
         WorldPackets::Calendar::CalendarEventRemovedAlert packet;
-        packet.ClearPending = true; // FIXME
+        packet.ClearPending = calendarEvent.GetOwnerGUID() == receiver->GetGUID();
         packet.Date.SetUtcTimeFromUnixTime(calendarEvent.GetDate());
         packet.Date += receiver->GetSession()->GetTimezoneOffset();
         packet.EventID = calendarEvent.GetEventId();
@@ -628,6 +626,7 @@ void CalendarMgr::SendCalendarEventInviteAlert(CalendarEvent const& calendarEven
         packet.OwnerGuid = calendarEvent.GetOwnerGUID();
         packet.Status = invite.GetStatus();
         packet.TextureID = calendarEvent.GetTextureId();
+        packet.EventClubID = calendarEvent.GetGuildId();
 
         receiver->SendDirectMessage(packet.Write());
     };
@@ -661,6 +660,7 @@ void CalendarMgr::SendCalendarEvent(ObjectGuid guid, CalendarEvent const& calend
         packet.LockDate += player->GetSession()->GetTimezoneOffset();
     packet.OwnerGuid = calendarEvent.GetOwnerGUID();
     packet.TextureID = calendarEvent.GetTextureId();
+    packet.EventClubID = calendarEvent.GetGuildId();
 
     if (CalendarInviteStore const* eventInviteeList = Trinity::Containers::MapGetValuePtr(_invites, calendarEvent.GetEventId()))
     {

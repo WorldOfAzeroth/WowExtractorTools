@@ -1,6 +1,5 @@
 /*
- * Copyright (C) 2008-2018 TrinityCore <https://www.trinitycore.org/>
- * Copyright (C) 2005-2009 MaNGOS <http://getmangos.com/>
+ * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -16,13 +15,13 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef __UPDATEDATA_H
-#define __UPDATEDATA_H
+#ifndef TRINITYCORE_UPDATE_DATA_H
+#define TRINITYCORE_UPDATE_DATA_H
 
-#include "Define.h"
 #include "ByteBuffer.h"
+#include "Define.h"
+#include "FlatSet.h"
 #include "ObjectGuid.h"
-#include <set>
 
 class WorldPacket;
 
@@ -34,55 +33,57 @@ enum OBJECT_UPDATE_TYPE
     UPDATETYPE_OUT_OF_RANGE_OBJECTS = 3,
 };
 
-enum OBJECT_UPDATE_FLAGS
+
+struct CreateObjectBits
 {
-    UPDATEFLAG_NONE                  = 0x0000,
-    UPDATEFLAG_SELF                  = 0x0001,
-    UPDATEFLAG_TRANSPORT             = 0x0002,
-    UPDATEFLAG_HAS_TARGET            = 0x0004,
-    UPDATEFLAG_LIVING                = 0x0008,
-    UPDATEFLAG_STATIONARY_POSITION   = 0x0010,
-    UPDATEFLAG_VEHICLE               = 0x0020,
-    UPDATEFLAG_TRANSPORT_POSITION    = 0x0040,
-    UPDATEFLAG_ROTATION              = 0x0080,
-    UPDATEFLAG_ANIMKITS              = 0x0100,
-    UPDATEFLAG_AREATRIGGER           = 0x0200,
-    UPDATEFLAG_GAMEOBJECT            = 0x0400,
-    //UPDATEFLAG_REPLACE_ACTIVE        = 0x0800,
-    //UPDATEFLAG_NO_BIRTH_ANIM         = 0x1000,
-    //UPDATEFLAG_ENABLE_PORTALS        = 0x2000,
-    //UPDATEFLAG_PLAY_HOVER_ANIM       = 0x4000,
-    //UPDATEFLAG_IS_SUPPRESSING_GREETINGS = 0x8000
-    UPDATEFLAG_SCENEOBJECT           = 0x10000,
-    //UPDATEFLAG_SCENE_PENDING_INSTANCE = 0x20000
+    bool NoBirthAnim : 1;
+    bool EnablePortals : 1;
+    bool PlayHoverAnim : 1;
+    bool ThisIsYou : 1;
+    bool MovementUpdate : 1;
+    bool MovementTransport : 1;
+    bool Stationary : 1;
+    bool CombatVictim : 1;
+    bool ServerTime : 1;
+    bool Vehicle : 1;
+    bool AnimKit : 1;
+    bool Rotation : 1;
+    bool AreaTrigger : 1;
+    bool GameObject : 1;
+    bool SmoothPhasing : 1;
+    bool SceneObject : 1;
+    bool ActivePlayer : 1;
+    void Clear()
+    {
+        memset(this, 0, sizeof(CreateObjectBits));
+    }
 };
 
 class UpdateData
 {
     public:
         UpdateData(uint32 map);
-        UpdateData(UpdateData&& right) : m_map(right.m_map), m_blockCount(right.m_blockCount),
-            m_outOfRangeGUIDs(std::move(right.m_outOfRangeGUIDs)),
-            m_data(std::move(right.m_data))
-        {
-        }
+        UpdateData(UpdateData&& right) noexcept;
+        UpdateData& operator=(UpdateData&& right) noexcept;
+        ~UpdateData();
 
-        void AddOutOfRangeGUID(GuidSet& guids);
+        void AddDestroyObject(ObjectGuid guid);
         void AddOutOfRangeGUID(ObjectGuid guid);
-        void AddUpdateBlock(const ByteBuffer &block);
+        void AddUpdateBlock() { ++m_blockCount; }
+        ByteBuffer& GetBuffer() { return m_data; }
         bool BuildPacket(WorldPacket* packet);
-        bool HasData() const { return m_blockCount > 0 || !m_outOfRangeGUIDs.empty(); }
+        bool HasData() const { return m_blockCount > 0 || !m_outOfRangeGUIDs.empty() || !m_destroyGUIDs.empty(); }
         void Clear();
-
-        GuidSet const& GetOutOfRangeGUIDs() const { return m_outOfRangeGUIDs; }
 
     protected:
         uint32 m_map;
         uint32 m_blockCount;
-        GuidSet m_outOfRangeGUIDs;
+        Trinity::Containers::FlatSet<ObjectGuid> m_destroyGUIDs;
+        Trinity::Containers::FlatSet<ObjectGuid> m_outOfRangeGUIDs;
         ByteBuffer m_data;
 
         UpdateData(UpdateData const& right) = delete;
         UpdateData& operator=(UpdateData const& right) = delete;
 };
-#endif
+
+#endif // TRINITYCORE_UPDATE_DATA_H

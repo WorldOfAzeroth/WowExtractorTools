@@ -17,13 +17,13 @@
 
 #include "CriteriaHandler.h"
 #include "ArenaTeamMgr.h"
-#include "Battleground.h"
+#include "AzeriteItem.h"
 #include "BattlePetMgr.h"
+#include "Battleground.h"
 #include "CollectionMgr.h"
-#include "Containers.h"
 #include "Creature.h"
-#include "DatabaseEnv.h"
 #include "DB2Stores.h"
+#include "DatabaseEnv.h"
 #include "DisableMgr.h"
 #include "GameEventMgr.h"
 #include "GameTime.h"
@@ -31,13 +31,16 @@
 #include "Group.h"
 #include "InstanceScript.h"
 #include "Item.h"
+#include "ItemBonusMgr.h"
 #include "LanguageMgr.h"
 #include "Log.h"
 #include "Map.h"
 #include "MapManager.h"
+#include "MapUtils.h"
 #include "ObjectMgr.h"
 #include "PhasingHandler.h"
 #include "Player.h"
+#include "QuestMgr.h"
 #include "RBAC.h"
 #include "RealmList.h"
 #include "ReputationMgr.h"
@@ -122,7 +125,7 @@ bool CriteriaData::IsValid(Criteria const* criteria)
                     criteria->ID, criteria->Entry->Type, DataType, ClassRace.Class);
                 return false;
             }
-            if (!Trinity::RaceMask<uint64>{ RACEMASK_ALL_PLAYABLE }.HasRace(ClassRace.Race))
+            if (!RACEMASK_ALL_PLAYABLE.HasRace(ClassRace.Race))
             {
                 TC_LOG_ERROR("sql.sql", "Table `criteria_data` (Entry: {} Type: {}) for data type CRITERIA_DATA_TYPE_T_PLAYER_CLASS_RACE ({}) contains a non-existing race in value2 ({}), ignored.",
                     criteria->ID, criteria->Entry->Type, DataType, ClassRace.Race);
@@ -476,7 +479,7 @@ void CriteriaHandler::UpdateCriteria(CriteriaType type, uint64 miscValue1 /*= 0*
     // Disable for GameMasters with GM-mode enabled or for players that don't have the related RBAC permission
     if (referencePlayer->IsGameMaster() || referencePlayer->GetSession()->HasPermission(rbac::RBAC_PERM_CANNOT_EARN_ACHIEVEMENTS))
     {
-        TC_LOG_DEBUG("criteria", "CriteriaHandler::UpdateCriteria: [Player {} {}] {}, {} ({}), {}, {}, " UI64FMTD,
+        TC_LOG_DEBUG("criteria", "CriteriaHandler::UpdateCriteria: [Player {} {}] {}, {} ({}), {}, {}, {}",
             referencePlayer->GetName(), referencePlayer->IsGameMaster() ? "GM mode on" : "disallowed by RBAC",
             GetOwnerInfo(), CriteriaMgr::GetCriteriaTypeString(type), uint32(type), miscValue1, miscValue2, miscValue3);
         return;
@@ -487,361 +490,407 @@ void CriteriaHandler::UpdateCriteria(CriteriaType type, uint64 miscValue1 /*= 0*
 
     CriteriaList const& criteriaList = GetCriteriaByType(type, uint32(miscValue1));
     for (Criteria const* criteria : criteriaList)
+        UpdateCriteria(criteria, miscValue1, miscValue2, miscValue3, ref, referencePlayer);
+}
+
+void CriteriaHandler::UpdateCriteria(Criteria const* criteria, uint64 miscValue1, uint64 miscValue2, uint64 miscValue3, WorldObject const* ref, Player* referencePlayer)
+{
+    CriteriaTreeList const* trees = sCriteriaMgr->GetCriteriaTreesByCriteria(criteria->ID);
+    if (!CanUpdateCriteria(criteria, trees, miscValue1, miscValue2, miscValue3, ref, referencePlayer))
+        return;
+
+    // requirements not found in the dbc
+    if (CriteriaDataSet const* data = sCriteriaMgr->GetCriteriaDataSet(criteria))
+        if (!data->Meets(referencePlayer, ref, uint32(miscValue1), uint32(miscValue2)))
+            return;
+
+    switch (CriteriaType(criteria->Entry->Type))
     {
-        CriteriaTreeList const* trees = sCriteriaMgr->GetCriteriaTreesByCriteria(criteria->ID);
-        if (!CanUpdateCriteria(criteria, trees, miscValue1, miscValue2, miscValue3, ref, referencePlayer))
-            continue;
-
-        // requirements not found in the dbc
-        if (CriteriaDataSet const* data = sCriteriaMgr->GetCriteriaDataSet(criteria))
-            if (!data->Meets(referencePlayer, ref, uint32(miscValue1), uint32(miscValue2)))
-                continue;
-
-        switch (type)
+        // std. case: increment at 1
+        case CriteriaType::WinBattleground:
+        case CriteriaType::TotalRespecs:
+        case CriteriaType::LoseDuel:
+        case CriteriaType::ItemsPostedAtAuction:
+        case CriteriaType::AuctionsWon:    /* FIXME: for online player only currently */
+        case CriteriaType::RollAnyNeed:
+        case CriteriaType::RollAnyGreed:
+        case CriteriaType::AbandonAnyQuest:
+        case CriteriaType::BuyTaxi:
+        case CriteriaType::AcceptSummon:
+        case CriteriaType::LootAnyItem:
+        case CriteriaType::ObtainAnyItem:
+        case CriteriaType::DieAnywhere:
+        case CriteriaType::CompleteDailyQuest:
+        case CriteriaType::ParticipateInBattleground:
+        case CriteriaType::DieOnMap:
+        case CriteriaType::DieInInstance:
+        case CriteriaType::KilledByCreature:
+        case CriteriaType::KilledByPlayer:
+        case CriteriaType::DieFromEnviromentalDamage:
+        case CriteriaType::BeSpellTarget:
+        case CriteriaType::GainAura:
+        case CriteriaType::CastSpell:
+        case CriteriaType::LandTargetedSpellOnTarget:
+        case CriteriaType::WinAnyRankedArena:
+        case CriteriaType::UseItem:
+        case CriteriaType::RollNeed:
+        case CriteriaType::RollGreed:
+        case CriteriaType::DoEmote:
+        case CriteriaType::UseGameobject:
+        case CriteriaType::CatchFishInFishingHole:
+        case CriteriaType::WinDuel:
+        case CriteriaType::DeliverKillingBlowToClass:
+        case CriteriaType::DeliverKillingBlowToRace:
+        case CriteriaType::TrackedWorldStateUIModified:
+        case CriteriaType::EarnHonorableKill:
+        case CriteriaType::KillPlayer:
+        case CriteriaType::DeliveredKillingBlow:
+        case CriteriaType::PVPKillInArea:
+        case CriteriaType::WinArena: // This also behaves like CriteriaType::WinAnyRankedArena
+        case CriteriaType::ParticipateInArena:
+        case CriteriaType::PlayerTriggerGameEvent:
+        case CriteriaType::Login:
+        case CriteriaType::AnyoneTriggerGameEventScenario:
+        case CriteriaType::DefeatDungeonEncounterWhileElegibleForLoot:
+        case CriteriaType::CompleteAnyScenario:
+        case CriteriaType::CompleteScenario:
+        case CriteriaType::BattlePetReachLevel:
+        case CriteriaType::ActivelyEarnPetLevel:
+        case CriteriaType::DefeatDungeonEncounter:
+        case CriteriaType::PlaceGarrisonBuilding:
+        case CriteriaType::ActivateAnyGarrisonBuilding:
+        case CriteriaType::LearnAnyHeirloom:
+        case CriteriaType::LearnAnyTransmog:
+        case CriteriaType::HonorLevelIncrease:
+        case CriteriaType::PrestigeLevelIncrease:
+        case CriteriaType::LearnAnyTransmogInSlot:
+        case CriteriaType::CompleteAnyReplayQuest:
+        case CriteriaType::BuyItemsFromVendors:
+        case CriteriaType::SellItemsToVendors:
+        case CriteriaType::ReachMaxLevel:
+        case CriteriaType::LearnTaxiNode:
+            SetCriteriaProgress(criteria, 1, referencePlayer, PROGRESS_ACCUMULATE);
+            break;
+        // std case: increment at miscValue1
+        case CriteriaType::MoneyEarnedFromSales:
+        case CriteriaType::MoneySpentOnRespecs:
+        case CriteriaType::MoneyEarnedFromQuesting:
+        case CriteriaType::MoneySpentOnTaxis:
+        case CriteriaType::MoneySpentAtBarberShop:
+        case CriteriaType::MoneySpentOnPostage:
+        case CriteriaType::MoneyLootedFromCreatures:
+        case CriteriaType::MoneyEarnedFromAuctions:/* FIXME: for online player only currently */
+        case CriteriaType::TotalDamageTaken:
+        case CriteriaType::TotalHealReceived:
+        case CriteriaType::CompletedLFGDungeon:
+        case CriteriaType::CompletedLFGDungeonWithStrangers:
+        case CriteriaType::DamageDealt:
+        case CriteriaType::HealingDone:
+        case CriteriaType::EarnArtifactXPForAzeriteItem:
+        case CriteriaType::GainLevels:
+        case CriteriaType::EarnArtifactXP:
+            SetCriteriaProgress(criteria, miscValue1, referencePlayer, PROGRESS_ACCUMULATE);
+            break;
+        case CriteriaType::KillCreature:
+        case CriteriaType::KillAnyCreature:
+        case CriteriaType::GetLootByType:
+        case CriteriaType::AcquireItem:
+        case CriteriaType::LootItem:
+        case CriteriaType::CurrencyGained:
+            SetCriteriaProgress(criteria, miscValue2, referencePlayer, PROGRESS_ACCUMULATE);
+            break;
+        // std case: high value at miscValue1
+        case CriteriaType::HighestAuctionBid:
+        case CriteriaType::HighestAuctionSale: /* FIXME: for online player only currently */
+        case CriteriaType::HighestDamageDone:
+        case CriteriaType::HighestDamageTaken:
+        case CriteriaType::HighestHealCast:
+        case CriteriaType::HighestHealReceived:
+        case CriteriaType::AnyArtifactPowerRankPurchased:
+        case CriteriaType::AzeriteLevelReached:
+            SetCriteriaProgress(criteria, miscValue1, referencePlayer, PROGRESS_HIGHEST);
+            break;
+        case CriteriaType::ReachRenownLevel:
+            SetCriteriaProgress(criteria, miscValue2, referencePlayer, PROGRESS_HIGHEST);
+            break;
+        case CriteriaType::ReachLevel:
+            SetCriteriaProgress(criteria, referencePlayer->GetLevel(), referencePlayer);
+            break;
+        case CriteriaType::SkillRaised:
+            if (uint32 skillvalue = referencePlayer->GetBaseSkillValue(criteria->Entry->Asset.SkillID))
+                SetCriteriaProgress(criteria, skillvalue, referencePlayer);
+            break;
+        case CriteriaType::AchieveSkillStep:
+            if (uint32 maxSkillvalue = referencePlayer->GetPureMaxSkillValue(criteria->Entry->Asset.SkillID))
+                SetCriteriaProgress(criteria, maxSkillvalue, referencePlayer);
+            break;
+        case CriteriaType::CompleteQuestsCount:
+            SetCriteriaProgress(criteria, referencePlayer->GetRewardedQuestCount(), referencePlayer);
+            break;
+        case CriteriaType::CompleteAnyDailyQuestPerDay:
         {
-            // std. case: increment at 1
-            case CriteriaType::WinBattleground:
-            case CriteriaType::TotalRespecs:
-            case CriteriaType::LoseDuel:
-            case CriteriaType::ItemsPostedAtAuction:
-            case CriteriaType::AuctionsWon:    /* FIXME: for online player only currently */
-            case CriteriaType::RollAnyNeed:
-            case CriteriaType::RollAnyGreed:
-            case CriteriaType::AbandonAnyQuest:
-            case CriteriaType::BuyTaxi:
-            case CriteriaType::AcceptSummon:
-            case CriteriaType::LootAnyItem:
-            case CriteriaType::ObtainAnyItem:
-            case CriteriaType::DieAnywhere:
-            case CriteriaType::CompleteDailyQuest:
-            case CriteriaType::ParticipateInBattleground:
-            case CriteriaType::DieOnMap:
-            case CriteriaType::DieInInstance:
-            case CriteriaType::KilledByCreature:
-            case CriteriaType::KilledByPlayer:
-            case CriteriaType::DieFromEnviromentalDamage:
-            case CriteriaType::BeSpellTarget:
-            case CriteriaType::GainAura:
-            case CriteriaType::CastSpell:
-            case CriteriaType::LandTargetedSpellOnTarget:
-            case CriteriaType::WinAnyRankedArena:
-            case CriteriaType::UseItem:
-            case CriteriaType::RollNeed:
-            case CriteriaType::RollGreed:
-            case CriteriaType::DoEmote:
-            case CriteriaType::UseGameobject:
-            case CriteriaType::CatchFishInFishingHole:
-            case CriteriaType::WinDuel:
-            case CriteriaType::DeliverKillingBlowToClass:
-            case CriteriaType::DeliverKillingBlowToRace:
-            case CriteriaType::TrackedWorldStateUIModified:
-            case CriteriaType::EarnHonorableKill:
-            case CriteriaType::KillPlayer:
-            case CriteriaType::DeliveredKillingBlow:
-            case CriteriaType::PVPKillInArea:
-            case CriteriaType::WinArena: // This also behaves like CriteriaType::WinAnyRankedArena
-            case CriteriaType::PlayerTriggerGameEvent:
-            case CriteriaType::Login:
-            case CriteriaType::AnyoneTriggerGameEventScenario:
-            case CriteriaType::DefeatDungeonEncounterWhileElegibleForLoot:
-            case CriteriaType::BattlePetReachLevel:
-            case CriteriaType::ActivelyEarnPetLevel:
-            case CriteriaType::DefeatDungeonEncounter:
-            case CriteriaType::PlaceGarrisonBuilding:
-            case CriteriaType::ActivateAnyGarrisonBuilding:
-            case CriteriaType::HonorLevelIncrease:
-            case CriteriaType::PrestigeLevelIncrease:
-            case CriteriaType::LearnAnyTransmogInSlot:
-            case CriteriaType::CollectTransmogSetFromGroup:
+            time_t nextDailyResetTime = sWorld->GetNextDailyQuestsResetTime();
+            CriteriaProgress *progress = GetCriteriaProgress(criteria);
+
+            if (!miscValue1) // Login case.
+            {
+                // reset if player missed one day.
+                if (progress && progress->Date < (nextDailyResetTime - 2 * DAY))
+                    SetCriteriaProgress(criteria, 0, referencePlayer, PROGRESS_SET);
+                return;
+            }
+
+            ProgressType progressType;
+            if (!progress)
+                // 1st time. Start count.
+                progressType = PROGRESS_SET;
+            else if (progress->Date < (nextDailyResetTime - 2 * DAY))
+                // last progress is older than 2 days. Player missed 1 day => Restart count.
+                progressType = PROGRESS_SET;
+            else if (progress->Date < (nextDailyResetTime - DAY))
+                // last progress is between 1 and 2 days. => 1st time of the day.
+                progressType = PROGRESS_ACCUMULATE;
+            else
+                // last progress is within the day before the reset => Already counted today.
+                return;
+
+            SetCriteriaProgress(criteria, 1, referencePlayer, progressType);
+            break;
+        }
+        case CriteriaType::CompleteQuestsInZone:
+        {
+            if (miscValue1)
+            {
                 SetCriteriaProgress(criteria, 1, referencePlayer, PROGRESS_ACCUMULATE);
-                break;
-            // std case: increment at miscValue1
-            case CriteriaType::MoneyEarnedFromSales:
-            case CriteriaType::MoneySpentOnRespecs:
-            case CriteriaType::MoneyEarnedFromQuesting:
-            case CriteriaType::MoneySpentOnTaxis:
-            case CriteriaType::MoneySpentAtBarberShop:
-            case CriteriaType::MoneySpentOnPostage:
-            case CriteriaType::MoneyLootedFromCreatures:
-            case CriteriaType::MoneyEarnedFromAuctions:/* FIXME: for online player only currently */
-            case CriteriaType::TotalDamageTaken:
-            case CriteriaType::TotalHealReceived:
-            case CriteriaType::CompletedLFGDungeonWithStrangers:
-            case CriteriaType::DamageDealt:
-            case CriteriaType::HealingDone:
-                SetCriteriaProgress(criteria, miscValue1, referencePlayer, PROGRESS_ACCUMULATE);
-                break;
-            case CriteriaType::KillCreature:
-            case CriteriaType::KillAnyCreature:
-            case CriteriaType::GetLootByType:
-            case CriteriaType::AcquireItem:
-            case CriteriaType::LootItem:
-            case CriteriaType::CurrencyGained:
-                SetCriteriaProgress(criteria, miscValue2, referencePlayer, PROGRESS_ACCUMULATE);
-                break;
-            // std case: high value at miscValue1
-            case CriteriaType::HighestAuctionBid:
-            case CriteriaType::HighestAuctionSale: /* FIXME: for online player only currently */
-            case CriteriaType::HighestDamageDone:
-            case CriteriaType::HighestDamageTaken:
-            case CriteriaType::HighestHealCast:
-            case CriteriaType::HighestHealReceived:
+            }
+            else // login case
+            {
+                uint32 counter = 0;
+
+                RewardedQuestSet const& rewQuests = referencePlayer->getRewardedQuests();
+                for (uint32 rewQuest : rewQuests)
+                {
+                    Quest const* quest = sObjectMgr->GetQuestTemplate(rewQuest);
+                    if (quest && quest->GetZoneOrSort() >= 0 && quest->GetZoneOrSort() == criteria->Entry->Asset.ZoneID)
+                        ++counter;
+                }
+                SetCriteriaProgress(criteria, counter, referencePlayer, PROGRESS_HIGHEST);
+            }
+            break;
+        }
+        case CriteriaType::MaxDistFallenWithoutDying:
+            // miscValue1 is the ingame fallheight*100 as stored in dbc
+            SetCriteriaProgress(criteria, miscValue1, referencePlayer);
+            break;
+        case CriteriaType::EarnAchievement:
+        case CriteriaType::CompleteQuest:
+        case CriteriaType::LearnOrKnowSpell:
+        case CriteriaType::RevealWorldMapOverlay:
+        case CriteriaType::GotHaircut:
+        case CriteriaType::EquipItemInSlot:
+        case CriteriaType::EquipItem:
+        case CriteriaType::EnterAreaTriggerWithActionSet:
+        case CriteriaType::LeaveAreaTriggerWithActionSet:
+        case CriteriaType::LearnedNewPet:
+        case CriteriaType::EnterArea:
+        case CriteriaType::LeaveArea:
+        case CriteriaType::RecruitGarrisonFollower:
+        case CriteriaType::LearnHeirloom:
+        case CriteriaType::LearnToy:
+        case CriteriaType::LearnTransmog:
+        case CriteriaType::ActivelyReachLevel:
+        case CriteriaType::CollectTransmogSetFromGroup:
+        case CriteriaType::EnterTopLevelArea:
+        case CriteriaType::LeaveTopLevelArea:
+            SetCriteriaProgress(criteria, 1, referencePlayer);
+            break;
+        case CriteriaType::BankSlotsPurchased:
+            SetCriteriaProgress(criteria, referencePlayer->GetBankBagSlotCount(), referencePlayer);
+            break;
+        case CriteriaType::ReputationGained:
+        {
+            int32 reputation = referencePlayer->GetReputationMgr().GetReputation(criteria->Entry->Asset.FactionID);
+            if (reputation > 0)
+                SetCriteriaProgress(criteria, reputation, referencePlayer);
+            break;
+        }
+        case CriteriaType::TotalExaltedFactions:
+            SetCriteriaProgress(criteria, referencePlayer->GetReputationMgr().GetExaltedFactionCount(), referencePlayer);
+            break;
+        case CriteriaType::LearnSpellFromSkillLine:
+        case CriteriaType::LearnTradeskillSkillLine:
+        {
+            uint32 spellCount = 0;
+            for (auto& [spellId, _] : referencePlayer->GetSpellMap())
+            {
+                SkillLineAbilityMapBounds bounds = sSpellMgr->GetSkillLineAbilityMapBounds(spellId);
+                for (SkillLineAbilityMap::const_iterator skillIter = bounds.first; skillIter != bounds.second; ++skillIter)
+                {
+                    if (skillIter->second->SkillLine == uint32(criteria->Entry->Asset.SkillID))
+                    {
+                        // do not add couter twice if by any chance skill is listed twice in dbc (eg. skill 777 and spell 22717)
+                        ++spellCount;
+                        break;
+                    }
+                }
+            }
+            SetCriteriaProgress(criteria, spellCount, referencePlayer);
+            break;
+        }
+        case CriteriaType::TotalReveredFactions:
+            SetCriteriaProgress(criteria, referencePlayer->GetReputationMgr().GetReveredFactionCount(), referencePlayer);
+            break;
+        case CriteriaType::TotalHonoredFactions:
+            SetCriteriaProgress(criteria, referencePlayer->GetReputationMgr().GetHonoredFactionCount(), referencePlayer);
+            break;
+        case CriteriaType::TotalFactionsEncountered:
+            SetCriteriaProgress(criteria, referencePlayer->GetReputationMgr().GetVisibleFactionCount(), referencePlayer);
+            break;
+        case CriteriaType::HonorableKills:
+            SetCriteriaProgress(criteria, referencePlayer->m_activePlayerData->LifetimeHonorableKills, referencePlayer);
+            break;
+        case CriteriaType::MostMoneyOwned:
+            SetCriteriaProgress(criteria, referencePlayer->GetMoney(), referencePlayer, PROGRESS_HIGHEST);
+            break;
+        case CriteriaType::EarnAchievementPoints:
+            if (!miscValue1)
+                return;
+            SetCriteriaProgress(criteria, miscValue1, referencePlayer, PROGRESS_ACCUMULATE);
+            break;
+        case CriteriaType::EarnPersonalArenaRating:
+        {
+            uint32 reqTeamType = criteria->Entry->Asset.TeamType;
+
+            if (miscValue1)
+            {
+                if (miscValue2 != reqTeamType)
+                    return;
+
                 SetCriteriaProgress(criteria, miscValue1, referencePlayer, PROGRESS_HIGHEST);
-                break;
-            case CriteriaType::ReachLevel:
-                SetCriteriaProgress(criteria, referencePlayer->GetLevel(), referencePlayer);
-                break;
-            case CriteriaType::SkillRaised:
-                if (uint32 skillvalue = referencePlayer->GetBaseSkillValue(criteria->Entry->Asset.SkillID))
-                    SetCriteriaProgress(criteria, skillvalue, referencePlayer);
-                break;
-            case CriteriaType::AchieveSkillStep:
-                if (uint32 maxSkillvalue = referencePlayer->GetPureMaxSkillValue(criteria->Entry->Asset.SkillID))
-                    SetCriteriaProgress(criteria, maxSkillvalue, referencePlayer);
-                break;
-            case CriteriaType::CompleteQuestsCount:
-                SetCriteriaProgress(criteria, referencePlayer->GetRewardedQuestCount(), referencePlayer);
-                break;
-            case CriteriaType::CompleteAnyDailyQuestPerDay:
-            {
-                time_t nextDailyResetTime = sWorld->GetNextDailyQuestsResetTime();
-                CriteriaProgress *progress = GetCriteriaProgress(criteria);
-
-                if (!miscValue1) // Login case.
-                {
-                    // reset if player missed one day.
-                    if (progress && progress->Date < (nextDailyResetTime - 2 * DAY))
-                        SetCriteriaProgress(criteria, 0, referencePlayer, PROGRESS_SET);
-                    continue;
-                }
-
-                ProgressType progressType;
-                if (!progress)
-                    // 1st time. Start count.
-                    progressType = PROGRESS_SET;
-                else if (progress->Date < (nextDailyResetTime - 2 * DAY))
-                    // last progress is older than 2 days. Player missed 1 day => Restart count.
-                    progressType = PROGRESS_SET;
-                else if (progress->Date < (nextDailyResetTime - DAY))
-                    // last progress is between 1 and 2 days. => 1st time of the day.
-                    progressType = PROGRESS_ACCUMULATE;
-                else
-                    // last progress is within the day before the reset => Already counted today.
-                    continue;
-
-                SetCriteriaProgress(criteria, 1, referencePlayer, progressType);
-                break;
             }
-            case CriteriaType::CompleteQuestsInZone:
+            else // login case
             {
-                if (miscValue1)
+                for (uint8 arena_slot = 0; arena_slot < MAX_ARENA_SLOT; ++arena_slot)
                 {
-                    SetCriteriaProgress(criteria, 1, referencePlayer, PROGRESS_ACCUMULATE);
-                }
-                else // login case
-                {
-                    uint32 counter = 0;
-
-                    RewardedQuestSet const& rewQuests = referencePlayer->getRewardedQuests();
-                    for (uint32 rewQuest : rewQuests)
-                    {
-                        Quest const* quest = sObjectMgr->GetQuestTemplate(rewQuest);
-                        if (quest && quest->GetZoneOrSort() >= 0 && uint32(quest->GetZoneOrSort()) == criteria->Entry->Asset.ZoneID)
-                            ++counter;
-                    }
-                    SetCriteriaProgress(criteria, counter, referencePlayer, PROGRESS_HIGHEST);
-                }
-                break;
-            }
-            case CriteriaType::MaxDistFallenWithoutDying:
-                // miscValue1 is the ingame fallheight*100 as stored in dbc
-                SetCriteriaProgress(criteria, miscValue1, referencePlayer);
-                break;
-            case CriteriaType::CompleteQuest:
-            case CriteriaType::LearnOrKnowSpell:
-            case CriteriaType::RevealWorldMapOverlay:
-            case CriteriaType::GotHaircut:
-            case CriteriaType::EquipItemInSlot:
-            case CriteriaType::EquipItem:
-            case CriteriaType::EnterAreaTriggerWithActionSet:
-            case CriteriaType::LeaveAreaTriggerWithActionSet:
-            case CriteriaType::LearnedNewPet:
-            case CriteriaType::ActivelyReachLevel:
-                SetCriteriaProgress(criteria, 1, referencePlayer);
-                break;
-            case CriteriaType::BankSlotsPurchased:
-                SetCriteriaProgress(criteria, referencePlayer->GetBankBagSlotCount(), referencePlayer);
-                break;
-            case CriteriaType::ReputationGained:
-            {
-                int32 reputation = referencePlayer->GetReputationMgr().GetReputation(criteria->Entry->Asset.FactionID);
-                if (reputation > 0)
-                    SetCriteriaProgress(criteria, reputation, referencePlayer);
-                break;
-            }
-            case CriteriaType::TotalExaltedFactions:
-                SetCriteriaProgress(criteria, referencePlayer->GetReputationMgr().GetExaltedFactionCount(), referencePlayer);
-                break;
-            case CriteriaType::LearnSpellFromSkillLine:
-            case CriteriaType::LearnTradeskillSkillLine:
-            {
-                uint32 spellCount = 0;
-                for (auto& [spellId, _] : referencePlayer->GetSpellMap())
-                {
-                    SkillLineAbilityMapBounds bounds = sSpellMgr->GetSkillLineAbilityMapBounds(spellId);
-                    for (SkillLineAbilityMap::const_iterator skillIter = bounds.first; skillIter != bounds.second; ++skillIter)
-                    {
-                        if (skillIter->second->SkillLine == int32(criteria->Entry->Asset.SkillID))
-                        {
-                            // do not add couter twice if by any chance skill is listed twice in dbc (eg. skill 777 and spell 22717)
-                            ++spellCount;
-                            break;
-                        }
-                    }
-                }
-                SetCriteriaProgress(criteria, spellCount, referencePlayer);
-                break;
-            }
-            case CriteriaType::TotalReveredFactions:
-                SetCriteriaProgress(criteria, referencePlayer->GetReputationMgr().GetReveredFactionCount(), referencePlayer);
-                break;
-            case CriteriaType::TotalHonoredFactions:
-                SetCriteriaProgress(criteria, referencePlayer->GetReputationMgr().GetHonoredFactionCount(), referencePlayer);
-                break;
-            case CriteriaType::TotalFactionsEncountered:
-                SetCriteriaProgress(criteria, referencePlayer->GetReputationMgr().GetVisibleFactionCount(), referencePlayer);
-                break;
-            case CriteriaType::HonorableKills:
-                SetCriteriaProgress(criteria, referencePlayer->GetUInt32Value(PLAYER_FIELD_LIFETIME_HONORABLE_KILLS), referencePlayer);
-                break;
-            case CriteriaType::MostMoneyOwned:
-                SetCriteriaProgress(criteria, referencePlayer->GetMoney(), referencePlayer, PROGRESS_HIGHEST);
-                break;
-            case CriteriaType::EarnAchievementPoints:
-                if (!miscValue1)
-                    continue;
-                SetCriteriaProgress(criteria, miscValue1, referencePlayer, PROGRESS_ACCUMULATE);
-                break;
-            case CriteriaType::EarnPersonalArenaRating:
-            {
-                uint32 reqTeamType = criteria->Entry->Asset.TeamType;
-
-                if (miscValue1)
-                {
-                    if (miscValue2 != reqTeamType)
+                    uint32 teamId = referencePlayer->GetArenaTeamId(arena_slot);
+                    if (!teamId)
                         continue;
 
-                    SetCriteriaProgress(criteria, miscValue1, referencePlayer, PROGRESS_HIGHEST);
-                }
-                else // login case
-                {
-                    for (uint8 arena_slot = 0; arena_slot < MAX_ARENA_SLOT; ++arena_slot)
+                    ArenaTeam* team = sArenaTeamMgr->GetArenaTeamById(teamId);
+                    if (!team || team->GetType() != reqTeamType)
+                        continue;
+
+                    if (ArenaTeamMember const* member = team->GetMember(referencePlayer->GetGUID()))
                     {
-                        uint32 teamId = referencePlayer->GetArenaTeamId(arena_slot);
-                        if (!teamId)
-                            continue;
-
-                        ArenaTeam* team = sArenaTeamMgr->GetArenaTeamById(teamId);
-                        if (!team || team->GetType() != reqTeamType)
-                            continue;
-
-                        if (ArenaTeamMember const* member = team->GetMember(referencePlayer->GetGUID()))
-                        {
-                            SetCriteriaProgress(criteria, member->PersonalRating, referencePlayer, PROGRESS_HIGHEST);
-                            break;
-                        }
+                        SetCriteriaProgress(criteria, member->PersonalRating, referencePlayer, PROGRESS_HIGHEST);
+                        break;
                     }
                 }
-                break;
             }
-            case CriteriaType::UniquePetsOwned:
-                SetCriteriaProgress(criteria, referencePlayer->GetSession()->GetBattlePetMgr()->GetPetUniqueSpeciesCount(), referencePlayer);
-                break;
-            case CriteriaType::GuildAttainedLevel:
-                SetCriteriaProgress(criteria, miscValue1, referencePlayer);
-                break;
-            // FIXME: not triggered in code as result, need to implement
-            case CriteriaType::RunInstance:
-            case CriteriaType::ParticipateInArena:
-            case CriteriaType::EarnTeamArenaRating:
-            case CriteriaType::EarnTitle:
-            case CriteriaType::MoneySpentOnGuildRepair:
-            case CriteriaType::CreatedItemsByCastingSpell:
-            case CriteriaType::FishInAnyPool:
-            case CriteriaType::GuildBankTabsPurchased:
-            case CriteriaType::EarnGuildAchievementPoints:
-            case CriteriaType::WinAnyBattleground:
-            case CriteriaType::EarnBattlegroundRating:
-            case CriteriaType::GuildTabardCreated:
-            case CriteriaType::CompleteQuestsCountForGuild:
-            case CriteriaType::HonorableKillsForGuild:
-            case CriteriaType::KillAnyCreatureForGuild:
-            case CriteriaType::CompleteAnyResearchProject:
-            case CriteriaType::CompleteGuildChallenge:
-            case CriteriaType::CompleteAnyGuildChallenge:
-            case CriteriaType::CompletedLFRDungeon:
-            case CriteriaType::AbandonedLFRDungeon:
-            case CriteriaType::KickInitiatorInLFRDungeon:
-            case CriteriaType::KickVoterInLFRDungeon:
-            case CriteriaType::KickTargetInLFRDungeon:
-            case CriteriaType::GroupedTankLeftEarlyInLFRDungeon:
-            case CriteriaType::CompleteAnyScenario:
-            case CriteriaType::CompleteScenario:
-            case CriteriaType::AccountObtainPetThroughBattle:
-            case CriteriaType::WinPetBattle:
-            case CriteriaType::PlayerObtainPetThroughBattle:
-            case CriteriaType::ActivateGarrisonBuilding:
-            case CriteriaType::UpgradeGarrison:
-            case CriteriaType::StartAnyGarrisonMissionWithFollowerType:
-            case CriteriaType::SucceedAnyGarrisonMissionWithFollowerType:
-            case CriteriaType::SucceedGarrisonMission:
-            case CriteriaType::RecruitAnyGarrisonFollower:
-            case CriteriaType::LearnAnyGarrisonBlueprint:
-            case CriteriaType::CollectGarrisonShipment:
-            case CriteriaType::ItemLevelChangedForGarrisonFollower:
-            case CriteriaType::LevelChangedForGarrisonFollower:
-            case CriteriaType::LearnToy:
-            case CriteriaType::LearnAnyToy:
-            case CriteriaType::LearnAnyHeirloom:
-            case CriteriaType::FindResearchObject:
-            case CriteriaType::ExhaustAnyResearchSite:
-            case CriteriaType::CompleteInternalCriteria:
-            case CriteriaType::CompleteAnyChallengeMode:
-            case CriteriaType::KilledAllUnitsInSpawnRegion:
-            case CriteriaType::CompleteChallengeMode:
-            case CriteriaType::CreatedItemsByCastingSpellWithLimit:
-            case CriteriaType::BattlePetAchievementPointsEarned:
-            case CriteriaType::ReleasedSpirit:
-            case CriteriaType::AccountKnownPet:
-            case CriteriaType::CompletedLFGDungeon:
-            case CriteriaType::KickInitiatorInLFGDungeon:
-            case CriteriaType::KickVoterInLFGDungeon:
-            case CriteriaType::KickTargetInLFGDungeon:
-            case CriteriaType::AbandonedLFGDungeon:
-            case CriteriaType::GroupedTankLeftEarlyInLFGDungeon:
-            case CriteriaType::StartGarrisonMission:
-            case CriteriaType::QualityUpgradedForGarrisonFollower:
-            case CriteriaType::EarnArtifactXP:
-            case CriteriaType::AnyArtifactPowerRankPurchased:
-            case CriteriaType::CompleteResearchGarrisonTalent:
-            case CriteriaType::RecruitAnyGarrisonTroop:
-            case CriteriaType::CompleteAnyWorldQuest:
-            case CriteriaType::ParagonLevelIncreaseWithFaction:
-            case CriteriaType::PlayerHasEarnedHonor:
-            case CriteriaType::ChooseRelicTalent:
-            case CriteriaType::EarnExpansionLevel:
-            case CriteriaType::LearnTransmog:
-            default:
-                break;                          // Not implemented yet :(
+            break;
         }
-
-        for (CriteriaTree const* tree : *trees)
+        case CriteriaType::UniquePetsOwned:
+            SetCriteriaProgress(criteria, referencePlayer->GetSession()->GetBattlePetMgr()->GetPetUniqueSpeciesCount(), referencePlayer);
+            break;
+        case CriteriaType::GuildAttainedLevel:
+            SetCriteriaProgress(criteria, miscValue1, referencePlayer);
+            break;
+        case CriteriaType::LearnAnyToy:
         {
-            if (IsCompletedCriteriaTree(tree))
-                CompletedCriteriaTree(tree, referencePlayer);
-
-            AfterCriteriaTreeUpdate(tree, referencePlayer);
+            if (miscValue1)
+                SetCriteriaProgress(criteria, 1, referencePlayer, PROGRESS_ACCUMULATE);
+            else // login
+                SetCriteriaProgress(criteria, referencePlayer->GetSession()->GetCollectionMgr()->GetAccountToys().size(), referencePlayer, PROGRESS_HIGHEST);
+            break;
         }
+        case CriteriaType::BankTabPurchased:
+            switch (BankType(criteria->Entry->Asset.BankType))
+            {
+                case BankType::Character:
+                    SetCriteriaProgress(criteria, referencePlayer->GetCharacterBankTabCount(), referencePlayer);
+                    break;
+                case BankType::Account:
+                    SetCriteriaProgress(criteria, referencePlayer->GetAccountBankTabCount(), referencePlayer);
+                    break;
+                default:
+                    break;
+            }
+            break;
+        // FIXME: not triggered in code as result, need to implement
+        case CriteriaType::RunInstance:
+        case CriteriaType::EarnTeamArenaRating:
+        case CriteriaType::EarnTitle:
+        case CriteriaType::MoneySpentOnGuildRepair:
+        case CriteriaType::CreatedItemsByCastingSpell:
+        case CriteriaType::FishInAnyPool:
+        case CriteriaType::GuildBankTabsPurchased:
+        case CriteriaType::EarnGuildAchievementPoints:
+        case CriteriaType::WinAnyBattleground:
+        case CriteriaType::EarnBattlegroundRating:
+        case CriteriaType::GuildTabardCreated:
+        case CriteriaType::CompleteQuestsCountForGuild:
+        case CriteriaType::HonorableKillsForGuild:
+        case CriteriaType::KillAnyCreatureForGuild:
+        case CriteriaType::CompleteAnyResearchProject:
+        case CriteriaType::CompleteGuildChallenge:
+        case CriteriaType::CompleteAnyGuildChallenge:
+        case CriteriaType::CompletedLFRDungeon:
+        case CriteriaType::AbandonedLFRDungeon:
+        case CriteriaType::KickInitiatorInLFRDungeon:
+        case CriteriaType::KickVoterInLFRDungeon:
+        case CriteriaType::KickTargetInLFRDungeon:
+        case CriteriaType::GroupedTankLeftEarlyInLFRDungeon:
+        case CriteriaType::AccountObtainPetThroughBattle:
+        case CriteriaType::WinPetBattle:
+        case CriteriaType::PlayerObtainPetThroughBattle:
+        case CriteriaType::ActivateGarrisonBuilding:
+        case CriteriaType::UpgradeGarrison:
+        case CriteriaType::StartAnyGarrisonMissionWithFollowerType:
+        case CriteriaType::SucceedAnyGarrisonMissionWithFollowerType:
+        case CriteriaType::SucceedGarrisonMission:
+        case CriteriaType::RecruitAnyGarrisonFollower:
+        case CriteriaType::LearnAnyGarrisonBlueprint:
+        case CriteriaType::CollectGarrisonShipment:
+        case CriteriaType::ItemLevelChangedForGarrisonFollower:
+        case CriteriaType::LevelChangedForGarrisonFollower:
+        case CriteriaType::FindResearchObject:
+        case CriteriaType::ExhaustAnyResearchSite:
+        case CriteriaType::CompleteInternalCriteria:
+        case CriteriaType::CompleteAnyChallengeMode:
+        case CriteriaType::KilledAllUnitsInSpawnRegion:
+        case CriteriaType::CompleteChallengeMode:
+        case CriteriaType::CreatedItemsByCastingSpellWithLimit:
+        case CriteriaType::BattlePetAchievementPointsEarned:
+        case CriteriaType::ReleasedSpirit:
+        case CriteriaType::AccountKnownPet:
+        case CriteriaType::KickInitiatorInLFGDungeon:
+        case CriteriaType::KickVoterInLFGDungeon:
+        case CriteriaType::KickTargetInLFGDungeon:
+        case CriteriaType::AbandonedLFGDungeon:
+        case CriteriaType::GroupedTankLeftEarlyInLFGDungeon:
+        case CriteriaType::StartGarrisonMission:
+        case CriteriaType::QualityUpgradedForGarrisonFollower:
+        case CriteriaType::CompleteResearchGarrisonTalent:
+        case CriteriaType::RecruitAnyGarrisonTroop:
+        case CriteriaType::CompleteAnyWorldQuest:
+        case CriteriaType::ParagonLevelIncreaseWithFaction:
+        case CriteriaType::PlayerHasEarnedHonor:
+        case CriteriaType::ChooseRelicTalent:
+        case CriteriaType::AccountHonorLevelReached:
+        case CriteriaType::MythicPlusCompleted:
+        case CriteriaType::SocketAnySoulbindConduit:
+        case CriteriaType::ObtainAnyItemWithCurrencyValue:
+        case CriteriaType::EarnExpansionLevel:
+        default:
+            break;                          // Not implemented yet :(
+    }
+
+    for (CriteriaTree const* tree : *trees)
+    {
+        if (IsCompletedCriteriaTree(tree))
+            CompletedCriteriaTree(tree, referencePlayer);
+
+        AfterCriteriaTreeUpdate(tree, referencePlayer);
     }
 }
 
@@ -1167,14 +1216,11 @@ bool CriteriaHandler::IsCompletedCriteria(Criteria const* criteria, uint64 requi
         case CriteriaType::BankSlotsPurchased:
         case CriteriaType::ReputationGained:
         case CriteriaType::TotalExaltedFactions:
-        case CriteriaType::GotHaircut:
-        case CriteriaType::EquipItemInSlot:
         case CriteriaType::RollNeed:
         case CriteriaType::RollGreed:
         case CriteriaType::DeliverKillingBlowToClass:
         case CriteriaType::DeliverKillingBlowToRace:
         case CriteriaType::DoEmote:
-        case CriteriaType::EquipItem:
         case CriteriaType::MoneyEarnedFromQuesting:
         case CriteriaType::MoneyLootedFromCreatures:
         case CriteriaType::UseGameobject:
@@ -1185,30 +1231,59 @@ bool CriteriaHandler::IsCompletedCriteria(Criteria const* criteria, uint64 requi
         case CriteriaType::DefeatDungeonEncounterWhileElegibleForLoot:
         case CriteriaType::GetLootByType:
         case CriteriaType::LearnTradeskillSkillLine:
+        case CriteriaType::CompletedLFGDungeon:
         case CriteriaType::CompletedLFGDungeonWithStrangers:
         case CriteriaType::DeliveredKillingBlow:
         case CriteriaType::CurrencyGained:
-        case CriteriaType::PlaceGarrisonBuilding:
+        case CriteriaType::CompleteAnyScenario:
+        case CriteriaType::CompleteScenario:
         case CriteriaType::UniquePetsOwned:
         case CriteriaType::BattlePetReachLevel:
         case CriteriaType::ActivelyEarnPetLevel:
         case CriteriaType::DefeatDungeonEncounter:
+        case CriteriaType::PlaceGarrisonBuilding:
+        case CriteriaType::LearnHeirloom:
+        case CriteriaType::LearnAnyHeirloom:
+        case CriteriaType::LearnToy:
+        case CriteriaType::LearnAnyToy:
+        case CriteriaType::LearnTransmog:
+        case CriteriaType::EarnArtifactXP:
+        case CriteriaType::AnyArtifactPowerRankPurchased:
         case CriteriaType::LearnAnyTransmogInSlot:
         case CriteriaType::ParagonLevelIncreaseWithFaction:
         case CriteriaType::PlayerHasEarnedHonor:
         case CriteriaType::ChooseRelicTalent:
+        case CriteriaType::AccountHonorLevelReached:
+        case CriteriaType::EarnArtifactXPForAzeriteItem:
+        case CriteriaType::AzeriteLevelReached:
+        case CriteriaType::CompleteAnyReplayQuest:
+        case CriteriaType::BuyItemsFromVendors:
+        case CriteriaType::SellItemsToVendors:
+        case CriteriaType::GainLevels:
+        case CriteriaType::ReachRenownLevel:
+        case CriteriaType::BankTabPurchased:
+        case CriteriaType::LearnTaxiNode:
             return progress->Counter >= requiredAmount;
         case CriteriaType::EarnAchievement:
         case CriteriaType::CompleteQuest:
         case CriteriaType::LearnOrKnowSpell:
         case CriteriaType::RevealWorldMapOverlay:
+        case CriteriaType::GotHaircut:
+        case CriteriaType::EquipItemInSlot:
+        case CriteriaType::EquipItem:
         case CriteriaType::EnterAreaTriggerWithActionSet:
         case CriteriaType::LeaveAreaTriggerWithActionSet:
         case CriteriaType::LearnedNewPet:
+        case CriteriaType::EnterArea:
+        case CriteriaType::LeaveArea:
+        case CriteriaType::RecruitGarrisonFollower:
         case CriteriaType::HonorLevelIncrease:
         case CriteriaType::PrestigeLevelIncrease:
         case CriteriaType::ActivelyReachLevel:
         case CriteriaType::CollectTransmogSetFromGroup:
+        case CriteriaType::ReachMaxLevel:
+        case CriteriaType::EnterTopLevelArea:
+        case CriteriaType::LeaveTopLevelArea:
             return progress->Counter >= 1;
         case CriteriaType::AchieveSkillStep:
             return progress->Counter >= (requiredAmount * 75);
@@ -1226,6 +1301,7 @@ bool CriteriaHandler::IsCompletedCriteria(Criteria const* criteria, uint64 requi
         case CriteriaType::KilledByCreature:
         case CriteriaType::KilledByPlayer:
         case CriteriaType::DieFromEnviromentalDamage:
+        case CriteriaType::ParticipateInArena:
         case CriteriaType::EarnTeamArenaRating:
         case CriteriaType::MoneyEarnedFromSales:
         case CriteriaType::MoneySpentOnRespecs:
@@ -1250,6 +1326,7 @@ bool CriteriaHandler::IsCompletedCriteria(Criteria const* criteria, uint64 requi
         case CriteriaType::AbandonAnyQuest:
         case CriteriaType::BuyTaxi:
         case CriteriaType::AcceptSummon:
+        case CriteriaType::LearnAnyTransmog:
         default:
             break;
     }
@@ -1297,7 +1374,7 @@ bool CriteriaHandler::CanUpdateCriteria(Criteria const* criteria, CriteriaTreeLi
     }
 
     if (criteria->Entry->EligibilityWorldStateID != 0)
-        if (sWorldStateMgr->GetValue(criteria->Entry->EligibilityWorldStateID, referencePlayer->GetMap()) != criteria->Entry->EligibilityWorldStateValue)
+        if (WorldStateMgr::GetValue(criteria->Entry->EligibilityWorldStateID, referencePlayer->GetMap()) != criteria->Entry->EligibilityWorldStateValue)
             return false;
 
     return true;
@@ -1347,11 +1424,18 @@ bool CriteriaHandler::RequirementsSatisfied(Criteria const* criteria, uint64 mis
         case CriteriaType::KillPlayer:
         case CriteriaType::TotalDamageTaken:
         case CriteriaType::TotalHealReceived:
+        case CriteriaType::CompletedLFGDungeon:
         case CriteriaType::CompletedLFGDungeonWithStrangers:
         case CriteriaType::GotHaircut:
         case CriteriaType::WinDuel:
         case CriteriaType::WinAnyRankedArena:
         case CriteriaType::AuctionsWon:
+        case CriteriaType::CompleteAnyReplayQuest:
+        case CriteriaType::BuyItemsFromVendors:
+        case CriteriaType::SellItemsToVendors:
+        case CriteriaType::GainLevels:
+        case CriteriaType::LearnAnyTransmog:
+        case CriteriaType::CompleteAnyScenario:
             if (!miscValue1)
                 return false;
             break;
@@ -1394,7 +1478,7 @@ bool CriteriaHandler::RequirementsSatisfied(Criteria const* criteria, uint64 mis
             if (miscValue1)
             {
                 Quest const* quest = sObjectMgr->GetQuestTemplate(miscValue1);
-                if (!quest ||  uint32(quest->GetZoneOrSort()) != criteria->Entry->Asset.ZoneID)
+                if (!quest ||  quest->GetZoneOrSort() != criteria->Entry->Asset.ZoneID)
                     return false;
             }
             break;
@@ -1423,7 +1507,7 @@ bool CriteriaHandler::RequirementsSatisfied(Criteria const* criteria, uint64 mis
                 return false;
             break;
         case CriteriaType::DieFromEnviromentalDamage:
-            if (!miscValue1 || miscValue2 != uint32(criteria->Entry->Asset.DamageType))
+            if (!miscValue1 || miscValue2 != uint32(criteria->Entry->Asset.EnviromentalDamageType))
                 return false;
             break;
         case CriteriaType::CompleteQuest:
@@ -1473,8 +1557,24 @@ bool CriteriaHandler::RequirementsSatisfied(Criteria const* criteria, uint64 mis
         case CriteriaType::UseItem:
         case CriteriaType::LootItem:
         case CriteriaType::EquipItem:
-            if (!miscValue1 || uint32(criteria->Entry->Asset.ItemID )!= miscValue1)
+        case CriteriaType::LearnHeirloom:
+            if (!miscValue1 || uint32(criteria->Entry->Asset.ItemID) != miscValue1)
                 return false;
+            break;
+        case CriteriaType::LearnToy:
+            if (uint32(criteria->Entry->Asset.ItemID) != miscValue1)
+                if (miscValue1 || !referencePlayer->GetSession()->GetCollectionMgr()->HasToy(criteria->Entry->Asset.ItemID))
+                    return false;
+            break;
+        case CriteriaType::LearnTransmog:
+            if (uint32(criteria->Entry->Asset.ItemModifiedAppearanceID) != miscValue1)
+            {
+                if (miscValue1)
+                    return false;
+                auto [hasAppearance, isTemporary] = referencePlayer->GetSession()->GetCollectionMgr()->HasItemAppearance(criteria->Entry->Asset.ItemModifiedAppearanceID);
+                if (!hasAppearance || isTemporary)
+                    return false;
+            }
             break;
         case CriteriaType::RevealWorldMapOverlay:
         {
@@ -1485,19 +1585,7 @@ bool CriteriaHandler::RequirementsSatisfied(Criteria const* criteria, uint64 mis
             bool matchFound = false;
             for (uint32 j : worldOverlayEntry->AreaID)
             {
-                AreaTableEntry const* area = sAreaTableStore.LookupEntry(j);
-                if (!area)
-                    break;
-
-                if (area->AreaBit < 0)
-                    continue;
-
-                size_t playerIndexOffset = size_t(area->AreaBit) / PLAYER_EXPLORED_ZONES_BITS;
-                if (playerIndexOffset >= PLAYER_EXPLORED_ZONES_SIZE)
-                    continue;
-
-                uint64 mask = uint64(1) << (area->AreaBit % PLAYER_EXPLORED_ZONES_BITS);
-                if (referencePlayer->GetUInt32Value(PLAYER_EXPLORED_ZONES_1 + playerIndexOffset) & mask)
+                if (referencePlayer->HasExploredZone(j))
                 {
                     matchFound = true;
                     break;
@@ -1567,20 +1655,27 @@ bool CriteriaHandler::RequirementsSatisfied(Criteria const* criteria, uint64 mis
             if (!miscValue1 || miscValue1 != uint32(criteria->Entry->Asset.RaceID))
                 return false;
             break;
-        case CriteriaType::TrackedWorldStateUIModified://CRITERIA_TYPE_BG_OBJECTIVE_CAPTURE
-            if (!miscValue1 || miscValue1 != uint32(criteria->Entry->Asset.ObjectiveId))
+        case CriteriaType::TrackedWorldStateUIModified:
+            if (!miscValue1 || miscValue1 != uint32(criteria->Entry->Asset.WorldStateUIID))
                 return false;
             break;
         case CriteriaType::PVPKillInArea:
+        case CriteriaType::EnterArea:
             if (!miscValue1 || !DB2Manager::IsInArea(uint32(miscValue1), uint32(criteria->Entry->Asset.AreaID)))
                 return false;
             break;
+        case CriteriaType::LeaveArea:
+            if (!miscValue1 || DB2Manager::IsInArea(uint32(miscValue1), uint32(criteria->Entry->Asset.AreaID)))
+                return false;
+            break;
         case CriteriaType::CurrencyGained:
+        case CriteriaType::ReachRenownLevel:
             if (!miscValue1 || !miscValue2 || int64(miscValue2) < 0
                 || miscValue1 != uint32(criteria->Entry->Asset.CurrencyID))
                 return false;
             break;
         case CriteriaType::WinArena:
+        case CriteriaType::ParticipateInArena:
             if (miscValue1 != uint32(criteria->Entry->Asset.MapID))
                 return false;
             break;
@@ -1597,7 +1692,7 @@ bool CriteriaHandler::RequirementsSatisfied(Criteria const* criteria, uint64 mis
                 return false;
             break;
         case CriteriaType::RecruitGarrisonFollower:
-            if (miscValue1 != uint32(criteria->Entry->Asset.GarrBuildingID))
+            if (miscValue1 != uint32(criteria->Entry->Asset.GarrFollowerID))
                 return false;
             break;
         case CriteriaType::CollectTransmogSetFromGroup:
@@ -1606,6 +1701,9 @@ bool CriteriaHandler::RequirementsSatisfied(Criteria const* criteria, uint64 mis
             break;
         case CriteriaType::BattlePetReachLevel:
         case CriteriaType::ActivelyEarnPetLevel:
+            if (!miscValue1 || !miscValue2 || miscValue2 != uint32(criteria->Entry->Asset.PetLevel))
+                return false;
+            break;
         case CriteriaType::ActivelyReachLevel:
             if (!miscValue1 || miscValue1 != uint32(criteria->Entry->Asset.PlayerLevel))
                 return false;
@@ -1627,6 +1725,18 @@ bool CriteriaHandler::RequirementsSatisfied(Criteria const* criteria, uint64 mis
         case CriteriaType::EnterAreaTriggerWithActionSet:
         case CriteriaType::LeaveAreaTriggerWithActionSet:
             if (!miscValue1 || miscValue1 != uint32(criteria->Entry->Asset.AreaTriggerActionSetID))
+                return false;
+            break;
+        case CriteriaType::ReachMaxLevel:
+            if (!referencePlayer->IsMaxLevel())
+                return false;
+            break;
+        case CriteriaType::BankTabPurchased:
+            if (miscValue1 /*allow any at login*/ && miscValue1 != uint32(criteria->Entry->Asset.BankType))
+                return false;
+            break;
+        case CriteriaType::LearnTaxiNode:
+            if (miscValue1 != uint32(criteria->Entry->Asset.TaxiNodesID))
                 return false;
             break;
         default:
@@ -1675,15 +1785,14 @@ bool CriteriaHandler::ModifierSatisfied(ModifierTreeEntry const* modifier, uint6
     {
         case ModifierTreeType::PlayerInebriationLevelEqualOrGreaterThan: // 1
         {
-            uint32 inebriation = std::min(std::max<uint32>(referencePlayer->GetDrunkValue(), referencePlayer->GetUInt32Value(PLAYER_FAKE_INEBRIATION)), 100u);
+            uint32 inebriation = std::min(std::max<uint32>(referencePlayer->GetDrunkValue(), *referencePlayer->m_playerData->FakeInebriation), 100u);
             if (inebriation < reqValue)
                 return false;
             break;
         }
         case ModifierTreeType::PlayerMeetsCondition: // 2
         {
-            PlayerConditionEntry const* playerCondition = sPlayerConditionStore.LookupEntry(reqValue);
-            if (!playerCondition || !ConditionMgr::IsPlayerMeetingCondition(referencePlayer, playerCondition))
+            if (!ConditionMgr::IsPlayerMeetingCondition(referencePlayer, reqValue))
                 return false;
             break;
         }
@@ -1840,9 +1949,14 @@ bool CriteriaHandler::ModifierSatisfied(ModifierTreeEntry const* modifier, uint6
                 return false;
             break;
         case ModifierTreeType::ClientVersionEqualOrLessThan: // 33
-            /*if (reqValue < sRealmList->GetMinorMajorBugfixVersionForBuild(realm.Build))
-                return false;*/
+        {
+            std::shared_ptr<Realm const> currentRealm = sRealmList->GetCurrentRealm();
+            if (!currentRealm)
+                return false;
+            if (reqValue < ClientBuild::GetMinorMajorBugfixVersionForBuild(currentRealm->Build))
+                return false;
             break;
+        }
         case ModifierTreeType::BattlePetTeamLevel: // 34
             for (WorldPackets::BattlePet::BattlePetSlot const& slot : referencePlayer->GetSession()->GetBattlePetMgr()->GetSlots())
                 if (slot.Pet.Level < reqValue)
@@ -1947,8 +2061,7 @@ bool CriteriaHandler::ModifierSatisfied(ModifierTreeEntry const* modifier, uint6
             if (!ref || !ref->IsPlayer())
                 return false;
 
-            PlayerConditionEntry const* playerCondition = sPlayerConditionStore.LookupEntry(reqValue);
-            if (!playerCondition || !ConditionMgr::IsPlayerMeetingCondition(ref->ToPlayer(), playerCondition))
+            if (!ConditionMgr::IsPlayerMeetingCondition(ref->ToPlayer(), reqValue))
                 return false;
             break;
         }
@@ -2000,7 +2113,7 @@ bool CriteriaHandler::ModifierSatisfied(ModifierTreeEntry const* modifier, uint6
                 return ConditionMgr::IsMeetingWorldStateExpression(referencePlayer->GetMap(), worldStateExpression);
             return false;
         case ModifierTreeType::DungeonDifficulty: // 68
-            if (referencePlayer->GetMap()->GetDifficultyID() != reqValue)
+            if (referencePlayer->GetMap()->GetDifficultyID() != int32(reqValue))
                 return false;
             break;
         case ModifierTreeType::PlayerLevelEqualOrGreaterThan: // 69
@@ -2034,7 +2147,7 @@ bool CriteriaHandler::ModifierSatisfied(ModifierTreeEntry const* modifier, uint6
             if (referencePlayer->GetReputationMgr().GetReputation(1272) < int32(reqValue))
                 return false;
             break;
-        case ModifierTreeType::WinDuel: // 76
+        case ModifierTreeType::BattlePetAchievementPointsEqualOrGreaterThan: // 76
         {
             auto getRootAchievementCategory = [](AchievementEntry const* achievement)
             {
@@ -2080,8 +2193,8 @@ bool CriteriaHandler::ModifierSatisfied(ModifierTreeEntry const* modifier, uint6
         {
             uint32 guildMemberCount = 0;
             if (Group const* group = referencePlayer->GetGroup())
-                for (GroupReference const* itr = group->GetFirstMember(); itr != nullptr; itr = itr->next())
-                    if (itr->GetSource()->GetGuildId() == referencePlayer->GetGuildId())
+                for (GroupReference const& itr : group->GetMembers())
+                    if (itr.GetSource()->GetGuildId() == referencePlayer->GetGuildId())
                         ++guildMemberCount;
 
             if (guildMemberCount < reqValue)
@@ -2208,7 +2321,7 @@ bool CriteriaHandler::ModifierSatisfied(ModifierTreeEntry const* modifier, uint6
                 return false;
             break;
         case ModifierTreeType::PlayersRealmWorldState: // 108
-            if (sWorldStateMgr->GetValue(reqValue, referencePlayer->GetMap()) != int32(secondaryAsset))
+            if (WorldStateMgr::GetValue(reqValue, referencePlayer->GetMap()) != int32(secondaryAsset))
                 return false;
             break;
         case ModifierTreeType::TimeBetween: // 109
@@ -2223,9 +2336,8 @@ bool CriteriaHandler::ModifierSatisfied(ModifierTreeEntry const* modifier, uint6
             break;
         }
         case ModifierTreeType::PlayerHasCompletedQuest: // 110
-            /*if (uint32 questBit = sDB2Manager.GetQuestUniqueBitFlag(reqValue))
-                if (!(referencePlayer->m_activePlayerData->QuestCompleted[((questBit - 1) >> 6)] & (UI64LIT(1) << ((questBit - 1) & 63))))
-                    return false;*/
+            if (!referencePlayer->IsQuestCompletedBitSet(reqValue))
+                return false;
             break;
         case ModifierTreeType::PlayerIsReadyToTurnInQuest: // 111
             if (referencePlayer->GetQuestStatus(reqValue) != QUEST_STATUS_COMPLETE)
@@ -2246,15 +2358,7 @@ bool CriteriaHandler::ModifierSatisfied(ModifierTreeEntry const* modifier, uint6
         }
         case ModifierTreeType::PlayerHasExploredArea: // 113
         {
-            AreaTableEntry const* areaTable = sAreaTableStore.LookupEntry(reqValue);
-            if (!areaTable)
-                return false;
-            if (areaTable->AreaBit <= 0)
-                break; // success
-            size_t playerIndexOffset = size_t(areaTable->AreaBit) / PLAYER_EXPLORED_ZONES_BITS;
-            if (playerIndexOffset >= PLAYER_EXPLORED_ZONES_SIZE)
-                break;
-            if (!(referencePlayer->GetUInt32Value(PLAYER_EXPLORED_ZONES_1 + playerIndexOffset) & (UI64LIT(1) << (areaTable->AreaBit % PLAYER_EXPLORED_ZONES_BITS))))
+            if (!referencePlayer->HasExploredZone(reqValue))
                 return false;
             break;
         }
@@ -2309,7 +2413,7 @@ bool CriteriaHandler::ModifierSatisfied(ModifierTreeEntry const* modifier, uint6
             break;
         }
         case ModifierTreeType::PlayerHasTrackedCurrencyEqualOrGreaterThan: // 121
-            if (referencePlayer->GetTrackedCurrencyCount(reqValue) < secondaryAsset)
+            if (referencePlayer->GetCurrencyTrackedQuantity(reqValue) < secondaryAsset)
                 return false;
             break;
         case ModifierTreeType::PlayerMapInstanceType: // 122
@@ -2404,7 +2508,7 @@ bool CriteriaHandler::ModifierSatisfied(ModifierTreeEntry const* modifier, uint6
                 GarrBuildingEntry const* followerBuilding = sGarrBuildingStore.LookupEntry(follower.PacketInfo.CurrentBuildingID);
                 if (!followerBuilding)
                     return false;
-                return followerBuilding->BuildingType == int32(secondaryAsset) && follower.HasAbility(reqValue);;
+                return followerBuilding->BuildingType == secondaryAsset && follower.HasAbility(reqValue);;
             });
             if (followerCount < 1)
                 return false;
@@ -2423,7 +2527,7 @@ bool CriteriaHandler::ModifierSatisfied(ModifierTreeEntry const* modifier, uint6
                 GarrBuildingEntry const* followerBuilding = sGarrBuildingStore.LookupEntry(follower.PacketInfo.CurrentBuildingID);
                 if (!followerBuilding)
                     return false;
-                return followerBuilding->BuildingType == int32(secondaryAsset) && follower.HasAbility(reqValue);;
+                return followerBuilding->BuildingType == secondaryAsset && follower.HasAbility(reqValue);;
             });
             if (followerCount < 1)
                 return false;
@@ -2441,7 +2545,7 @@ bool CriteriaHandler::ModifierSatisfied(ModifierTreeEntry const* modifier, uint6
                 GarrBuildingEntry const* followerBuilding = sGarrBuildingStore.LookupEntry(follower.PacketInfo.CurrentBuildingID);
                 if (!followerBuilding)
                     return false;
-                return followerBuilding->BuildingType == int32(secondaryAsset);
+                return followerBuilding->BuildingType == secondaryAsset;
             });
             if (followerCount < 1)
                 return false;
@@ -2458,7 +2562,7 @@ bool CriteriaHandler::ModifierSatisfied(ModifierTreeEntry const* modifier, uint6
                     continue;
 
                 GarrBuildingEntry const* building = sGarrBuildingStore.LookupEntry(plot->BuildingInfo.PacketInfo->GarrBuildingID);
-                if (!building || building->UpgradeLevel < reqValue || building->BuildingType != int32(secondaryAsset))
+                if (!building || building->UpgradeLevel < reqValue || building->BuildingType != secondaryAsset)
                     continue;
 
                 return true;
@@ -2522,7 +2626,7 @@ bool CriteriaHandler::ModifierSatisfied(ModifierTreeEntry const* modifier, uint6
                     continue;
 
                 GarrBuildingEntry const* building = sGarrBuildingStore.LookupEntry(plot->BuildingInfo.PacketInfo->GarrBuildingID);
-                if (!building || building->UpgradeLevel != secondaryAsset || building->BuildingType != int32(reqValue))
+                if (!building || building->UpgradeLevel != secondaryAsset || building->BuildingType != reqValue)
                     continue;
 
                 return true;
@@ -2790,7 +2894,7 @@ bool CriteriaHandler::ModifierSatisfied(ModifierTreeEntry const* modifier, uint6
             break;
         }
         case ModifierTreeType::InstancePlayerCountEqual: // 171
-            if (referencePlayer->GetMap()->GetPlayers().getSize() != reqValue)
+            if (referencePlayer->GetMap()->GetPlayers().size() != reqValue)
                 return false;
             break;
         case ModifierTreeType::CurrencyId: // 172
@@ -2969,7 +3073,12 @@ bool CriteriaHandler::ModifierSatisfied(ModifierTreeEntry const* modifier, uint6
             return false;
         case ModifierTreeType::PlayerHasRestriction: // 203
         {
-            //referencePlayer->GetDynamicStructuredValues<>(PLAYER_DYNAMIC_FIELD_CHARACTER_RESTRICTIONS)
+            int32 restrictionIndex = referencePlayer->m_activePlayerData->CharacterRestrictions.FindIndexIf([reqValue](UF::CharacterRestriction const& restriction)
+            {
+                return restriction.Type == reqValue;
+            });
+            if (restrictionIndex < 0)
+                return false;
             break;
         }
         case ModifierTreeType::PlayerCreatedCharacterLessThanHoursAgoRealTime: // 204 NYI
@@ -2997,7 +3106,7 @@ bool CriteriaHandler::ModifierSatisfied(ModifierTreeEntry const* modifier, uint6
             return false;
         }
         case ModifierTreeType::PlayerHasCurrencyEqual: // 209
-            if (referencePlayer->GetCurrency(reqValue) != secondaryAsset)
+            if (referencePlayer->GetCurrencyQuantity(reqValue) != secondaryAsset)
                 return false;
             break;
         case ModifierTreeType::MinimumAverageItemHighWaterMarkForSpec: // 210 NYI
@@ -3007,13 +3116,962 @@ bool CriteriaHandler::ModifierSatisfied(ModifierTreeEntry const* modifier, uint6
             Scenario const* scenario = referencePlayer->GetScenario();
             if (!scenario)
                 return false;
-            if (scenario->GetEntry()->Type != reqValue)
+            if (scenario->GetEntry()->Type != int32(reqValue))
                 return false;
             break;
         }
         case ModifierTreeType::PlayersAuthExpansionLevelEqualOrGreaterThan: // 212
             if (referencePlayer->GetSession()->GetAccountExpansion() < reqValue)
                 return false;
+            break;
+        case ModifierTreeType::PlayerLastWeek2v2Rating: // 213 NYI
+        case ModifierTreeType::PlayerLastWeek3v3Rating: // 214 NYI
+        case ModifierTreeType::PlayerLastWeekRBGRating: // 215 NYI
+            return false;
+        case ModifierTreeType::GroupMemberCountFromConnectedRealmEqualOrGreaterThan: // 216
+        {
+            uint32 memberCount = 0;
+            if (Group const* group = referencePlayer->GetGroup())
+                for (GroupReference const& itr : group->GetMembers())
+                    if (itr.GetSource() != referencePlayer && *referencePlayer->m_playerData->VirtualPlayerRealm == *itr.GetSource()->m_playerData->VirtualPlayerRealm)
+                        ++memberCount;
+            if (memberCount < reqValue)
+                return false;
+            break;
+        }
+        case ModifierTreeType::ArtifactTraitUnlockedCountEqualOrGreaterThan: // 217
+        {
+            Item const* artifact = referencePlayer->GetItemByEntry(secondaryAsset, ItemSearchLocation::Everywhere);
+            if (!artifact)
+                return false;
+            if (artifact->GetTotalUnlockedArtifactPowers() < reqValue)
+                return false;
+            break;
+        }
+        case ModifierTreeType::ParagonReputationLevelEqualOrGreaterThan: // 218
+            if (referencePlayer->GetReputationMgr().GetParagonLevel(miscValue1) < int32(reqValue))
+                return false;
+            return false;
+        case ModifierTreeType::GarrisonShipmentIsReady: // 219 NYI
+            return false;
+        case ModifierTreeType::PlayerIsInPvpBrawl: // 220
+        {
+            BattlemasterListEntry const* bg = sBattlemasterListStore.LookupEntry(referencePlayer->GetBattlegroundTypeId());
+            if (!bg || !(bg->GetFlags().HasFlag(BattlemasterListFlags::IsBrawl)))
+                return false;
+            break;
+        }
+        case ModifierTreeType::ParagonReputationLevelWithFactionEqualOrGreaterThan: // 221
+        {
+            FactionEntry const* faction = sFactionStore.LookupEntry(secondaryAsset);
+            if (!faction)
+                return false;
+            if (referencePlayer->GetReputationMgr().GetParagonLevel(faction->ParagonFactionID) < int32(reqValue))
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerHasItemWithBonusListFromTreeAndQuality: // 222
+        {
+            std::vector<int32> bonusListIDs = ItemBonusMgr::GetAllBonusListsForTree(reqValue);
+            if (bonusListIDs.empty())
+                return false;
+
+            bool bagScanReachedEnd = referencePlayer->ForEachItem(ItemSearchLocation::Everywhere, [&bonusListIDs](Item const* item)
+            {
+                bool hasBonus = std::any_of(item->GetBonusListIDs().begin(), item->GetBonusListIDs().end(), [&bonusListIDs](int32 bonusListID)
+                {
+                    return std::find(bonusListIDs.begin(), bonusListIDs.end(), bonusListID) != bonusListIDs.end();
+                });
+                return hasBonus ? ItemSearchCallbackResult::Stop : ItemSearchCallbackResult::Continue;
+            });
+            if (bagScanReachedEnd)
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerHasEmptyInventorySlotCountEqualOrGreaterThan: // 223
+            if (referencePlayer->GetFreeInventorySlotCount(ItemSearchLocation::Inventory) < reqValue)
+                return false;
+            break;
+        case ModifierTreeType::PlayerHasItemInHistoryOfProgressiveEvent: // 224 NYI
+            return false;
+        case ModifierTreeType::PlayerHasArtifactPowerRankCountPurchasedEqualOrGreaterThan: // 225
+        {
+            Aura const* artifactAura = referencePlayer->GetAura(ARTIFACTS_ALL_WEAPONS_GENERAL_WEAPON_EQUIPPED_PASSIVE);
+            if (!artifactAura)
+                return false;
+            Item const* artifact = referencePlayer->GetItemByGuid(artifactAura->GetCastItemGUID());
+            if (!artifact)
+                return false;
+            UF::ArtifactPower const* artifactPower = artifact->GetArtifactPower(secondaryAsset);
+            if (!artifactPower)
+                return false;
+            if (artifactPower->PurchasedRank < reqValue)
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerHasBoosted: // 226
+            if (referencePlayer->HasLevelBoosted())
+                return false;
+            break;
+        case ModifierTreeType::PlayerHasRaceChanged: // 227
+            if (referencePlayer->HasRaceChanged())
+                return false;
+            break;
+        case ModifierTreeType::PlayerHasBeenGrantedLevelsFromRaF: // 228
+            if (referencePlayer->HasBeenGrantedLevelsFromRaF())
+                return false;
+            break;
+        case ModifierTreeType::IsTournamentRealm: // 229
+            return false;
+        case ModifierTreeType::PlayerCanAccessAlliedRaces: // 230
+            if (!referencePlayer->GetSession()->CanAccessAlliedRaces())
+                return false;
+            break;
+        case ModifierTreeType::GroupMemberCountWithAchievementEqualOrLessThan: // 231
+        {
+            if (Group const* group = referencePlayer->GetGroup())
+            {
+                uint32 membersWithAchievement = 0;
+                for (GroupReference const& itr : group->GetMembers())
+                    if (itr.GetSource()->HasAchieved(secondaryAsset))
+                        ++membersWithAchievement;
+
+                if (membersWithAchievement > reqValue)
+                    return false;
+            }
+            // true if no group
+            break;
+        }
+        case ModifierTreeType::PlayerMainhandWeaponType: // 232
+        {
+            UF::VisibleItem const& visibleItem = referencePlayer->m_playerData->VisibleItems[EQUIPMENT_SLOT_MAINHAND];
+            uint32 itemSubclass = ITEM_SUBCLASS_WEAPON_FIST_WEAPON;
+            if (ItemTemplate const* itemTemplate = sObjectMgr->GetItemTemplate(visibleItem.ItemID))
+            {
+                if (itemTemplate->GetClass() == ITEM_CLASS_WEAPON)
+                {
+                    itemSubclass = itemTemplate->GetSubClass();
+
+                    if (ItemModifiedAppearanceExtraEntry const* itemModifiedAppearaceExtra = sItemModifiedAppearanceExtraStore.LookupEntry(visibleItem.ItemModifiedAppearanceID))
+                        if (itemModifiedAppearaceExtra->DisplayWeaponSubclassID > 0)
+                            itemSubclass = itemModifiedAppearaceExtra->DisplayWeaponSubclassID;
+                }
+            }
+            if (itemSubclass != reqValue)
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerOffhandWeaponType: // 233
+        {
+            UF::VisibleItem const& visibleItem = referencePlayer->m_playerData->VisibleItems[EQUIPMENT_SLOT_OFFHAND];
+            uint32 itemSubclass = ITEM_SUBCLASS_WEAPON_FIST_WEAPON;
+            if (ItemTemplate const* itemTemplate = sObjectMgr->GetItemTemplate(visibleItem.ItemID))
+            {
+                if (itemTemplate->GetClass() == ITEM_CLASS_WEAPON)
+                {
+                    itemSubclass = itemTemplate->GetSubClass();
+
+                    if (ItemModifiedAppearanceExtraEntry const* itemModifiedAppearaceExtra = sItemModifiedAppearanceExtraStore.LookupEntry(visibleItem.ItemModifiedAppearanceID))
+                        if (itemModifiedAppearaceExtra->DisplayWeaponSubclassID > 0)
+                            itemSubclass = itemModifiedAppearaceExtra->DisplayWeaponSubclassID;
+                }
+            }
+            if (itemSubclass != reqValue)
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerPvpTier: // 234
+        {
+            PvpTierEntry const* pvpTier = sPvpTierStore.LookupEntry(reqValue);
+            if (!pvpTier)
+                return false;
+            UF::PVPInfo const* pvpInfo = referencePlayer->GetPvpInfoForBracket(pvpTier->BracketID);
+            if (!pvpInfo)
+                return false;
+            if (pvpTier->ID != pvpInfo->PvpTierID)
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerAzeriteLevelEqualOrGreaterThan: // 235
+        {
+            Item const* heartOfAzeroth = referencePlayer->GetItemByEntry(ITEM_ID_HEART_OF_AZEROTH, ItemSearchLocation::Everywhere);
+            if (!heartOfAzeroth || heartOfAzeroth->ToAzeriteItem()->GetLevel() < reqValue)
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerIsOnQuestInQuestline: // 236
+        {
+            if (!QuestMgr::IsQuestLineQuestActiveForPlayer(reqValue, referencePlayer))
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerIsQnQuestLinkedToScheduledWorldStateGroup: // 237
+            return false; // OBSOLETE (db2 removed)
+        case ModifierTreeType::PlayerIsInRaidGroup: // 238
+        {
+            Group const* group = referencePlayer->GetGroup();
+            if (!group || !group->isRaidGroup())
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerPvpTierInBracketEqualOrGreaterThan: // 239
+        {
+            UF::PVPInfo const* pvpInfo = referencePlayer->GetPvpInfoForBracket(secondaryAsset);
+            if (!pvpInfo)
+                return false;
+            PvpTierEntry const* pvpTier = sPvpTierStore.LookupEntry(pvpInfo->PvpTierID);
+            if (!pvpTier)
+                return false;
+            if (pvpTier->Rank < int32(reqValue))
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerCanAcceptQuestInQuestline: // 240
+        {
+            if (!QuestMgr::IsQuestLineQuestAvailableForPlayer(reqValue, referencePlayer))
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerHasCompletedQuestline: // 241
+        {
+            if (!QuestMgr::IsQuestLineCompletedByPlayer(reqValue, referencePlayer))
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerHasCompletedQuestlineQuestCount: // 242
+        {
+            if (QuestMgr::GetQuestLineStatsForPlayer(reqValue, referencePlayer).Completed < reqValue)
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerHasCompletedPercentageOfQuestline: // 243
+        {
+            QuestMgr::QuestLineStats questLineStats = QuestMgr::GetQuestLineStatsForPlayer(reqValue, referencePlayer);
+            if (GetPctOf(questLineStats.Completed, questLineStats.Total) < reqValue)
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerHasWarModeEnabled: // 244
+            if (!referencePlayer->HasPlayerLocalFlag(PLAYER_LOCAL_FLAG_WAR_MODE))
+                return false;
+            break;
+        case ModifierTreeType::PlayerIsOnWarModeShard: // 245
+            if (!referencePlayer->HasPlayerFlag(PLAYER_FLAGS_WAR_MODE_ACTIVE))
+                return false;
+            break;
+        case ModifierTreeType::PlayerIsAllowedToToggleWarModeInArea: // 246
+            if (!referencePlayer->CanEnableWarModeInArea())
+                return false;
+            break;
+        case ModifierTreeType::MythicPlusKeystoneLevelEqualOrGreaterThan: // 247 NYI
+        case ModifierTreeType::MythicPlusCompletedInTime: // 248 NYI
+        case ModifierTreeType::MythicPlusMapChallengeMode: // 249 NYI
+        case ModifierTreeType::MythicPlusDisplaySeason: // 250 NYI
+        case ModifierTreeType::MythicPlusMilestoneSeason: // 251 NYI
+            return false;
+        case ModifierTreeType::PlayerVisibleRace: // 252
+        {
+            CreatureDisplayInfoEntry const* creatureDisplayInfo = sCreatureDisplayInfoStore.LookupEntry(referencePlayer->GetDisplayId());
+            if (!creatureDisplayInfo)
+                return false;
+            CreatureDisplayInfoExtraEntry const* creatureDisplayInfoExtra = sCreatureDisplayInfoExtraStore.LookupEntry(creatureDisplayInfo->ExtendedDisplayInfoID);
+            if (!creatureDisplayInfoExtra)
+                return false;
+            if (uint32(creatureDisplayInfoExtra->DisplayRaceID) != reqValue)
+                return false;
+            break;
+        }
+        case ModifierTreeType::TargetVisibleRace: // 253
+        {
+            if (!ref || !ref->IsUnit())
+                return false;
+            CreatureDisplayInfoEntry const* creatureDisplayInfo = sCreatureDisplayInfoStore.LookupEntry(ref->ToUnit()->GetDisplayId());
+            if (!creatureDisplayInfo)
+                return false;
+            CreatureDisplayInfoExtraEntry const* creatureDisplayInfoExtra = sCreatureDisplayInfoExtraStore.LookupEntry(creatureDisplayInfo->ExtendedDisplayInfoID);
+            if (!creatureDisplayInfoExtra)
+                return false;
+            if (uint32(creatureDisplayInfoExtra->DisplayRaceID) != reqValue)
+                return false;
+            break;
+        }
+        case ModifierTreeType::FriendshipRepReactionEqual: // 254
+        {
+            FriendshipRepReactionEntry const* friendshipRepReaction = sFriendshipRepReactionStore.LookupEntry(reqValue);
+            if (!friendshipRepReaction)
+                return false;
+            FriendshipReputationEntry const* friendshipReputation = sFriendshipReputationStore.LookupEntry(friendshipRepReaction->FriendshipRepID);
+            if (!friendshipReputation)
+                return false;
+            DB2Manager::FriendshipRepReactionSet const* friendshipReactions = sDB2Manager.GetFriendshipRepReactions(reqValue);
+            if (!friendshipReactions)
+                return false;
+            uint32 rank = referencePlayer->GetReputationRank(friendshipReputation->FactionID);
+            if (rank >= friendshipReactions->size())
+                return false;
+            auto itr = friendshipReactions->begin();
+            std::advance(itr, rank);
+            if ((*itr)->ID != reqValue)
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerAuraStackCountEqual: // 255
+            if (referencePlayer->GetAuraCount(secondaryAsset) != reqValue)
+                return false;
+            break;
+        case ModifierTreeType::TargetAuraStackCountEqual: // 256
+            if (!ref || !ref->IsUnit() || ref->ToUnit()->GetAuraCount(secondaryAsset) != reqValue)
+                return false;
+            break;
+        case ModifierTreeType::PlayerAuraStackCountEqualOrGreaterThan: // 257
+            if (referencePlayer->GetAuraCount(secondaryAsset) < reqValue)
+                return false;
+            break;
+        case ModifierTreeType::TargetAuraStackCountEqualOrGreaterThan: // 258
+            if (!ref || !ref->IsUnit() || ref->ToUnit()->GetAuraCount(secondaryAsset) < reqValue)
+                return false;
+            break;
+        case ModifierTreeType::PlayerHasAzeriteEssenceRankLessThan: // 259
+        {
+            if (Item const* heartOfAzeroth = referencePlayer->GetItemByEntry(ITEM_ID_HEART_OF_AZEROTH, ItemSearchLocation::Everywhere))
+                if (AzeriteItem const* azeriteItem = heartOfAzeroth->ToAzeriteItem())
+                    for (UF::UnlockedAzeriteEssence const& essence : azeriteItem->m_azeriteItemData->UnlockedEssences)
+                        if (essence.AzeriteEssenceID == reqValue && essence.Rank < secondaryAsset)
+                            return true;
+            return false;
+        }
+        case ModifierTreeType::PlayerHasAzeriteEssenceRankEqual: // 260
+        {
+            if (Item const* heartOfAzeroth = referencePlayer->GetItemByEntry(ITEM_ID_HEART_OF_AZEROTH, ItemSearchLocation::Everywhere))
+                if (AzeriteItem const* azeriteItem = heartOfAzeroth->ToAzeriteItem())
+                    for (UF::UnlockedAzeriteEssence const& essence : azeriteItem->m_azeriteItemData->UnlockedEssences)
+                        if (essence.AzeriteEssenceID == reqValue && essence.Rank == secondaryAsset)
+                            return true;
+            return false;
+        }
+        case ModifierTreeType::PlayerHasAzeriteEssenceRankGreaterThan: // 261
+        {
+            if (Item const* heartOfAzeroth = referencePlayer->GetItemByEntry(ITEM_ID_HEART_OF_AZEROTH, ItemSearchLocation::Everywhere))
+                if (AzeriteItem const* azeriteItem = heartOfAzeroth->ToAzeriteItem())
+                    for (UF::UnlockedAzeriteEssence const& essence : azeriteItem->m_azeriteItemData->UnlockedEssences)
+                        if (essence.AzeriteEssenceID == reqValue && essence.Rank > secondaryAsset)
+                            return true;
+            return false;
+        }
+        case ModifierTreeType::PlayerHasAuraWithEffectIndex: // 262
+            if (!referencePlayer->GetAuraEffect(reqValue, secondaryAsset))
+                return false;
+            break;
+        case ModifierTreeType::PlayerLootSpecializationMatchesRole: // 263
+        {
+            ChrSpecializationEntry const* spec = referencePlayer->GetPrimarySpecializationEntry();
+            if (!spec || spec->Role != int32(reqValue))
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerIsAtMaxExpansionLevel: // 264
+            if (!referencePlayer->IsMaxLevel())
+                return false;
+            break;
+        case ModifierTreeType::TransmogSource: // 265
+        {
+            ItemModifiedAppearanceEntry const* itemModifiedAppearance = sItemModifiedAppearanceStore.LookupEntry(miscValue2);
+            if (!itemModifiedAppearance)
+                return false;
+            if (itemModifiedAppearance->TransmogSourceTypeEnum != int32(reqValue))
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerHasAzeriteEssenceInSlotAtRankLessThan: // 266
+            if (Item const* heartOfAzeroth = referencePlayer->GetItemByEntry(ITEM_ID_HEART_OF_AZEROTH, ItemSearchLocation::Everywhere))
+                if (AzeriteItem const* azeriteItem = heartOfAzeroth->ToAzeriteItem())
+                    if (UF::SelectedAzeriteEssences const* selectedEssences = azeriteItem->GetSelectedAzeriteEssences())
+                        for (UF::UnlockedAzeriteEssence const& essence : azeriteItem->m_azeriteItemData->UnlockedEssences)
+                            if (essence.AzeriteEssenceID == selectedEssences->AzeriteEssenceID[reqValue] && essence.Rank < secondaryAsset)
+                                return true;
+            return false;
+        case ModifierTreeType::PlayerHasAzeriteEssenceInSlotAtRankGreaterThan: // 267
+            if (Item const* heartOfAzeroth = referencePlayer->GetItemByEntry(ITEM_ID_HEART_OF_AZEROTH, ItemSearchLocation::Everywhere))
+                if (AzeriteItem const* azeriteItem = heartOfAzeroth->ToAzeriteItem())
+                    if (UF::SelectedAzeriteEssences const* selectedEssences = azeriteItem->GetSelectedAzeriteEssences())
+                        for (UF::UnlockedAzeriteEssence const& essence : azeriteItem->m_azeriteItemData->UnlockedEssences)
+                            if (essence.AzeriteEssenceID == selectedEssences->AzeriteEssenceID[reqValue] && essence.Rank > secondaryAsset)
+                                return true;
+            return false;
+        case ModifierTreeType::PlayerLevelWithinContentTuning: // 268
+        {
+            uint8 level = referencePlayer->GetLevel();
+            if (Optional<ContentTuningLevels> levels = sDB2Manager.GetContentTuningData(reqValue, {}))
+            {
+                if (secondaryAsset)
+                    return level >= levels->MinLevelWithDelta && level <= levels->MaxLevelWithDelta;
+                return level >= levels->MinLevel && level <= levels->MaxLevel;
+            }
+            return false;
+        }
+        case ModifierTreeType::TargetLevelWithinContentTuning: // 269
+        {
+            if (!ref || !ref->IsUnit())
+                return false;
+            uint8 level = ref->ToUnit()->GetLevel();
+            if (Optional<ContentTuningLevels> levels = sDB2Manager.GetContentTuningData(reqValue, {}))
+            {
+                if (secondaryAsset)
+                    return level >= levels->MinLevelWithDelta && level <= levels->MaxLevelWithDelta;
+                return level >= levels->MinLevel && level <= levels->MaxLevel;
+            }
+            return false;
+        }
+        case ModifierTreeType::PlayerIsScenarioInitiator: // 270 NYI
+            return false;
+        case ModifierTreeType::PlayerHasCompletedQuestOrIsOnQuest: // 271
+        {
+            QuestStatus status = referencePlayer->GetQuestStatus(reqValue);
+            if (status == QUEST_STATUS_NONE || status == QUEST_STATUS_FAILED)
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerLevelWithinOrAboveContentTuning: // 272
+        {
+            uint8 level = referencePlayer->GetLevel();
+            if (Optional<ContentTuningLevels> levels = sDB2Manager.GetContentTuningData(reqValue, {}))
+                return secondaryAsset ? level >= levels->MinLevelWithDelta : level >= levels->MinLevel;
+            return false;
+        }
+        case ModifierTreeType::TargetLevelWithinOrAboveContentTuning: // 273
+        {
+            if (!ref || !ref->IsUnit())
+                return false;
+            uint8 level = ref->ToUnit()->GetLevel();
+            if (Optional<ContentTuningLevels> levels = sDB2Manager.GetContentTuningData(reqValue, {}))
+                return secondaryAsset ? level >= levels->MinLevelWithDelta : level >= levels->MinLevel;
+            return false;
+        }
+        case ModifierTreeType::PlayerLevelWithinOrAboveLevelRange: // 274 NYI
+        case ModifierTreeType::TargetLevelWithinOrAboveLevelRange: // 275 NYI
+            return false;
+        case ModifierTreeType::MaxJailersTowerLevelEqualOrGreaterThan: // 276
+            if (referencePlayer->m_activePlayerData->JailersTowerLevelMax < int32(reqValue))
+                return false;
+            break;
+        case ModifierTreeType::GroupedWithRaFRecruit: // 277
+        {
+            Group const* group = referencePlayer->GetGroup();
+            if (!group)
+                return false;
+            for (GroupReference const& itr : group->GetMembers())
+                if (itr.GetSource()->GetSession()->GetRecruiterId() == referencePlayer->GetSession()->GetAccountId())
+                    return true;
+            return false;
+        }
+        case ModifierTreeType::GroupedWithRaFRecruiter: // 278
+        {
+            Group const* group = referencePlayer->GetGroup();
+            if (!group)
+                return false;
+            for (GroupReference const& itr : group->GetMembers())
+                if (itr.GetSource()->GetSession()->GetAccountId() == referencePlayer->GetSession()->GetRecruiterId())
+                    return true;
+            return false;
+        }
+        case ModifierTreeType::PlayerSpecialization: // 279
+            if (referencePlayer->GetPrimarySpecialization() != ChrSpecialization(reqValue))
+                return false;
+            break;
+        case ModifierTreeType::PlayerMapOrCosmeticChildMap: // 280
+        {
+            MapEntry const* map = referencePlayer->GetMap()->GetEntry();
+            if (map->ID != reqValue && map->CosmeticParentMapID != int32(reqValue))
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerCanAccessShadowlandsPrepurchaseContent: // 281
+            if (referencePlayer->GetSession()->GetAccountExpansion() < EXPANSION_SHADOWLANDS)
+                return false;
+            break;
+        case ModifierTreeType::PlayerHasEntitlement: // 282 NYI
+        case ModifierTreeType::PlayerIsInPartySyncGroup: // 283 NYI
+        case ModifierTreeType::QuestHasPartySyncRewards: // 284 NYI
+        case ModifierTreeType::HonorGainSource: // 285 NYI
+        case ModifierTreeType::JailersTowerActiveFloorIndexEqualOrGreaterThan: // 286 NYI
+        case ModifierTreeType::JailersTowerActiveFloorDifficultyEqualOrGreaterThan: // 287 NYI
+            return false;
+        case ModifierTreeType::PlayerCovenant: // 288
+            if (referencePlayer->m_playerData->CovenantID != int32(reqValue))
+                return false;
+            break;
+        case ModifierTreeType::HasTimeEventPassed: // 289
+        {
+            time_t eventTimestamp = GameTime::GetGameTime();
+            switch (reqValue)
+            {
+                case 111: // Battle for Azeroth Season 4 Start
+                    eventTimestamp = time_t(1579618800); // January 21, 2020 8:00
+                    break;
+                case 120: // Patch 9.0.1
+                    eventTimestamp = time_t(1602601200); // October 13, 2020 8:00
+                    break;
+                case 121: // Shadowlands Season 1 Start
+                    eventTimestamp = time_t(1607439600); // December 8, 2020 8:00
+                    break;
+                case 123: // Shadowlands Season 1 End
+                    // timestamp = unknown
+                    break;
+                case 149: // Shadowlands Season 2 End
+                    // timestamp = unknown
+                    break;
+                case 349: // Dragonflight Season 3 Start (pre-season)
+                    eventTimestamp = time_t(1699340400); // November 7, 2023 8:00
+                    break;
+                case 350: // Dragonflight Season 3 Start
+                    eventTimestamp = time_t(1699945200); // November 14, 2023 8:00
+                    break;
+                case 352: // Dragonflight Season 3 End
+                    // eventTimestamp = time_t(); unknown
+                    break;
+                default:
+                    break;
+            }
+            if (GameTime::GetGameTime() < eventTimestamp)
+                return false;
+            break;
+        }
+        case ModifierTreeType::GarrisonHasPermanentTalent: // 290 NYI
+            return false;
+        case ModifierTreeType::HasActiveSoulbind: // 291
+            if (referencePlayer->m_playerData->SoulbindID != int32(reqValue))
+                return false;
+            break;
+        case ModifierTreeType::HasMemorizedSpell: // 292 NYI
+            return false;
+        case ModifierTreeType::PlayerHasAPACSubscriptionReward_2020: // 293
+        case ModifierTreeType::PlayerHasTBCCDEWarpStalker_Mount: // 294
+        case ModifierTreeType::PlayerHasTBCCDEDarkPortal_Toy: // 295
+        case ModifierTreeType::PlayerHasTBCCDEPathOfIllidan_Toy: // 296
+        case ModifierTreeType::PlayerHasImpInABallToySubscriptionReward: // 297
+            return false;
+        case ModifierTreeType::PlayerIsInAreaGroup: // 298
+        {
+            std::vector<uint32> areas = sDB2Manager.GetAreasForGroup(reqValue);
+            for (uint32 areaInGroup : areas)
+                if (DB2Manager::IsInArea(referencePlayer->GetAreaId(), areaInGroup))
+                    return true;
+            return false;
+        }
+        case ModifierTreeType::TargetIsInAreaGroup: // 299
+        {
+            if (!ref)
+                return false;
+            std::vector<uint32> areas = sDB2Manager.GetAreasForGroup(reqValue);
+            for (uint32 areaInGroup : areas)
+                if (DB2Manager::IsInArea(ref->GetAreaId(), areaInGroup))
+                    return true;
+            return false;
+        }
+        case ModifierTreeType::PlayerIsInChromieTime: // 300
+            if (referencePlayer->m_activePlayerData->UiChromieTimeExpansionID != int32(reqValue))
+                return false;
+            break;
+        case ModifierTreeType::PlayerIsInAnyChromieTime: // 301
+            if (referencePlayer->m_activePlayerData->UiChromieTimeExpansionID == 0)
+                return false;
+            break;
+        case ModifierTreeType::ItemIsAzeriteArmor: // 302
+            if (!sDB2Manager.GetAzeriteEmpoweredItem(miscValue1))
+                return false;
+            break;
+        case ModifierTreeType::PlayerHasRuneforgePower: // 303
+        {
+            uint32 block = reqValue / 32;
+            if (block >= referencePlayer->m_activePlayerData->RuneforgePowers.size())
+                return false;
+
+            uint32 bit = reqValue % 32;
+            return referencePlayer->m_activePlayerData->RuneforgePowers[block] & (1 << bit);
+        }
+        case ModifierTreeType::PlayerInChromieTimeForScaling: // 304
+            if (referencePlayer->m_playerData->CtrOptions->ConditionalFlags.empty() || !(referencePlayer->m_playerData->CtrOptions->ConditionalFlags[0] & 1))
+                return false;
+            break;
+        case ModifierTreeType::IsRaFRecruit: // 305
+            if (!referencePlayer->GetSession()->GetRecruiterId())
+                return false;
+            break;
+        case ModifierTreeType::AllPlayersInGroupHaveAchievement: // 306
+        {
+            if (Group const* group = referencePlayer->GetGroup())
+            {
+                for (GroupReference const& itr : group->GetMembers())
+                    if (!itr.GetSource()->HasAchieved(reqValue))
+                        return false;
+            }
+            else if (!referencePlayer->HasAchieved(reqValue))
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerHasSoulbindConduitRankEqualOrGreaterThan: // 307 NYI
+            return false;
+        case ModifierTreeType::PlayerSpellShapeshiftFormCreatureDisplayInfoSelection: // 308
+        {
+            ShapeshiftFormModelData const* formModelData = sDB2Manager.GetShapeshiftFormModelData(referencePlayer->GetRace(), referencePlayer->GetNativeGender(), secondaryAsset);
+            if (!formModelData)
+                return false;
+            uint32 formChoice = referencePlayer->GetCustomizationChoice(formModelData->OptionID);
+            auto choiceItr = std::find_if(formModelData->Choices->begin(), formModelData->Choices->end(), [formChoice](ChrCustomizationChoiceEntry const* choice)
+            {
+                return choice->ID == formChoice;
+            });
+            if (choiceItr == formModelData->Choices->end())
+                return false;
+            if (int32(reqValue) != formModelData->Displays[std::distance(formModelData->Choices->begin(), choiceItr)]->DisplayID)
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerSoulbindConduitCountAtRankEqualOrGreaterThan: // 309 NYI
+            return false;
+        case ModifierTreeType::PlayerIsRestrictedAccount: // 310
+            return false;
+        case ModifierTreeType::PlayerIsFlying: // 311
+            if (!referencePlayer->IsFlying())
+                return false;
+            break;
+        case ModifierTreeType::PlayerScenarioIsLastStep: // 312
+        {
+            Scenario const* scenario = referencePlayer->GetScenario();
+            if (!scenario)
+                return false;
+            if (scenario->GetStep() != scenario->GetLastStep())
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerHasWeeklyRewardsAvailable: // 313
+            if (!*referencePlayer->m_activePlayerData->WeeklyRewardsPeriodSinceOrigin)
+                return false;
+            break;
+        case ModifierTreeType::TargetCovenant: // 314
+            if (!ref || !ref->IsPlayer())
+                return false;
+            if (ref->ToPlayer()->m_playerData->CovenantID != int32(reqValue))
+                return false;
+            break;
+        case ModifierTreeType::PlayerHasTBCCollectorsEdition: // 315
+        case ModifierTreeType::PlayerHasWrathCollectorsEdition: // 316
+            return false;
+        case ModifierTreeType::GarrisonTalentResearchedAndAtRankEqualOrGreaterThan: // 317 NYI
+        case ModifierTreeType::CurrencySpentOnGarrisonTalentResearchEqualOrGreaterThan: // 318 NYI
+        case ModifierTreeType::RenownCatchupActive: // 319 NYI
+        case ModifierTreeType::RapidRenownCatchupActive: // 320 NYI
+        case ModifierTreeType::PlayerMythicPlusRatingEqualOrGreaterThan: // 321 NYI
+        case ModifierTreeType::PlayerMythicPlusRunCountInCurrentExpansionEqualOrGreaterThan: // 322 NYI
+            return false;
+        case ModifierTreeType::PlayerHasCustomizationChoice: // 323
+        {
+            int32 customizationChoiceIndex = referencePlayer->m_playerData->Customizations.FindIndexIf([reqValue](UF::ChrCustomizationChoice const& choice)
+            {
+                return choice.ChrCustomizationChoiceID == reqValue;
+            });
+            if (customizationChoiceIndex < 0)
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerBestWeeklyWinPvpTier: // 324
+        {
+            PvpTierEntry const* pvpTier = sPvpTierStore.LookupEntry(reqValue);
+            if (!pvpTier)
+                return false;
+            UF::PVPInfo const* pvpInfo = referencePlayer->GetPvpInfoForBracket(pvpTier->BracketID);
+            if (!pvpInfo)
+                return false;
+            if (pvpTier->ID != pvpInfo->WeeklyBestWinPvpTierID)
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerBestWeeklyWinPvpTierInBracketEqualOrGreaterThan: // 325
+        {
+            UF::PVPInfo const* pvpInfo = referencePlayer->GetPvpInfoForBracket(secondaryAsset);
+            if (!pvpInfo)
+                return false;
+            PvpTierEntry const* pvpTier = sPvpTierStore.LookupEntry(pvpInfo->WeeklyBestWinPvpTierID);
+            if (!pvpTier)
+                return false;
+            if (pvpTier->Rank < int32(reqValue))
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerHasVanillaCollectorsEdition: // 326
+            return false;
+        case ModifierTreeType::PlayerHasItemWithKeystoneLevelModifierEqualOrGreaterThan: // 327
+        {
+            bool bagScanReachedEnd = referencePlayer->ForEachItem(ItemSearchLocation::Inventory, [reqValue, secondaryAsset](Item const* item)
+            {
+                if (item->GetEntry() != reqValue)
+                    return ItemSearchCallbackResult::Continue;
+
+                if (item->GetModifier(ITEM_MODIFIER_CHALLENGE_KEYSTONE_LEVEL) < secondaryAsset)
+                    return ItemSearchCallbackResult::Continue;
+
+                return ItemSearchCallbackResult::Stop;
+            });
+            if (bagScanReachedEnd)
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerAuraWithLabelStackCountEqualOrGreaterThan: // 335
+        {
+            uint32 count = 0;
+            referencePlayer->HasAura([secondaryAsset, &count](Aura const* aura)
+            {
+                if (aura->GetSpellInfo()->HasLabel(secondaryAsset))
+                    count += aura->GetStackAmount();
+                return false;
+            });
+            if (count < reqValue)
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerAuraWithLabelStackCountEqual: // 336
+        {
+            uint32 count = 0;
+            referencePlayer->HasAura([secondaryAsset, &count](Aura const* aura)
+            {
+                if (aura->GetSpellInfo()->HasLabel(secondaryAsset))
+                    count += aura->GetStackAmount();
+                return false;
+            });
+            if (count != reqValue)
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerAuraWithLabelStackCountEqualOrLessThan: // 337
+        {
+            uint32 count = 0;
+            referencePlayer->HasAura([secondaryAsset, &count](Aura const* aura)
+            {
+                if (aura->GetSpellInfo()->HasLabel(secondaryAsset))
+                    count += aura->GetStackAmount();
+                return false;
+            });
+            if (count > reqValue)
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerIsInCrossFactionGroup: // 338
+        {
+            Group const* group = referencePlayer->GetGroup();
+            if (!(group->GetGroupFlags() & GROUP_FLAG_CROSS_FACTION))
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerHasTraitNodeEntryInActiveConfig: // 340
+        {
+            auto hasTraitNodeEntry = [referencePlayer, reqValue]
+            {
+                UF::TraitConfig const* config = referencePlayer->GetTraitConfig(referencePlayer->m_activePlayerData->ActiveCombatTraitConfigID);
+                if (config && EnumFlag(TraitCombatConfigFlags(*config->CombatConfigFlags)).HasFlag(TraitCombatConfigFlags::ActiveForSpec))
+                    for (UF::TraitEntry const& traitEntry : config->Entries)
+                        if (traitEntry.TraitNodeEntryID == int32(reqValue))
+                            return true;
+
+                return false;
+            }();
+            if (!hasTraitNodeEntry)
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerHasTraitNodeEntryInActiveConfigRankGreaterOrEqualThan: // 341
+        {
+            auto traitNodeEntryRank = [referencePlayer, secondaryAsset]() -> Optional<uint16>
+            {
+                UF::TraitConfig const* config = referencePlayer->GetTraitConfig(referencePlayer->m_activePlayerData->ActiveCombatTraitConfigID);
+                if (config && EnumFlag(TraitCombatConfigFlags(*config->CombatConfigFlags)).HasFlag(TraitCombatConfigFlags::ActiveForSpec))
+                    for (UF::TraitEntry const& traitEntry : config->Entries)
+                        if (traitEntry.TraitNodeEntryID == int32(secondaryAsset))
+                            return traitEntry.Rank;
+
+                return {};
+            }();
+            if (!traitNodeEntryRank || traitNodeEntryRank < int32(reqValue))
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerDaysSinceLogout: // 344
+            if (GameTime::GetGameTime() - referencePlayer->m_playerData->LogoutTime < int64(reqValue) * DAY)
+                return false;
+            break;
+        case ModifierTreeType::PlayerHasPerksProgramPendingReward: // 350
+            if (!referencePlayer->m_activePlayerData->HasPerksProgramPendingReward)
+                return false;
+            break;
+        case ModifierTreeType::PlayerCanUseItem: // 351
+        {
+            ItemTemplate const* itemTemplate = sObjectMgr->GetItemTemplate(reqValue);
+            if (!itemTemplate || !referencePlayer->CanUseItem(itemTemplate))
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerSummonedBattlePetSpecies: // 352
+            if (referencePlayer->m_playerData->CurrentBattlePetSpeciesID != int32(reqValue))
+                return false;
+            break;
+        case ModifierTreeType::PlayerSummonedBattlePetIsMaxLevel: // 353
+            if (referencePlayer->m_unitData->WildBattlePetLevel != BattlePets::MAX_BATTLE_PET_LEVEL)
+                return false;
+            break;
+        case ModifierTreeType::PlayerHasAtLeastProfPathRanks: // 355
+        {
+            uint32 traitNodeEntryRankCount = [referencePlayer, secondaryAsset]
+            {
+                uint32 ranks = 0;
+                for (auto const& [_, traitConfig] : referencePlayer->m_activePlayerData->TraitConfigs)
+                {
+                    if (TraitConfigType(*traitConfig.value.Type) != TraitConfigType::Profession)
+                        continue;
+
+                    if (*traitConfig.value.SkillLineID != int32(secondaryAsset))
+                        continue;
+
+                    for (UF::TraitEntry const& traitEntry : traitConfig.value.Entries)
+                        if (sTraitNodeEntryStore.AssertEntry(traitEntry.TraitNodeEntryID)->GetNodeEntryType() == TraitNodeEntryType::ProfPath)
+                            ranks += traitEntry.Rank + traitEntry.GrantedRanks;
+                }
+                return ranks;
+            }();
+            if (traitNodeEntryRankCount < reqValue)
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerHasItemTransmogrifiedToItemModifiedAppearance: // 358
+        {
+            ItemModifiedAppearanceEntry const* itemModifiedAppearance = sItemModifiedAppearanceStore.LookupEntry(reqValue);
+
+            bool bagScanReachedEnd = referencePlayer->ForEachItem(ItemSearchLocation::Inventory, [referencePlayer, itemModifiedAppearance](Item const* item)
+            {
+                if (item->GetVisibleAppearanceModId(referencePlayer) == itemModifiedAppearance->ID)
+                    return ItemSearchCallbackResult::Stop;
+
+                if (item->GetEntry() == itemModifiedAppearance->ItemID)
+                    return ItemSearchCallbackResult::Stop;
+
+                return ItemSearchCallbackResult::Continue;
+            });
+            if (bagScanReachedEnd)
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerHasCompletedDungeonEncounterInDifficulty: // 366
+            if (!referencePlayer->IsLockedToDungeonEncounter(reqValue, Difficulty(secondaryAsset)))
+                return false;
+            break;
+        case ModifierTreeType::PlayerIsBetweenQuests: // 369
+        {
+            QuestStatus status = referencePlayer->GetQuestStatus(reqValue);
+            if (status == QUEST_STATUS_NONE || status == QUEST_STATUS_FAILED)
+                return false;
+            if (referencePlayer->IsQuestRewarded(secondaryAsset))
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerScenarioStepID: // 371
+        {
+            Scenario const* scenario = referencePlayer->GetScenario();
+            if (!scenario)
+                return false;
+            if (scenario->GetStep()->ID != reqValue)
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerZPositionBelow: // 374
+            if (referencePlayer->GetPositionZ() >= reqValue)
+                return false;
+            break;
+        case ModifierTreeType::PlayerDataFlagAccountIsSet: // 378
+            if (!referencePlayer->HasDataFlagAccount(reqValue))
+                return false;
+            break;
+        case ModifierTreeType::PlayerDataFlagCharacterIsSet: // 379
+            if (!referencePlayer->HasDataFlagCharacter(reqValue))
+                return false;
+            break;
+        case ModifierTreeType::PlayerIsOnMapWithExpansion: // 380
+        {
+            MapEntry const* mapEntry = referencePlayer->GetMap()->GetEntry();
+            if (mapEntry->ExpansionID != reqValue)
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerHasActiveTraitSubTree: // 385
+        {
+            int32 const* traitConfigWithSubtree = referencePlayer->m_activePlayerData->TraitConfigs.FindIf([referencePlayer, reqValue](UF::TraitConfig const& traitConfig)
+            {
+                if (TraitConfigType(*traitConfig.Type) == TraitConfigType::Combat
+                    && (int32(*referencePlayer->m_activePlayerData->ActiveCombatTraitConfigID) != traitConfig.ID
+                        || !EnumFlag(TraitCombatConfigFlags(*traitConfig.CombatConfigFlags)).HasFlag(TraitCombatConfigFlags::ActiveForSpec)))
+                    return false;
+
+                return traitConfig.SubTrees.FindIndexIf([reqValue](UF::TraitSubTreeCache const& traitSubTree)
+                {
+                    return traitSubTree.TraitSubTreeID == int32(reqValue) && traitSubTree.Active;
+                }) >= 0;
+            }).first;
+            if (!traitConfigWithSubtree)
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerIsInTimerunningSeason: // 386
+            if (referencePlayer->m_activePlayerData->TimerunningSeasonID != int32(reqValue))
+                return false;
+            break;
+        case ModifierTreeType::PlayerHasCompletedCampaign: // 388
+            if (!QuestMgr::IsCampaignCompletedByPlayer(reqValue, referencePlayer))
+                return false;
+            break;
+        case ModifierTreeType::TargetCreatureClassificationEqual: // 389
+        {
+            Creature const* targetCreature = Object::ToCreature(ref);
+            if (!targetCreature)
+                return false;
+            if (targetCreature->GetCreatureClassification() != CreatureClassifications(reqValue))
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerDataElementCharacterBetween: // 390
+            return std::visit([&]<typename T>(T value) { return value >= T(secondaryAsset) && value <= T(tertiaryAsset); },
+                referencePlayer->GetDataElementCharacter(reqValue));
+        case ModifierTreeType::PlayerDataElementAccountBetween: // 391
+            return std::visit([&]<typename T>(T value) { return value >= T(secondaryAsset) && value <= T(tertiaryAsset); },
+                referencePlayer->GetDataElementAccount(reqValue));
+        case ModifierTreeType::PlayerHasCompletedQuestOrIsReadyToTurnIn: // 392
+        {
+            QuestStatus status = referencePlayer->GetQuestStatus(reqValue);
+            if (status != QUEST_STATUS_COMPLETE && status != QUEST_STATUS_REWARDED)
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerTitle: // 393
+            if (referencePlayer->m_playerData->PlayerTitle != int32(reqValue))
+                return false;
+            break;
+        case ModifierTreeType::PlayerIsInGuild: // 404
+            if (!referencePlayer->GetGuildId())
+                return false;
+            break;
+        case ModifierTreeType::ItemHasInventoryType: // 364
+        {
+            // miscValue1 is the item id (like MinimumItemLevel)
+            ItemTemplate const* itemTemplate = sObjectMgr->GetItemTemplate(uint32(miscValue1));
+            if (!itemTemplate || itemTemplate->GetInventoryType() != reqValue)
+                return false;
+            break;
+        }
+        case ModifierTreeType::PlayerMoneyIsRelOp: // 417
+            switch (reqValue)
+            {
+                case 1: if (referencePlayer->GetMoney() <= secondaryAsset) return false; break;
+                case 2: if (referencePlayer->GetMoney() >= secondaryAsset) return false; break;
+                case 3: if (referencePlayer->GetMoney() < secondaryAsset) return false; break;
+                case 4: if (referencePlayer->GetMoney() > secondaryAsset) return false; break;
+                default: if (referencePlayer->GetMoney() != secondaryAsset) return false; break;
+            }
             break;
         default:
             return false;
@@ -3450,6 +4508,70 @@ char const* CriteriaMgr::GetCriteriaTypeString(CriteriaType type)
             return "ChooseRelicTalent";
         case CriteriaType::EarnExpansionLevel:
             return "EarnExpansionLevel";
+        case CriteriaType::AccountHonorLevelReached:
+            return "AccountHonorLevelReached";
+        case CriteriaType::EarnArtifactXPForAzeriteItem:
+            return "EarnArtifactXPForAzeriteItem";
+        case CriteriaType::AzeriteLevelReached:
+            return "AzeriteLevelReached";
+        case CriteriaType::MythicPlusCompleted:
+            return "MythicPlusCompleted";
+        case CriteriaType::ScenarioGroupCompleted:
+            return "ScenarioGroupCompleted";
+        case CriteriaType::CompleteAnyReplayQuest:
+            return "CompleteAnyReplayQuest";
+        case CriteriaType::BuyItemsFromVendors:
+            return "BuyItemsFromVendors";
+        case CriteriaType::SellItemsToVendors:
+            return "SellItemsToVendors";
+        case CriteriaType::ReachMaxLevel:
+            return "ReachMaxLevel";
+        case CriteriaType::MemorizeSpell:
+            return "MemorizeSpell";
+        case CriteriaType::LearnTransmogIllusion:
+            return "LearnTransmogIllusion";
+        case CriteriaType::LearnAnyTransmogIllusion:
+            return "LearnAnyTransmogIllusion";
+        case CriteriaType::EnterTopLevelArea:
+            return "EnterTopLevelArea";
+        case CriteriaType::LeaveTopLevelArea:
+            return "LeaveTopLevelArea";
+        case CriteriaType::SocketGarrisonTalent:
+            return "SocketGarrisonTalent";
+        case CriteriaType::SocketAnySoulbindConduit:
+            return "SocketAnySoulbindConduit";
+        case CriteriaType::ObtainAnyItemWithCurrencyValue:
+            return "ObtainAnyItemWithCurrencyValue";
+        case CriteriaType::MythicPlusRatingAttained:
+            return "MythicPlusRatingAttained";
+        case CriteriaType::SpentTalentPoint:
+            return "SpentTalentPoint";
+        case CriteriaType::MythicPlusDisplaySeasonEnded:
+            return "MythicPlusDisplaySeasonEnded";
+        case CriteriaType::WinRatedSoloShuffleRound:
+            return "WinRatedSoloShuffleRound";
+        case CriteriaType::ParticipateInRatedSoloShuffleRound:
+            return "ParticipateInRatedSoloShuffleRound";
+        case CriteriaType::ReputationAmountGained:
+            return "ReputationAmountGained";
+        case CriteriaType::FulfillAnyCraftingOrder:
+            return "FulfillAnyCraftingOrder";
+        case CriteriaType::FulfillCraftingOrderType:
+            return "FulfillCraftingOrderType";
+        case CriteriaType::PerksProgramMonthComplete:
+            return "PerksProgramMonthComplete";
+        case CriteriaType::CompleteTrackingQuest:
+            return "CompleteTrackingQuest";
+        case CriteriaType::GainLevels:
+            return "GainLevels";
+        case CriteriaType::CompleteQuestsCountOnAccount:
+            return "CompleteQuestsCountOnAccount";
+        case CriteriaType::BankTabPurchased:
+            return "BankTabPurchased";
+        case CriteriaType::ReachRenownLevel:
+            return "ReachRenownLevel";
+        case CriteriaType::LearnTaxiNode:
+            return "LearnTaxiNode";
         default:
             return "MissingType";
     }
@@ -3500,6 +4622,9 @@ inline bool IsCriteriaTypeStoredByAsset(CriteriaType type)
         case CriteriaType::LandTargetedSpellOnTarget:
         case CriteriaType::LearnTradeskillSkillLine:
         case CriteriaType::DefeatDungeonEncounter:
+        case CriteriaType::LearnToy:
+        case CriteriaType::LearnTransmog:
+        case CriteriaType::LearnAnyTransmog:
             return true;
         default:
             break;
@@ -3512,8 +4637,8 @@ CriteriaList const& CriteriaMgr::GetPlayerCriteriaByType(CriteriaType type, uint
 {
     if (asset && IsCriteriaTypeStoredByAsset(type))
     {
-        auto itr = _criteriasByAsset[size_t(type)].find(asset);
-        if (itr != _criteriasByAsset[size_t(type)].end())
+        auto itr = _criteriasByAsset.find(std::pair<int32, int32>(int32(type), asset));
+        if (itr != _criteriasByAsset.end())
             return itr->second;
 
         return EmptyCriteriaList;
@@ -3524,36 +4649,35 @@ CriteriaList const& CriteriaMgr::GetPlayerCriteriaByType(CriteriaType type, uint
 
 CriteriaList const& CriteriaMgr::GetScenarioCriteriaByTypeAndScenario(CriteriaType type, uint32 scenarioId) const
 {
-    if (CriteriaList const* criteriaList = Trinity::Containers::MapGetValuePtr(_scenarioCriteriasByTypeAndScenarioId[size_t(type)], scenarioId))
+    if (CriteriaList const* criteriaList = Trinity::Containers::MapGetValuePtr(_scenarioCriteriasByTypeAndScenarioId, std::pair<int32, int32>(int32(type), scenarioId)))
         return *criteriaList;
 
     return EmptyCriteriaList;
 }
 
+CriteriaTreeList const* CriteriaMgr::GetCriteriaTreesByCriteria(uint32 criteriaId) const
+{
+    return Trinity::Containers::MapGetValuePtr(_criteriaTreeByCriteria, criteriaId);
+}
+
 CriteriaList const* CriteriaMgr::GetCriteriaByStartEvent(CriteriaStartEvent startEvent, int32 asset) const
 {
-    return Trinity::Containers::MapGetValuePtr(_criteriasByStartEvent[size_t(startEvent)], asset);
+    return Trinity::Containers::MapGetValuePtr(_criteriasByStartEvent, std::pair<int32, int32>(int32(startEvent), asset));
 }
 
 CriteriaList const* CriteriaMgr::GetCriteriaByFailEvent(CriteriaFailEvent failEvent, int32 asset) const
 {
-    return Trinity::Containers::MapGetValuePtr(_criteriasByFailEvent[size_t(failEvent)], asset);
+    return Trinity::Containers::MapGetValuePtr(_criteriasByFailEvent, std::pair<int32, int32>(int32(failEvent), asset));
 }
 
-CriteriaMgr::CriteriaMgr() = default;
+CriteriaDataSet const* CriteriaMgr::GetCriteriaDataSet(Criteria const* criteria) const
+{
+    return Trinity::Containers::MapGetValuePtr(_criteriaDataMap, criteria->ID);
+}
 
 //==========================================================
-CriteriaMgr::~CriteriaMgr()
-{
-    for (std::pair<uint32 const, CriteriaTree*>& criteriaTree : _criteriaTrees)
-        delete criteriaTree.second;
-
-    for (std::pair<uint32 const, Criteria*>& criteria : _criteria)
-        delete criteria.second;
-
-    for (std::pair<uint32 const, ModifierTreeNode*>& criteriaModifier : _criteriaModifiers)
-        delete criteriaModifier.second;
-}
+CriteriaMgr::CriteriaMgr() = default;
+CriteriaMgr::~CriteriaMgr() = default;
 
 void CriteriaMgr::LoadCriteriaModifiersTree()
 {
@@ -3566,21 +4690,16 @@ void CriteriaMgr::LoadCriteriaModifiersTree()
     }
 
     // Load modifier tree nodes
-    for (uint32 i = 0; i < sModifierTreeStore.GetNumRows(); ++i)
+    for (ModifierTreeEntry const* tree : sModifierTreeStore)
     {
-        ModifierTreeEntry const* tree = sModifierTreeStore.LookupEntry(i);
-        if (!tree)
-            continue;
-
-        ModifierTreeNode* node = new ModifierTreeNode();
-        node->Entry = tree;
-        _criteriaModifiers[node->Entry->ID] = node;
+        ModifierTreeNode& node = _criteriaModifiers[tree->ID];
+        node.Entry = tree;
     }
 
     // Build tree
-    for (auto itr = _criteriaModifiers.begin(); itr != _criteriaModifiers.end(); ++itr)
-        if (ModifierTreeNode* parentNode = Trinity::Containers::MapGetValuePtr(_criteriaModifiers, itr->second->Entry->Parent))
-            parentNode->Children.push_back(itr->second);
+    for (auto& [id, modifierTreeNode] : _criteriaModifiers)
+        if (ModifierTreeNode* parentNode = Trinity::Containers::MapGetValuePtr(_criteriaModifiers, modifierTreeNode.Entry->Parent))
+            parentNode->Children.push_back(&modifierTreeNode);
 
     TC_LOG_INFO("server.loading", ">> Loaded {} criteria modifiers in {} ms", uint32(_criteriaModifiers.size()), GetMSTimeDiffToNow(oldMSTime));
 }
@@ -3606,11 +4725,26 @@ T GetEntry(std::unordered_map<uint32, T> const& map, CriteriaTreeEntry const* tr
         return nullptr;
 
     return itr->second;
-};
+}
 
 void CriteriaMgr::LoadCriteriaList()
 {
     uint32 oldMSTime = getMSTime();
+
+    _criteriasByFailEvent.clear();
+    _criteriasByStartEvent.clear();
+    _scenarioCriteriasByTypeAndScenarioId.clear();
+    _criteriasByAsset.clear();
+    for (size_t i = 0; i < size_t(CriteriaType::Count); ++i)
+    {
+        _questObjectiveCriteriasByType[i].clear();
+        _guildCriteriasByType[i].clear();
+        _criteriasByType[i].clear();
+    }
+
+    _criteriaTreeByCriteria.clear();
+    _criteria.clear();
+    _criteriaTrees.clear();
 
     std::unordered_map<uint32 /*criteriaTreeID*/, AchievementEntry const*> achievementCriteriaTreeIds;
     for (AchievementEntry const* achievement : sAchievementStore)
@@ -3623,9 +4757,9 @@ void CriteriaMgr::LoadCriteriaList()
             scenarioCriteriaTreeIds[scenarioStep->Criteriatreeid] = scenarioStep;
 
     std::unordered_map<uint32 /*criteriaTreeID*/, QuestObjective const*> questObjectiveCriteriaTreeIds;
-    for (auto const& questTemplatePair : sObjectMgr->GetQuestTemplates())
+    for (auto const& [questId, quest] : sObjectMgr->GetQuestTemplates())
     {
-        for (QuestObjective const& objective : questTemplatePair.second.Objectives)
+        for (QuestObjective const& objective : quest->Objectives)
         {
             if (objective.Type != QUEST_OBJECTIVE_CRITERIA_TREE)
                 continue;
@@ -3645,24 +4779,22 @@ void CriteriaMgr::LoadCriteriaList()
         if (!achievement && !scenarioStep && !questObjective)
             continue;
 
-        CriteriaTree* criteriaTree = new CriteriaTree();
-        criteriaTree->ID = tree->ID;
-        criteriaTree->Achievement = achievement;
-        criteriaTree->ScenarioStep = scenarioStep;
-        criteriaTree->QuestObjective = questObjective;
-        criteriaTree->Entry = tree;
-
-        _criteriaTrees[criteriaTree->Entry->ID] = criteriaTree;
+        CriteriaTree& criteriaTree = _criteriaTrees[tree->ID];
+        criteriaTree.ID = tree->ID;
+        criteriaTree.Achievement = achievement;
+        criteriaTree.ScenarioStep = scenarioStep;
+        criteriaTree.QuestObjective = questObjective;
+        criteriaTree.Entry = tree;
     }
 
     // Build tree
-    for (std::pair<uint32 const, CriteriaTree*> const& criteriaTree : _criteriaTrees)
+    for (auto const& [id, criteriaTree] : _criteriaTrees)
     {
-        if (CriteriaTree* parent = Trinity::Containers::MapGetValuePtr(_criteriaTrees, criteriaTree.second->Entry->Parent))
-            parent->Children.push_back(criteriaTree.second);
+        if (CriteriaTree* parent = Trinity::Containers::MapGetValuePtr(_criteriaTrees, criteriaTree.Entry->Parent))
+            parent->Children.push_back(&criteriaTree);
 
-        if (sCriteriaStore.HasRecord(criteriaTree.second->Entry->CriteriaID))
-            _criteriaTreeByCriteria[criteriaTree.second->Entry->CriteriaID].push_back(criteriaTree.second);
+        if (sCriteriaStore.HasRecord(criteriaTree.Entry->CriteriaID))
+            _criteriaTreeByCriteria[criteriaTree.Entry->CriteriaID].push_back(&criteriaTree);
     }
 
     // Load criteria
@@ -3672,56 +4804,54 @@ void CriteriaMgr::LoadCriteriaList()
     uint32 questObjectiveCriterias = 0;
     for (CriteriaEntry const* criteriaEntry : sCriteriaStore)
     {
-        ASSERT(criteriaEntry->Type < uint8(CriteriaType::Count), "CRITERIA_TYPE_TOTAL must be greater than or equal to %u but is currently equal to %u",
+        ASSERT(criteriaEntry->Type < AsUnderlyingType(CriteriaType::Count), "CriteriaType::Count must be greater than or equal to %u but is currently equal to %u",
             criteriaEntry->Type + 1, uint32(CriteriaType::Count));
-        ASSERT(criteriaEntry->StartEvent < uint8(CriteriaStartEvent::Count), "CriteriaStartEvent::Count must be greater than or equal to %u but is currently equal to %u",
+        ASSERT(criteriaEntry->StartEvent < AsUnderlyingType(CriteriaStartEvent::Count), "CriteriaStartEvent::Count must be greater than or equal to %u but is currently equal to %u",
             criteriaEntry->StartEvent + 1, uint32(CriteriaStartEvent::Count));
-        ASSERT(criteriaEntry->FailEvent < uint8(CriteriaFailEvent::Count), "CriteriaFailEvent::Count must be greater than or equal to %u but is currently equal to %u",
+        ASSERT(criteriaEntry->FailEvent < AsUnderlyingType(CriteriaFailEvent::Count), "CriteriaFailEvent::Count must be greater than or equal to %u but is currently equal to %u",
             criteriaEntry->FailEvent + 1, uint32(CriteriaFailEvent::Count));
 
         auto treeItr = _criteriaTreeByCriteria.find(criteriaEntry->ID);
         if (treeItr == _criteriaTreeByCriteria.end())
             continue;
 
-        Criteria* criteria = new Criteria();
-        criteria->ID = criteriaEntry->ID;
-        criteria->Entry = criteriaEntry;
-        criteria->Modifier = Trinity::Containers::MapGetValuePtr(_criteriaModifiers, criteriaEntry->ModifierTreeId);
-
-        _criteria[criteria->ID] = criteria;
+        Criteria& criteria = _criteria[criteriaEntry->ID];
+        criteria.ID = criteriaEntry->ID;
+        criteria.Entry = criteriaEntry;
+        criteria.Modifier = Trinity::Containers::MapGetValuePtr(_criteriaModifiers, criteriaEntry->ModifierTreeId);
 
         std::vector<uint32> scenarioIds;
 
         for (CriteriaTree const* tree : treeItr->second)
         {
-            const_cast<CriteriaTree*>(tree)->Criteria = criteria;
+            const_cast<CriteriaTree*>(tree)->Criteria = &criteria;
 
             if (AchievementEntry const* achievement = tree->Achievement)
             {
                 if (achievement->Flags & ACHIEVEMENT_FLAG_GUILD)
-                    criteria->FlagsCu |= CRITERIA_FLAG_CU_GUILD;
+                    criteria.FlagsCu |= CRITERIA_FLAG_CU_GUILD;
                 else if (achievement->Flags & ACHIEVEMENT_FLAG_ACCOUNT)
-                    criteria->FlagsCu |= CRITERIA_FLAG_CU_ACCOUNT;
+                    criteria.FlagsCu |= CRITERIA_FLAG_CU_ACCOUNT;
                 else
-                    criteria->FlagsCu |= CRITERIA_FLAG_CU_PLAYER;
+                    criteria.FlagsCu |= CRITERIA_FLAG_CU_PLAYER;
             }
             else if (tree->ScenarioStep)
             {
-                criteria->FlagsCu |= CRITERIA_FLAG_CU_SCENARIO;
+                criteria.FlagsCu |= CRITERIA_FLAG_CU_SCENARIO;
                 scenarioIds.push_back(tree->ScenarioStep->ScenarioID);
             }
             else if (tree->QuestObjective)
-                criteria->FlagsCu |= CRITERIA_FLAG_CU_QUEST_OBJECTIVE;
+                criteria.FlagsCu |= CRITERIA_FLAG_CU_QUEST_OBJECTIVE;
         }
 
-        if (criteria->FlagsCu & (CRITERIA_FLAG_CU_PLAYER | CRITERIA_FLAG_CU_ACCOUNT))
+        if (criteria.FlagsCu & (CRITERIA_FLAG_CU_PLAYER | CRITERIA_FLAG_CU_ACCOUNT))
         {
             ++criterias;
-            _criteriasByType[criteriaEntry->Type].push_back(criteria);
+            _criteriasByType[criteriaEntry->Type].push_back(&criteria);
             if (IsCriteriaTypeStoredByAsset(CriteriaType(criteriaEntry->Type)))
             {
                 if (CriteriaType(criteriaEntry->Type) != CriteriaType::RevealWorldMapOverlay)
-                    _criteriasByAsset[criteriaEntry->Type][criteriaEntry->Asset.ID].push_back(criteria);
+                    _criteriasByAsset[std::pair<int32, int32>(criteriaEntry->Type, criteriaEntry->Asset.ID)].push_back(&criteria);
                 else
                 {
                     WorldMapOverlayEntry const* worldOverlayEntry = sWorldMapOverlayStore.LookupEntry(criteriaEntry->Asset.WorldMapOverlayID);
@@ -3737,37 +4867,37 @@ void CriteriaMgr::LoadCriteriaList()
                                 if (worldOverlayEntry->AreaID[j] == worldOverlayEntry->AreaID[i])
                                     valid = false;
                             if (valid)
-                                _criteriasByAsset[criteriaEntry->Type][worldOverlayEntry->AreaID[j]].push_back(criteria);
+                                _criteriasByAsset[std::pair<int32, int32>(criteriaEntry->Type, worldOverlayEntry->AreaID[j])].push_back(&criteria);
                         }
                     }
                 }
             }
         }
 
-        if (criteria->FlagsCu & CRITERIA_FLAG_CU_GUILD)
+        if (criteria.FlagsCu & CRITERIA_FLAG_CU_GUILD)
         {
             ++guildCriterias;
-            _guildCriteriasByType[criteriaEntry->Type].push_back(criteria);
+            _guildCriteriasByType[criteriaEntry->Type].push_back(&criteria);
         }
 
-        if (criteria->FlagsCu & CRITERIA_FLAG_CU_SCENARIO)
+        if (criteria.FlagsCu & CRITERIA_FLAG_CU_SCENARIO)
         {
             ++scenarioCriterias;
             for (uint32 scenarioId : scenarioIds)
-                _scenarioCriteriasByTypeAndScenarioId[criteriaEntry->Type][scenarioId].push_back(criteria);
+                _scenarioCriteriasByTypeAndScenarioId[std::pair<int32, int32>(criteriaEntry->Type, scenarioId)].push_back(&criteria);
         }
 
-        if (criteria->FlagsCu & CRITERIA_FLAG_CU_QUEST_OBJECTIVE)
+        if (criteria.FlagsCu & CRITERIA_FLAG_CU_QUEST_OBJECTIVE)
         {
             ++questObjectiveCriterias;
-            _questObjectiveCriteriasByType[criteriaEntry->Type].push_back(criteria);
+            _questObjectiveCriteriasByType[criteriaEntry->Type].push_back(&criteria);
         }
 
-        if (criteriaEntry->StartTimer)
-            _criteriasByStartEvent[criteriaEntry->StartEvent][criteriaEntry->StartAsset].push_back(criteria);
+        if (criteriaEntry->StartEvent)
+            _criteriasByStartEvent[std::pair<int32, int32>(criteriaEntry->StartEvent, criteriaEntry->StartAsset)].push_back(&criteria);
 
         if (criteriaEntry->FailEvent)
-            _criteriasByFailEvent[criteriaEntry->FailEvent][criteriaEntry->FailAsset].push_back(criteria);
+            _criteriasByFailEvent[std::pair<int32, int32>(criteriaEntry->FailEvent, criteriaEntry->FailAsset)].push_back(&criteria);
     }
 
     TC_LOG_INFO("server.loading", ">> Loaded {} criteria, {} guild criteria, {} scenario criteria and {} quest objective criteria in {} ms.", criterias, guildCriterias, scenarioCriterias, questObjectiveCriterias, GetMSTimeDiffToNow(oldMSTime));
@@ -3803,7 +4933,7 @@ void CriteriaMgr::LoadCriteriaData()
         }
 
         uint32 dataType = fields[1].GetUInt8();
-        std::string scriptName = fields[4].GetString();
+        std::string_view scriptName = fields[4].GetStringView();
         uint32 scriptId = 0;
         if (!scriptName.empty())
         {
@@ -3840,7 +4970,7 @@ CriteriaTree const* CriteriaMgr::GetCriteriaTree(uint32 criteriaTreeId) const
     if (itr == _criteriaTrees.end())
         return nullptr;
 
-    return itr->second;
+    return &itr->second;
 }
 
 Criteria const* CriteriaMgr::GetCriteria(uint32 criteriaId) const
@@ -3849,14 +4979,76 @@ Criteria const* CriteriaMgr::GetCriteria(uint32 criteriaId) const
     if (itr == _criteria.end())
         return nullptr;
 
-    return itr->second;
+    return &itr->second;
 }
 
 ModifierTreeNode const* CriteriaMgr::GetModifierTree(uint32 modifierTreeId) const
 {
     auto itr = _criteriaModifiers.find(modifierTreeId);
     if (itr != _criteriaModifiers.end())
-        return itr->second;
+        return &itr->second;
 
     return nullptr;
+}
+
+std::span<CriteriaType const> CriteriaMgr::GetRetroactivelyUpdateableCriteriaTypes()
+{
+    static constexpr CriteriaType Types[] =
+    {
+        CriteriaType::CompleteResearchProject,
+        CriteriaType::CompleteAnyResearchProject,
+        CriteriaType::ReachLevel,
+        CriteriaType::SkillRaised,
+        CriteriaType::CompleteQuestsCount,
+        CriteriaType::CompleteAnyDailyQuestPerDay,
+        CriteriaType::CompleteQuestsInZone,
+        CriteriaType::CompleteQuest,
+        CriteriaType::LearnOrKnowSpell,
+        CriteriaType::AcquireItem,
+        CriteriaType::EarnPersonalArenaRating,
+        CriteriaType::AchieveSkillStep,
+        CriteriaType::RevealWorldMapOverlay,
+        //CriteriaType::EarnTitle,  /*NYI*/
+        CriteriaType::BankSlotsPurchased,
+        CriteriaType::ReputationGained,
+        CriteriaType::TotalExaltedFactions,
+        //CriteriaType::CompleteQuestsInSort,  /*NYI*/
+        CriteriaType::LearnSpellFromSkillLine,
+        CriteriaType::MostMoneyOwned,
+        CriteriaType::TotalReveredFactions,
+        CriteriaType::TotalHonoredFactions,
+        CriteriaType::TotalFactionsEncountered,
+        //CriteriaType::AccountKnownPet,  /*NYI*/
+        CriteriaType::LearnTradeskillSkillLine,
+        CriteriaType::HonorableKills,
+        //CriteriaType::GuildBankTabsPurchased, /*NYI*/
+        //CriteriaType::EarnGuildAchievementPoints, /*NYI*/
+        //CriteriaType::EarnBattlegroundRating, /*NYI*/
+        //CriteriaType::GuildTabardCreated, /*NYI*/
+        CriteriaType::LearnedNewPet,
+        CriteriaType::UniquePetsOwned,
+        //CriteriaType::UpgradeGarrison, /*NYI*/
+        //CriteriaType::AcquireGarrison, /*NYI*/
+        //CriteriaType::LearnGarrisonBlueprint, /*NYI*/
+        //CriteriaType::LearnGarrisonSpecialization, /*NYI*/
+        CriteriaType::LearnToy,
+        CriteriaType::LearnAnyToy,
+        CriteriaType::LearnTransmog,
+        CriteriaType::HonorLevelIncrease,
+        //CriteriaType::AccountHonorLevelReached, /*NYI*/
+        CriteriaType::ReachMaxLevel,
+        //CriteriaType::MemorizeSpell, /*NYI*/
+        //CriteriaType::LearnTransmogIllusion, /*NYI*/
+        //CriteriaType::MythicPlusRatingAttained, /*NYI*/
+        //CriteriaType::MythicPlusDisplaySeasonEnded, /*NYI*/
+        //CriteriaType::CompleteTrackingQuest, /*NYI*/
+        CriteriaType::BankTabPurchased,
+        CriteriaType::LearnTaxiNode,
+
+        CriteriaType::EarnAchievementPoints,
+        CriteriaType::BattlePetAchievementPointsEarned,
+        CriteriaType::EarnAchievement // criteria possibly completed by retroactive scan, must be last
+    };
+
+    return Types;
 }

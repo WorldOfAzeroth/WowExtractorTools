@@ -288,7 +288,7 @@ namespace WorldPackets
         class AttackerStateUpdate final : public CombatLogServerPacket
         {
         public:
-            AttackerStateUpdate() : CombatLogServerPacket(SMSG_ATTACKER_STATE_UPDATE, 70) { }
+            explicit AttackerStateUpdate() : CombatLogServerPacket(SMSG_ATTACKER_STATE_UPDATE, 70) { }
 
             WorldPacket const* Write() override;
 
@@ -324,10 +324,10 @@ namespace WorldPackets
             bool Unk = false;
         };
 
-        class SpellHealAbsorbLog final : public ServerPacket
+        class SpellHealAbsorbLog final : public CombatLogServerPacket
         {
         public:
-            SpellHealAbsorbLog() : ServerPacket(SMSG_SPELL_HEAL_ABSORB_LOG, 100) { }
+            explicit SpellHealAbsorbLog() : CombatLogServerPacket(SMSG_SPELL_HEAL_ABSORB_LOG, 100) { }
 
             WorldPacket const* Write() override;
 

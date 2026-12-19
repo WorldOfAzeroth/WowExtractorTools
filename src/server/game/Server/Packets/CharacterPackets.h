@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2008-2018 TrinityCore <https://www.trinitycore.org/>
+ * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,14 +15,15 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef CharacterPackets_h__
-#define CharacterPackets_h__
+#ifndef TRINITYCORE_CHARACTER_PACKETS_H
+#define TRINITYCORE_CHARACTER_PACKETS_H
 
 #include "Packet.h"
 #include "ObjectGuid.h"
 #include "Optional.h"
 #include "PacketUtilities.h"
 #include "Position.h"
+#include "RaceMask.h"
 #include "SharedDefines.h"
 #include "UnitDefines.h"
 #include <array>
@@ -136,9 +137,9 @@ namespace WorldPackets
                 ObjectGuid Guid;
                 std::string Name;
                 uint8 ListPosition       = 0; ///< Order of the characters in list
-                uint8 Race               = 0;
-                uint8 Class              = 0;
-                uint8 Sex                = 0;
+                uint8 RaceID               = 0;
+                uint8 ClassID              = 0;
+                uint8 SexID                = 0;
                 uint8 Skin               = 0;
                 uint8 Face               = 0;
                 uint8 HairStyle          = 0;
@@ -156,7 +157,7 @@ namespace WorldPackets
                 uint32 Flags4            = 0;
                 bool FirstLogin      = false;
                 uint8 unkWod61x          = 0;
-                uint32 LastPlayedTime    = 0;
+                Timestamp<> LastPlayedTime;
                 uint16 SpecID            = 0;
                 uint32 Unknown703        = 0;
                 uint32 LastLoginBuild    = 0;
@@ -751,4 +752,4 @@ namespace WorldPackets
     }
 }
 
-#endif // CharacterPackets_h__
+#endif // TRINITYCORE_CHARACTER_PACKETS_H

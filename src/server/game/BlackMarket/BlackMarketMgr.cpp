@@ -29,7 +29,7 @@
 #include "ObjectAccessor.h"
 #include "ObjectMgr.h"
 #include "Player.h"
-#include "Realm.h"
+#include "RealmList.h"
 #include "StringConvert.h"
 #include "World.h"
 #include "WorldSession.h"
@@ -189,7 +189,7 @@ void BlackMarketMgr::RefreshAuctions()
     {
         if (GetAuctionByID(pair.second->MarketID))
             continue;
-        if (!roll_chance_f(pair.second->Chance))
+        if (!roll_chance(pair.second->Chance))
             continue;
 
         templates.push_back(pair.second);
@@ -285,7 +285,7 @@ void BlackMarketMgr::SendAuctionWonMail(BlackMarketEntry* entry, CharacterDataba
         if (!bidderAccId) // Account exists
             return;
 
-        logGmTrade = AccountMgr::HasPermission(bidderAccId, rbac::RBAC_PERM_LOG_GM_TRADE, realm.Id.Realm);
+        logGmTrade = AccountMgr::HasPermission(bidderAccId, rbac::RBAC_PERM_LOG_GM_TRADE, sRealmList->GetCurrentRealmId().Realm);
 
         if (logGmTrade && !sCharacterCache->GetCharacterNameByGuid(bidderGuid, bidderName))
             bidderName = sObjectMgr->GetTrinityStringForDBCLocale(LANG_UNKNOWN);
@@ -371,9 +371,8 @@ bool BlackMarketTemplate::LoadFromDB(Field* fields)
 
     std::vector<int32> bonusListIDs;
     for (std::string_view token : Trinity::Tokenize(fields[7].GetStringView(), ' ', false))
-        if (Optional<uint32> bonusListID = Trinity::StringTo<uint32>(token)) {
+        if (Optional<int32> bonusListID = Trinity::StringTo<int32>(token))
             bonusListIDs.push_back(*bonusListID);
-        }
 
     if (!bonusListIDs.empty())
     {

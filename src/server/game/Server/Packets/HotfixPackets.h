@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2008-2018 TrinityCore <https://www.trinitycore.org/>
+ * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,14 +15,12 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef HotfixPackets_h__
-#define HotfixPackets_h__
+#ifndef TRINITYCORE_HOTFIX_PACKETS_H
+#define TRINITYCORE_HOTFIX_PACKETS_H
 
-#include "Packet.h"
 #include "Common.h"
 #include "DB2Stores.h"
-#include "ObjectGuid.h"
-#include "Optional.h"
+#include "Packet.h"
 
 namespace WorldPackets
 {
@@ -37,7 +35,7 @@ namespace WorldPackets
                 uint32 RecordID = 0;
             };
 
-            DBQueryBulk(WorldPacket&& packet) : ClientPacket(CMSG_DB_QUERY_BULK, std::move(packet)) { }
+            explicit DBQueryBulk(WorldPacket&& packet) : ClientPacket(CMSG_DB_QUERY_BULK, std::move(packet)) { }
 
             void Read() override;
 
@@ -48,7 +46,7 @@ namespace WorldPackets
         class DBReply final : public ServerPacket
         {
         public:
-            DBReply() : ServerPacket(SMSG_DB_REPLY, 12) { }
+            explicit DBReply() : ServerPacket(SMSG_DB_REPLY, 4 + 4 + 4 + 1 + 4) { }
 
             WorldPacket const* Write() override;
 
@@ -81,7 +79,7 @@ namespace WorldPackets
             std::vector<uint64> Hotfixes;
         };
 
-        class HotfixResponse final : public ServerPacket
+        class HotfixConnect final : public ServerPacket
         {
         public:
             struct HotfixData
@@ -91,7 +89,7 @@ namespace WorldPackets
                 Optional<ByteBuffer> Data;
             };
 
-            HotfixResponse() : ServerPacket(SMSG_HOTFIX_RESPONSE) { }
+            explicit HotfixConnect() : ServerPacket(SMSG_HOTFIX_CONNECT) { }
 
             WorldPacket const* Write() override;
 
@@ -100,4 +98,4 @@ namespace WorldPackets
     }
 }
 
-#endif // HotfixPackets_h__
+#endif // TRINITYCORE_HOTFIX_PACKETS_H

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2008-2018 TrinityCore <https://www.trinitycore.org/>
+ * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -47,9 +47,9 @@ ByteBuffer& operator<<(ByteBuffer& data, WorldPackets::Garrison::GarrisonBuildin
 {
     data << uint32(buildingInfo.GarrPlotInstanceID);
     data << uint32(buildingInfo.GarrBuildingID);
-    data << uint32(buildingInfo.TimeBuilt);
+    data << buildingInfo.TimeBuilt;
     data << uint32(buildingInfo.CurrentGarSpecID);
-    data << uint32(buildingInfo.TimeSpecCooldown);
+    data << buildingInfo.TimeSpecCooldown;
     data.WriteBit(buildingInfo.Active);
     data.FlushBits();
 
@@ -85,11 +85,11 @@ ByteBuffer& operator<<(ByteBuffer& data, WorldPackets::Garrison::GarrisonMission
 {
     data << uint64(mission.DbID);
     data << uint32(mission.MissionRecID);
-    data << uint32(mission.OfferTime);
-    data << uint32(mission.OfferDuration);
-    data << uint32(mission.StartTime);
-    data << uint32(mission.TravelDuration);
-    data << uint32(mission.MissionDuration);
+    data << mission.OfferTime;
+    data << mission.OfferDuration;
+    data << mission.StartTime;
+    data << mission.TravelDuration;
+    data << mission.MissionDuration;
     data << uint32(mission.MissionState);
     data << uint32(mission.Unknown1);
     data << uint32(mission.Unknown2);
@@ -113,7 +113,7 @@ ByteBuffer& operator<<(ByteBuffer& data, WorldPackets::Garrison::GarrisonMission
 ByteBuffer& operator<<(ByteBuffer& data, WorldPackets::Garrison::GarrisonMissionAreaBonus const& areaBonus)
 {
     data << uint32(areaBonus.GarrMssnBonusAbilityID);
-    data << uint32(areaBonus.StartTime);
+    data << areaBonus.StartTime;
 
     return data;
 }
@@ -121,7 +121,7 @@ ByteBuffer& operator<<(ByteBuffer& data, WorldPackets::Garrison::GarrisonMission
 ByteBuffer& operator<<(ByteBuffer& data, WorldPackets::Garrison::GarrisonTalent const& talent)
 {
     data << int32(talent.GarrTalentID);
-    data << int32(talent.ResearchStartTime);
+    data << talent.ResearchStartTime;
     data << int32(talent.Flags);
 
     return data;

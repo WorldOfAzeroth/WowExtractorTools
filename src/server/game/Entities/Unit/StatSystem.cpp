@@ -73,16 +73,16 @@ void Unit::UpdateDamagePhysical(WeaponAttackType attType)
     {
         case BASE_ATTACK:
         default:
-            SetStatFloatValue(UNIT_FIELD_MINDAMAGE, minDamage);
-            SetStatFloatValue(UNIT_FIELD_MAXDAMAGE, maxDamage);
+            SetStatFloatValue(UNIT_FIELD_MIN_DAMAGE, minDamage);
+            SetStatFloatValue(UNIT_FIELD_MAX_DAMAGE, maxDamage);
             break;
         case OFF_ATTACK:
-            SetStatFloatValue(UNIT_FIELD_MINOFFHANDDAMAGE, minDamage);
-            SetStatFloatValue(UNIT_FIELD_MAXOFFHANDDAMAGE, maxDamage);
+            SetStatFloatValue(UNIT_FIELD_MIN_OFF_HAND_DAMAGE, minDamage);
+            SetStatFloatValue(UNIT_FIELD_MAX_OFF_HAND_DAMAGE, maxDamage);
             break;
         case RANGED_ATTACK:
-            SetStatFloatValue(UNIT_FIELD_MINRANGEDDAMAGE, minDamage);
-            SetStatFloatValue(UNIT_FIELD_MAXRANGEDDAMAGE, maxDamage);
+            SetStatFloatValue(UNIT_FIELD_MIN_RANGED_DAMAGE, minDamage);
+            SetStatFloatValue(UNIT_FIELD_MAX_RANGED_DAMAGE, maxDamage);
             break;
     }
 }
@@ -178,13 +178,15 @@ void Player::UpdateSpellDamageAndHealingBonus()
     Unit::AuraEffectList const& modDamageAuras = GetAuraEffectsByType(SPELL_AURA_MOD_DAMAGE_DONE);
     for (uint16 i = SPELL_SCHOOL_HOLY; i < MAX_SPELL_SCHOOL; ++i)
     {
-        SetInt32Value(PLAYER_FIELD_MOD_DAMAGE_DONE_NEG + i, std::accumulate(modDamageAuras.begin(), modDamageAuras.end(), 0, [i](int32 negativeMod, AuraEffect const* aurEff)
+        SetInt32Value(PLAYER_FIELD_MOD_DAMAGE_DONE_NEG + i,
+            std::accumulate(modDamageAuras.begin(), modDamageAuras.end(), 0, [i](int32 negativeMod, AuraEffect const* aurEff)
         {
             if (aurEff->GetAmount() < 0 && aurEff->GetMiscValue() & (1 << i))
                 negativeMod += aurEff->GetAmount();
             return negativeMod;
         }));
-        SetStatInt32Value(PLAYER_FIELD_MOD_DAMAGE_DONE_POS + i, SpellBaseDamageBonusDone(SpellSchoolMask(1 << i)) - GetInt32Value(PLAYER_FIELD_MOD_DAMAGE_DONE_NEG + i));
+        SetStatInt32Value(PLAYER_FIELD_MOD_DAMAGE_DONE_POS + i,
+            SpellBaseDamageBonusDone(SpellSchoolMask(1 << i)) - GetInt32Value(PLAYER_FIELD_MOD_DAMAGE_DONE_NEG + i));
     }
 
     if (HasAuraType(SPELL_AURA_OVERRIDE_ATTACK_POWER_BY_SP_PCT))
@@ -207,8 +209,8 @@ bool Player::UpdateAllStats()
     UpdateAttackPowerAndDamage(true);
     UpdateMaxHealth();
 
-    for (Powers power : GetPowerTypes())
-        UpdateMaxPower(power);
+    for (uint8 i = POWER_MANA; i < MAX_POWERS; ++i)
+        UpdateMaxPower(Powers(i));
 
     UpdateAllRatings();
     UpdateAllCritPercentages();
@@ -558,23 +560,11 @@ void Player::UpdateMastery()
     if (!chrSpec)
         return;
 
-    for (int32 masterySpellId : chrSpec->MasterySpellID)
-    {
-        if (Aura* aura = GetAura(masterySpellId))
-        {
+    for (auto const& [_, aura] : GetOwnedAuras())
+        if (aura->GetCasterGUID() == GetGUID() && aura->GetSpellInfo()->HasAttribute(SPELL_ATTR8_MASTERY_AFFECTS_POINTS))
             for (AuraEffect* auraEff : aura->GetAuraEffects())
-            {
-                if (!auraEff)
-                    continue;
-
-                float mult = auraEff->GetSpellEffectInfo().BonusCoefficient;
-                if (G3D::fuzzyEq(mult, 0.0f))
-                    continue;
-
-                auraEff->ChangeAmount(int32(value * mult));
-            }
-        }
-    }
+                if (G3D::fuzzyNe(auraEff->GetSpellEffectInfo().BonusCoefficient, 0.0f))
+                    auraEff->RecalculateAmount(this);
 }
 
 void Player::UpdateVersatilityDamageDone()
@@ -639,7 +629,7 @@ float CalculateDiminishingReturns(float const (&capArray)[MAX_CLASSES], uint8 pl
     return result;
 }
 
-float const parry_cap[MAX_CLASSES] =
+constexpr float parry_cap[MAX_CLASSES] =
 {
     65.631440f,     // Warrior
     65.631440f,     // Paladin
@@ -678,7 +668,7 @@ void Player::UpdateParryPercentage()
     SetStatFloatValue(PLAYER_PARRY_PERCENTAGE, value);
 }
 
-float const dodge_cap[MAX_CLASSES] =
+constexpr float dodge_cap[MAX_CLASSES] =
 {
     65.631440f,     // Warrior
     65.631440f,     // Paladin
@@ -745,7 +735,7 @@ void Player::UpdateRangedHitChances()
 
 void Player::UpdateSpellHitChances()
 {
-    m_modSpellHitChance = 15.0f + (float)GetTotalAuraModifier(SPELL_AURA_MOD_SPELL_HIT_CHANCE);
+    m_modSpellHitChance = 15.0f + GetTotalAuraModifier(SPELL_AURA_MOD_SPELL_HIT_CHANCE);
     m_modSpellHitChance += GetRatingBonusValue(CR_HIT_SPELL);
 }
 
@@ -810,13 +800,6 @@ static constexpr std::array<Optional<Rates>, MAX_POWERS> PowerRegenInfo =
     RATE_POWER_ARCANE_CHARGES,               // POWER_ARCANE_CHARGES
     RATE_POWER_FURY,                         // POWER_FURY
     RATE_POWER_PAIN,                         // POWER_PAIN
-    RATE_POWER_ESSENCE,                      // POWER_ESSENCE
-    std::nullopt,                            // POWER_RUNE_BLOOD
-    std::nullopt,                            // POWER_RUNE_FROST
-    std::nullopt,                            // POWER_RUNE_UNHOLY
-    std::nullopt,                            // POWER_ALTERNATE_QUEST
-    std::nullopt,                            // POWER_ALTERNATE_ENCOUNTER
-    std::nullopt,                            // POWER_ALTERNATE_MOUNT
 };
 
 void Player::UpdatePowerRegen(Powers power)
@@ -837,8 +820,8 @@ void Player::UpdatePowerRegen(Powers power)
     if (std::ranges::any_of(GetAuraEffectsByType(SPELL_AURA_PREVENT_REGENERATE_POWER),
         [powerMask = 1 << power](AuraEffect const* preventRegen) { return (preventRegen->GetMiscValue() & powerMask) != 0; }))
     {
-        SetUpdateFieldValue(m_values.ModifyValue(&Unit::m_unitData).ModifyValue(&UF::UnitData::PowerRegenFlatModifier, powerIndex), -powerType->RegenPeace);
-        SetUpdateFieldValue(m_values.ModifyValue(&Unit::m_unitData).ModifyValue(&UF::UnitData::PowerRegenInterruptedFlatModifier, powerIndex), -powerType->RegenCombat);
+        SetFloatValue(UNIT_FIELD_POWER_REGEN_FLAT_MODIFIER + powerIndex, -powerType->RegenPeace);
+        SetFloatValue(UNIT_FIELD_POWER_REGEN_INTERRUPTED_FLAT_MODIFIER + powerIndex, -powerType->RegenCombat);
         return;
     }
 
@@ -865,7 +848,7 @@ void Player::UpdatePowerRegen(Powers power)
         pct_modifier *= sWorld->getRate(*PowerRegenInfo[AsUnderlyingType(power)]); // Config rate
 
     if (powerType->GetFlags().HasFlag(PowerTypeFlags::RegenAffectedByHaste))
-        pct_modifier /= m_unitData->ModHasteRegen;
+        pct_modifier /= GetFloatValue(UNIT_FIELD_MOD_HASTE_REGEN);
 
     pct_modifier                *= GetTotalAuraMultiplierByMiscValue(SPELL_AURA_MOD_POWER_REGEN_PERCENT, AsUnderlyingType(power));
     flat_modifier               += GetTotalAuraModifierByMiscValue(SPELL_AURA_MOD_POWER_REGEN, AsUnderlyingType(power)) / 5.f;
@@ -880,8 +863,8 @@ void Player::UpdatePowerRegen(Powers power)
     result_regen                -= powerType->RegenPeace;
     result_regen_interrupted    -= powerType->RegenCombat;
 
-    SetUpdateFieldValue(m_values.ModifyValue(&Unit::m_unitData).ModifyValue(&UF::UnitData::PowerRegenFlatModifier, powerIndex), result_regen);
-    SetUpdateFieldValue(m_values.ModifyValue(&Unit::m_unitData).ModifyValue(&UF::UnitData::PowerRegenInterruptedFlatModifier, powerIndex), result_regen_interrupted);
+    SetFloatValue(UNIT_FIELD_POWER_REGEN_FLAT_MODIFIER + powerIndex, result_regen);
+    SetFloatValue(UNIT_FIELD_POWER_REGEN_INTERRUPTED_FLAT_MODIFIER + powerIndex, result_regen_interrupted);
 }
 
 float Player::GetPowerRegen(Powers power) const
@@ -901,7 +884,7 @@ float Player::GetPowerRegen(Powers power) const
                         (powerType->GetFlags().HasFlag(PowerTypeFlags::UseRegenInterrupt) && m_regenInterruptTimestamp + Milliseconds(powerType->RegenInterruptTimeMS) >= GameTime::Now()) ||
                         IsInCombat();
 
-    float regen = interrupted ? powerType->RegenCombat + m_unitData->PowerRegenInterruptedFlatModifier[powerIndex] : powerType->RegenPeace + m_unitData->PowerRegenFlatModifier[powerIndex];
+    float regen = interrupted ? powerType->RegenCombat + GetFloatValue(UNIT_FIELD_POWER_REGEN_INTERRUPTED_FLAT_MODIFIER + powerIndex) : powerType->RegenPeace + GetFloatValue(UNIT_FIELD_POWER_REGEN_FLAT_MODIFIER + powerIndex);
 
     return regen;
 }
@@ -987,12 +970,6 @@ uint32 Creature::GetPowerIndex(Powers power) const
             return 2;
         case POWER_ALTERNATE_POWER:
             return 1;
-        case POWER_ALTERNATE_QUEST:
-            return 3;
-        case POWER_ALTERNATE_ENCOUNTER:
-            return 4;
-        case POWER_ALTERNATE_MOUNT:
-            return 5;
         default:
             break;
     }
@@ -1007,12 +984,9 @@ ClassPowerTypes Creature::GetPowerTypes() const
         {
             GetPowerType(),
             POWER_ALTERNATE_POWER,
-            POWER_COMBO_POINTS,
-            POWER_ALTERNATE_QUEST,
-            POWER_ALTERNATE_ENCOUNTER,
-            POWER_ALTERNATE_MOUNT
+            POWER_COMBO_POINTS
         },
-        .PowerTypeCount = 6
+        .PowerTypeCount = 3
     };
 }
 
@@ -1102,7 +1076,7 @@ void Creature::CalculateMinMaxDamage(WeaponAttackType attType, bool normalized, 
         weaponMaxDamage = 0.0f;
     }
 
-    float attackPower      = GetTotalAttackPowerValue(attType, false);
+    float attackPower      = GetTotalAttackPowerValue(attType);
     float attackSpeedMulti = GetAPMultiplier(attType, normalized);
     float baseValue        = GetFlatModifierValue(unitMod, BASE_VALUE) + (attackPower / 3.5f) * variance;
     float basePct          = GetPctModifierValue(unitMod, BASE_PCT) * attackSpeedMulti;
@@ -1396,8 +1370,8 @@ void Guardian::UpdateDamagePhysical(WeaponAttackType attType)
     float mindamage = ((base_value + weapon_mindamage) * base_pct + total_value) * total_pct;
     float maxdamage = ((base_value + weapon_maxdamage) * base_pct + total_value) * total_pct;
 
-    SetStatFloatValue(UNIT_FIELD_MINDAMAGE, mindamage);
-    SetStatFloatValue(UNIT_FIELD_MAXDAMAGE, maxdamage);
+    SetStatFloatValue(UNIT_FIELD_MIN_DAMAGE, mindamage);
+    SetStatFloatValue(UNIT_FIELD_MAX_DAMAGE, maxdamage);
 }
 
 void Guardian::SetBonusDamage(int32 damage)

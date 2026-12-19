@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2008-2018 TrinityCore <https://www.trinitycore.org/>
+ * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NPCPackets_h__
-#define NPCPackets_h__
+#ifndef TRINITYCORE_NPC_PACKETS_H
+#define TRINITYCORE_NPC_PACKETS_H
 
 #include "Packet.h"
 #include "ItemPacketsCommon.h"
@@ -39,7 +39,7 @@ namespace WorldPackets
         class Hello final : public ClientPacket
         {
         public:
-            Hello(WorldPacket&& packet) : ClientPacket(std::move(packet)) { }
+            explicit Hello(WorldPacket&& packet) : ClientPacket(std::move(packet)) { }
 
             void Read() override;
 
@@ -48,12 +48,12 @@ namespace WorldPackets
 
         struct ClientGossipOptions
         {
-            int32 ClientOption  = 0;
-            GossipOptionNpc OptionNPC = GossipOptionNpc(0);
+            int32 GossipOptionID  = 0;
+            GossipOptionNpc OptionNPC = {};
             uint8 OptionFlags   = 0;
             int32 OptionCost    = 0;
-            std::string Text;
-            std::string Confirm;
+            std::string_view Text;
+            std::string_view Confirm;
         };
 
         struct ClientGossipText
@@ -63,14 +63,14 @@ namespace WorldPackets
             int32 QuestLevel    = 0;
             int32 QuestMaxScalingLevel = 0;
             bool Repeatable     = false;
-            std::string QuestTitle;
+            std::string_view QuestTitle;
             int32 QuestFlags[2] = { };
         };
 
         class GossipMessage final : public ServerPacket
         {
         public:
-            GossipMessage() : ServerPacket(SMSG_GOSSIP_MESSAGE, 200) { }
+            explicit GossipMessage() : ServerPacket(SMSG_GOSSIP_MESSAGE, 200) { }
 
             WorldPacket const* Write() override;
 
@@ -78,7 +78,7 @@ namespace WorldPackets
             int32 FriendshipFactionID = 0;
             ObjectGuid GossipGUID;
             std::vector<ClientGossipText> GossipText;
-            int32 TextID = 0;
+            Optional<int32> BroadcastTextID;             // in classic variants this still holds npc_text id
             int32 GossipID = 0;
         };
 
@@ -257,4 +257,4 @@ namespace WorldPackets
 }
 ByteBuffer& operator<<(ByteBuffer& data, WorldPackets::NPC::ClientGossipText const& gossipText);
 
-#endif // NPCPackets_h__
+#endif // TRINITYCORE_NPC_PACKETS_H

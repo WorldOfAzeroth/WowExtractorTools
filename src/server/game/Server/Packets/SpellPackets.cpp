@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2008-2018 TrinityCore <https://www.trinitycore.org/>
+ * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -614,13 +614,13 @@ ByteBuffer& operator<<(ByteBuffer& data, WorldPackets::Spells::SpellHistoryEntry
     data << int32(historyEntry.RecoveryTime);
     data << int32(historyEntry.CategoryRecoveryTime);
     data << float(historyEntry.ModRate);
-    data.WriteBit(historyEntry.unused622_1.has_value());
-    data.WriteBit(historyEntry.unused622_2.has_value());
+    data.WriteBit(historyEntry.RecoveryTimeStartOffset.has_value());
+    data.WriteBit(historyEntry.CategoryRecoveryTimeStartOffset.has_value());
     data.WriteBit(historyEntry.OnHold);
-    if (historyEntry.unused622_1)
-        data << uint32(*historyEntry.unused622_1);
-    if (historyEntry.unused622_2)
-        data << uint32(*historyEntry.unused622_2);
+    if (historyEntry.RecoveryTimeStartOffset)
+        data << uint32(*historyEntry.RecoveryTimeStartOffset);
+    if (historyEntry.CategoryRecoveryTimeStartOffset)
+        data << uint32(*historyEntry.CategoryRecoveryTimeStartOffset);
     data.FlushBits();
 
     return data;
@@ -929,6 +929,13 @@ WorldPacket const* WorldPackets::Spells::SpellDelayed::Write()
     _worldPacket << uint32(ActualDelay);
 
     return &_worldPacket;
+}
+
+void WorldPackets::Spells::UpdateAuraVisual::Read()
+{
+    _worldPacket >> SpellID;
+    _worldPacket >> SpellXSpellVisualID;
+    _worldPacket >> TargetGUID;
 }
 
 WorldPacket const* WorldPackets::Spells::DispelFailed::Write()

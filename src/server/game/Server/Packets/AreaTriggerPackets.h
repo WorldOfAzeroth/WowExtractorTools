@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2008-2018 TrinityCore <https://www.trinitycore.org/>
+ * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,11 +15,12 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef AreaTriggerPackets_h__
-#define AreaTriggerPackets_h__
+#ifndef TRINITYCORE_AREA_TRIGGER_PACKETS_H
+#define TRINITYCORE_AREA_TRIGGER_PACKETS_H
 
 #include "Packet.h"
 #include "AreaTriggerTemplate.h"
+#include "CombatLogPacketsCommon.h"
 #include "ObjectGuid.h"
 #include "Optional.h"
 
@@ -98,9 +99,22 @@ namespace WorldPackets
             ObjectGuid AreaTriggerGUID;
             uint32 SpellVisualID = 0;
         };
+
+        class UpdateAreaTriggerVisual final : public ClientPacket
+        {
+        public:
+            explicit UpdateAreaTriggerVisual(WorldPacket&& packet) : ClientPacket(CMSG_UPDATE_AREA_TRIGGER_VISUAL, std::move(packet)) { }
+
+            void Read() override;
+
+            int32 SpellID = 0;
+            int32 SpellXSpellVisualID = 0;
+            ObjectGuid TargetGUID;
+        };
     }
+
 }
 
 ByteBuffer& operator<<(ByteBuffer& data, AreaTriggerOrbitInfo const& areaTriggerCircularMovement);
 
-#endif // AreaTriggerPackets_h__
+#endif // TRINITYCORE_AREA_TRIGGER_PACKETS_H

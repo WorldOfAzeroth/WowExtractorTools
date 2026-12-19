@@ -574,12 +574,12 @@ class TC_GAME_API Map : public GridRefManager<NGridType>
             return GetGuidSequenceGenerator(high).GetNextAfterMaxUsed();
         }
 
-        void AddUpdateObject(BaseEntity* obj)
+        void AddUpdateObject(Object* obj)
         {
             _updateObjects.insert(obj);
         }
 
-        void RemoveUpdateObject(BaseEntity* obj)
+        void RemoveUpdateObject(Object* obj)
         {
             _updateObjects.erase(obj);
         }
@@ -827,7 +827,7 @@ class TC_GAME_API Map : public GridRefManager<NGridType>
         std::unordered_map<ObjectGuid, Corpse*> _corpsesByPlayer;
         std::unordered_set<Corpse*> _corpseBones;
 
-        std::unordered_set<BaseEntity*> _updateObjects;
+        std::unordered_set<Object*> _updateObjects;
 
         MPSCQueue<FarSpellCallback> _farSpellCallbacks;
 

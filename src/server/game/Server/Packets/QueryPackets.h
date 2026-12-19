@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2008-2018 TrinityCore <https://www.trinitycore.org/>
+ * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef QueryPackets_h__
-#define QueryPackets_h__
+#ifndef TRINITYCORE_QUERY_PACKETS_H
+#define TRINITYCORE_QUERY_PACKETS_H
 
 #include "Packet.h"
 #include "AuthenticationPackets.h"
@@ -48,13 +48,6 @@ namespace WorldPackets
 
         struct CreatureStats
         {
-            CreatureStats()
-            {
-                Flags.fill(0);
-                ProxyCreatureID.fill(0);
-                CreatureDisplayID.fill(0);
-            }
-
             std::string Title;
             std::string TitleAlt;
             std::string CursorName;
@@ -69,17 +62,17 @@ namespace WorldPackets
             int32 HealthScalingExpansion = 0;
             uint32 RequiredExpansion = 0;
             uint32 VignetteID = 0;
-            std::array<uint32, 2> Flags;
-            std::array<uint32, 2> ProxyCreatureID;
-            std::array<uint32, 4> CreatureDisplayID;
-            std::array<std::string, 4> Name;
-            std::array<std::string, 4> NameAlt;
+            std::array<uint32, 2> Flags = { };
+            std::array<uint32, 2> ProxyCreatureID = { };
+            std::array<uint32, 4> CreatureDisplayID = { };
+            std::array<std::string, 4> Name = { };
+            std::array<std::string, 4> NameAlt = { };
         };
 
         class QueryCreatureResponse final : public ServerPacket
         {
         public:
-            QueryCreatureResponse() : ServerPacket(SMSG_QUERY_CREATURE_RESPONSE, 76) { }
+            explicit QueryCreatureResponse() : ServerPacket(SMSG_QUERY_CREATURE_RESPONSE, 76) { }
 
             WorldPacket const* Write() override;
 
@@ -208,7 +201,7 @@ namespace WorldPackets
             std::string UnkString;
             uint32 Type = 0;
             uint32 DisplayID = 0;
-            uint32 Data[MAX_GAMEOBJECT_DATA];
+            std::array<uint32, MAX_GAMEOBJECT_DATA> Data = { };
             float Size = 0.0f;
             std::vector<int32> QuestItems;
             uint32 RequiredLevel = 0;
@@ -300,7 +293,7 @@ namespace WorldPackets
             void Read() override;
 
             int32 MissingQuestCount = 0;
-            std::array<int32, 125> MissingQuestPOIs;
+            std::array<int32, 100> MissingQuestPOIs;
         };
 
         class QuestPOIQueryResponse final : public ServerPacket
@@ -420,4 +413,4 @@ ByteBuffer& operator<<(ByteBuffer& data, WorldPackets::Query::PlayerGuidLookupHi
 ByteBuffer& operator<<(ByteBuffer& data, WorldPackets::Query::PlayerGuidLookupData const& lookupData);
 ByteBuffer& operator<<(ByteBuffer& data, QuestPOIData const& questPOIData);
 
-#endif // QueryPackets_h__
+#endif // TRINITYCORE_QUERY_PACKETS_H

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2008-2018 TrinityCore <https://www.trinitycore.org/>
+ * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -22,7 +22,6 @@
 #include "ObjectGuid.h"
 #include "Optional.h"
 #include "PacketUtilities.h"
-#include "WowTime.h"
 
 namespace WorldPackets
 {
@@ -31,7 +30,7 @@ namespace WorldPackets
         struct EarnedAchievement
         {
             uint32 Id = 0;
-            WowTime Date;
+            time_t Date = time_t(0);
             ObjectGuid Owner;
             uint32 VirtualRealmAddress = 0;
             uint32 NativeRealmAddress = 0;
@@ -43,7 +42,7 @@ namespace WorldPackets
             uint64 Quantity = 0;
             ObjectGuid Player;
             uint32 Flags = 0;
-            WowTime Date;
+            time_t Date;
             Duration<Seconds> TimeFromStart;
             Duration<Seconds> TimeFromCreate;
         };
@@ -96,7 +95,7 @@ namespace WorldPackets
             uint64 Quantity = 0;
             ObjectGuid PlayerGUID;
             uint32 Flags = 0;
-            WowTime CurrentTime;
+            time_t CurrentTime;
             Duration<Seconds> ElapsedTime;
             Timestamp<> CreationTime;
         };
@@ -166,7 +165,7 @@ namespace WorldPackets
             int32 CriteriaID = 0;
             Timestamp<> DateCreated;
             Timestamp<> DateStarted;
-            WowTime DateUpdated;
+            time_t DateUpdated = 0;
             uint64 Quantity = 0;
             ObjectGuid PlayerGUID;
             int32 Flags = 0;

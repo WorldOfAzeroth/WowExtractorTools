@@ -27,14 +27,14 @@
 #include "Player.h"
 #include "StringConvert.h"
 #include "UpdateData.h"
+#include "WorldPacket.h"
 #include <sstream>
 
 Corpse::Corpse(CorpseType type) : WorldObject(type != CORPSE_BONES), m_type(type)
 {
-    m_objectType |= TYPEMASK_CORPSE;
     m_objectTypeId = TYPEID_CORPSE;
 
-    m_updateFlag = UPDATEFLAG_STATIONARY_POSITION;
+    m_updateFlag.Stationary = true;
 
     m_valuesCount = CORPSE_END;
     _dynamicValuesCount = CORPSE_DYNAMIC_END;
@@ -50,7 +50,7 @@ void Corpse::AddToWorld()
 {
     ///- Register the corpse for guid lookup
     if (!IsInWorld())
-        GetMap()->GetObjectsStore().Insert<Corpse>(GetGUID(), this);
+        GetMap()->GetObjectsStore().Insert<Corpse>(this);
 
     Object::AddToWorld();
 }
@@ -59,14 +59,14 @@ void Corpse::RemoveFromWorld()
 {
     ///- Remove the corpse from the accessor
     if (IsInWorld())
-        GetMap()->GetObjectsStore().Remove<Corpse>(GetGUID());
+        GetMap()->GetObjectsStore().Remove<Corpse>(this);
 
     WorldObject::RemoveFromWorld();
 }
 
 bool Corpse::Create(ObjectGuid::LowType guidlow, Map* map)
 {
-    Object::_Create(ObjectGuid::Create<HighGuid::Corpse>(map->GetId(), 0, guidlow));
+    _Create(ObjectGuid::Create<HighGuid::Corpse>(map->GetId(), 0, guidlow));
     return true;
 }
 
@@ -83,12 +83,10 @@ bool Corpse::Create(ObjectGuid::LowType guidlow, Player* owner)
         return false;
     }
 
-    Object::_Create(ObjectGuid::Create<HighGuid::Corpse>(owner->GetMapId(), 0, guidlow));
+    _Create(ObjectGuid::Create<HighGuid::Corpse>(owner->GetMapId(), 0, guidlow));
 
     SetObjectScale(1.0f);
     SetOwnerGUID(owner->GetGUID());
-
-    _cellCoord = Trinity::ComputeCellCoord(GetPositionX(), GetPositionY());
 
     PhasingHandler::InheritPhaseShift(this, owner);
 
@@ -109,6 +107,10 @@ void Corpse::SaveToDB()
     CharacterDatabaseTransaction trans = CharacterDatabase.BeginTransaction();
     DeleteFromDB(trans);
 
+    std::ostringstream items;
+    for (uint32 itemSlot = 0; itemSlot < m_corpseData->Items.size(); ++itemSlot)
+        items << GetItem(itemSlot) << ' ';
+
     uint16 index = 0;
     CharacterDatabasePreparedStatement* stmt = CharacterDatabase.GetPreparedStatement(CHAR_INS_CORPSE);
     stmt->setUInt64(index++, GetOwnerGUID().GetCounter());                            // guid
@@ -117,12 +119,17 @@ void Corpse::SaveToDB()
     stmt->setFloat (index++, GetPositionZ());                                         // posZ
     stmt->setFloat (index++, GetOrientation());                                       // orientation
     stmt->setUInt16(index++, GetMapId());                                             // mapId
-    stmt->setUInt32(index++, GetUInt32Value(CORPSE_FIELD_DISPLAY_ID));                // displayId
-    stmt->setString(index++, _ConcatFields(CORPSE_FIELD_ITEM, EQUIPMENT_SLOT_END));   // itemCache
-    stmt->setUInt32(index++, GetUInt32Value(CORPSE_FIELD_BYTES_1));                   // bytes1
-    stmt->setUInt32(index++, GetUInt32Value(CORPSE_FIELD_BYTES_2));                   // bytes2
-    stmt->setUInt8 (index++, GetUInt32Value(CORPSE_FIELD_FLAGS));                     // flags
-    stmt->setUInt8 (index++, GetUInt32Value(CORPSE_FIELD_DYNAMIC_FLAGS));             // dynFlags
+    stmt->setUInt32(index++, GetDisplayId());                                         // displayId
+    stmt->setString(index++, std::move(items).str());                                 // itemCache
+    stmt->setUInt8 (index++, GetRace());                                              // race
+    stmt->setUInt8 (index++, GetClass());                                             // class
+    stmt->setUInt8 (index++, GetSex());                                               // gender
+    stmt->setUInt8 (index++, GetFaceId());
+    stmt->setUInt8 (index++, GetHairColorId());
+    stmt->setUInt8 (index++, GetHairStyleId());
+    stmt->setUInt8 (index++, GetFacialStyle());
+    stmt->setUInt8 (index++, GetCorpseFlags());                                       // flags
+    stmt->setUInt8 (index++, GetCorpseDynamicFlags());                                // dynFlags
     stmt->setUInt32(index++, uint32(m_time));                                         // time
     stmt->setUInt8 (index++, GetType());                                              // corpseType
     stmt->setUInt32(index++, GetInstanceId());                                        // instanceId
@@ -171,20 +178,27 @@ bool Corpse::LoadCorpseFromDB(ObjectGuid::LowType guid, Field* fields)
     float posZ   = fields[2].GetFloat();
     float o      = fields[3].GetFloat();
     uint32 mapId = fields[4].GetUInt16();
-    uint32 bytes1 = fields[7].GetUInt32();
-    uint32 bytes2 = fields[8].GetUInt32();
 
-    Object::_Create(ObjectGuid::Create<HighGuid::Corpse>(mapId, 0, guid));
+    _Create(ObjectGuid::Create<HighGuid::Corpse>(mapId, 0, guid));
 
     SetObjectScale(1.0f);
     SetDisplayId(fields[5].GetUInt32());
-    _LoadIntoDataField(fields[6].GetString(), CORPSE_FIELD_ITEM, EQUIPMENT_SLOT_END);
-    SetUInt32Value(CORPSE_FIELD_BYTES_1, bytes1);
-    SetUInt32Value(CORPSE_FIELD_BYTES_2, bytes2);
-    SetUInt32Value(CORPSE_FIELD_FLAGS, fields[9].GetUInt8());
-    SetUInt32Value(CORPSE_FIELD_DYNAMIC_FLAGS, fields[10].GetUInt8());
-    SetGuidValue(CORPSE_FIELD_OWNER, ObjectGuid::Create<HighGuid::Player>(fields[14].GetUInt64()));
-    SetUInt32Value(CORPSE_FIELD_FACTIONTEMPLATE, sChrRacesStore.AssertEntry((bytes1 >> 8) & 0xFF)->FactionID);
+    std::vector<std::string_view> items = Trinity::Tokenize(fields[6].GetStringView(), ' ', false);
+    if (items.size() == m_corpseData->Items.size())
+        for (size_t index = 0; index < m_corpseData->Items.size(); ++index)
+            SetItem(index, Trinity::StringTo<uint32>(items[index]).value_or(0));
+
+    SetRace(fields[7].GetUInt8());
+    SetClass(fields[8].GetUInt8());
+    SetSex(fields[9].GetUInt8());
+    SetFaceId(fields[10].GetUInt8());
+    SetHairColorId(fields[12].GetUInt8());
+    SetHairStyleId(fields[11].GetUInt8());
+    SetFacialStyle(fields[13].GetUInt8());
+    ReplaceAllCorpseFlags(CorpseFlags(fields[14].GetUInt8()));
+    ReplaceAllCorpseDynamicFlags(CorpseDynFlags(fields[15].GetUInt8()));
+    SetOwnerGUID(ObjectGuid::Create<HighGuid::Player>(fields[15].GetUInt64()));
+    SetFactionTemplate(sChrRacesStore.AssertEntry(m_corpseData->RaceID)->FactionID);
 
     m_time = time_t(fields[12].GetUInt32());
 
@@ -202,7 +216,6 @@ bool Corpse::LoadCorpseFromDB(ObjectGuid::LowType guid, Field* fields)
         return false;
     }
 
-    _cellCoord = Trinity::ComputeCellCoord(GetPositionX(), GetPositionY());
     return true;
 }
 

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2008-2018 TrinityCore <https://www.trinitycore.org/>
+ * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TicketPackets_h__
-#define TicketPackets_h__
+#ifndef TRINITYCORE_TICKET_PACKETS_H
+#define TRINITYCORE_TICKET_PACKETS_H
 
 #include "Packet.h"
 #include "LFGPacketsCommon.h"
@@ -66,10 +66,10 @@ namespace WorldPackets
             struct GMTicketCase
             {
                 int32 CaseID = 0;
-                int32 CaseOpened = 0;
+                Timestamp<> CaseOpened;
                 int32 CaseStatus = 0;
-                int16 CfgRealmID = 0;
-                int64 CharacterID = 0;
+                uint16 CfgRealmID = 0;
+                uint64 CharacterID = 0;
                 int32 WaitTimeOverrideMinutes = 0;
                 std::string Url;
                 std::string WaitTimeOverrideMessage;
@@ -85,7 +85,7 @@ namespace WorldPackets
         class GMTicketAcknowledgeSurvey final : public ClientPacket
         {
         public:
-            GMTicketAcknowledgeSurvey(WorldPacket&& packet) : ClientPacket(CMSG_GM_TICKET_ACKNOWLEDGE_SURVEY, std::move(packet)) { }
+           explicit GMTicketAcknowledgeSurvey(WorldPacket&& packet) : ClientPacket(CMSG_GM_TICKET_ACKNOWLEDGE_SURVEY, std::move(packet)) { }
 
             void Read() override;
 
@@ -95,7 +95,7 @@ namespace WorldPackets
         class SupportTicketSubmitBug final : public ClientPacket
         {
         public:
-            SupportTicketSubmitBug(WorldPacket&& packet) : ClientPacket(CMSG_SUPPORT_TICKET_SUBMIT_BUG, std::move(packet)) { }
+            explicit SupportTicketSubmitBug(WorldPacket&& packet) : ClientPacket(CMSG_SUPPORT_TICKET_SUBMIT_BUG, std::move(packet)) { }
 
             void Read() override;
 
@@ -106,19 +106,20 @@ namespace WorldPackets
         class SupportTicketSubmitSuggestion final : public ClientPacket
         {
         public:
-            SupportTicketSubmitSuggestion(WorldPacket&& packet) : ClientPacket(CMSG_SUPPORT_TICKET_SUBMIT_SUGGESTION, std::move(packet)) { }
+            explicit SupportTicketSubmitSuggestion(WorldPacket&& packet) : ClientPacket(CMSG_SUPPORT_TICKET_SUBMIT_SUGGESTION, std::move(packet)) { }
 
             void Read() override;
 
             SupportTicketHeader Header;
             std::string Note;
         };
+
         struct SupportTicketChatLine
         {
-            explicit SupportTicketChatLine(ByteBuffer& data);
-            SupportTicketChatLine(uint32 timestamp, std::string const& text);
+            SupportTicketChatLine() { }
+            SupportTicketChatLine(time_t timestamp, std::string_view text);
 
-            uint32 Timestamp = 0;
+            WorldPackets::Timestamp<> Timestamp;
             std::string Text;
         };
 
@@ -176,7 +177,7 @@ namespace WorldPackets
         class SupportTicketSubmitComplaint final : public ClientPacket
         {
         public:
-            SupportTicketSubmitComplaint(WorldPacket&& packet) : ClientPacket(CMSG_SUPPORT_TICKET_SUBMIT_COMPLAINT, std::move(packet)) { }
+           explicit SupportTicketSubmitComplaint(WorldPacket&& packet) : ClientPacket(CMSG_SUPPORT_TICKET_SUBMIT_COMPLAINT, std::move(packet)) { }
 
             void Read() override;
 
@@ -211,7 +212,7 @@ namespace WorldPackets
                 std::string MessageLog;
             };
 
-            Complaint(WorldPacket&& packet) : ClientPacket(CMSG_COMPLAINT, std::move(packet)) { }
+           explicit Complaint(WorldPacket&& packet) : ClientPacket(CMSG_COMPLAINT, std::move(packet)) { }
 
             void Read() override;
 
@@ -226,7 +227,7 @@ namespace WorldPackets
         class ComplaintResult final : public ServerPacket
         {
         public:
-            ComplaintResult() : ServerPacket(SMSG_COMPLAINT_RESULT, 9) { }
+           explicit ComplaintResult() : ServerPacket(SMSG_COMPLAINT_RESULT, 9) { }
 
             WorldPacket const* Write() override;
 
@@ -237,7 +238,7 @@ namespace WorldPackets
         class BugReport final : public ClientPacket
         {
         public:
-            BugReport(WorldPacket&& packet) : ClientPacket(CMSG_BUG_REPORT, std::move(packet)) { }
+           explicit BugReport(WorldPacket&& packet) : ClientPacket(CMSG_BUG_REPORT, std::move(packet)) { }
 
             void Read() override;
 
@@ -248,4 +249,4 @@ namespace WorldPackets
     }
 }
 
-#endif // TicketPackets_h__
+#endif // TRINITYCORE_TICKET_PACKETS_H

@@ -47,7 +47,7 @@ void WorldSession::HandleArtifactAddPower(WorldPackets::Artifact::ArtifactAddPow
     if (artifactAddPower.PowerChoices.empty())
         return;
 
-    ItemDynamicFieldArtifactPowers const* artifactPower = artifact->GetArtifactPower(artifactAddPower.PowerChoices[0].ArtifactPowerID);
+    ItemDynamicFieldArtifactPower const* artifactPower = artifact->GetArtifactPower(artifactAddPower.PowerChoices[0].ArtifactPowerID);
     if (!artifactPower)
         return;
 
@@ -82,7 +82,7 @@ void WorldSession::HandleArtifactAddPower(WorldPackets::Artifact::ArtifactAddPow
                 if (!artifactPowerLink)
                     continue;
 
-                ItemDynamicFieldArtifactPowers const* artifactPowerLinkLearned = artifact->GetArtifactPower(artifactPowerLinkId);
+                ItemDynamicFieldArtifactPower const* artifactPowerLinkLearned = artifact->GetArtifactPower(artifactPowerLinkId);
                 if (!artifactPowerLinkLearned)
                     continue;
 
@@ -108,7 +108,7 @@ void WorldSession::HandleArtifactAddPower(WorldPackets::Artifact::ArtifactAddPow
     {
         _player->ApplyArtifactPowerRank(artifact, artifactPowerRank, true);
 
-        for (ItemDynamicFieldArtifactPowers const& power : artifact->GetArtifactPowers())
+        for (ItemDynamicFieldArtifactPower const& power : artifact->GetArtifactPowers())
         {
             ArtifactPowerEntry const* scaledArtifactPowerEntry = sArtifactPowerStore.AssertEntry(power.ArtifactPowerId);
             if (!(scaledArtifactPowerEntry->Flags & ARTIFACT_POWER_FLAG_SCALES_WITH_NUM_POWERS))
@@ -219,7 +219,7 @@ void WorldSession::HandleConfirmArtifactRespec(WorldPackets::Artifact::ConfirmAr
         if (GtArtifactLevelXPEntry const* cost = sArtifactLevelXPGameTable.GetRow(i))
             newAmount += uint64(artifact->GetModifier(ITEM_MODIFIER_ARTIFACT_TIER) == 1 ? cost->XP2 : cost->XP);
 
-    for (ItemDynamicFieldArtifactPowers const& artifactPower : artifact->GetArtifactPowers())
+    for (ItemDynamicFieldArtifactPower const& artifactPower : artifact->GetArtifactPowers())
     {
         uint8 oldPurchasedRank = artifactPower.PurchasedRank;
         if (!oldPurchasedRank)
@@ -231,7 +231,7 @@ void WorldSession::HandleConfirmArtifactRespec(WorldPackets::Artifact::ConfirmAr
                 _player->ApplyArtifactPowerRank(artifact, artifactPowerRank, false);
     }
 
-    for (ItemDynamicFieldArtifactPowers const& power : artifact->GetArtifactPowers())
+    for (ItemDynamicFieldArtifactPower const& power : artifact->GetArtifactPowers())
     {
         ArtifactPowerEntry const* scaledArtifactPowerEntry = sArtifactPowerStore.AssertEntry(power.ArtifactPowerId);
         if (!(scaledArtifactPowerEntry->Flags & ARTIFACT_POWER_FLAG_SCALES_WITH_NUM_POWERS))

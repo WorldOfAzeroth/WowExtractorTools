@@ -93,7 +93,11 @@ class TC_GAME_API AreaTrigger final : public WorldObject, public GridObject<Area
         void Update(uint32 diff) override;
         void Remove();
         bool IsRemoved() const { return _isRemoved; }
-        uint32 GetSpellId() const { return GetUInt32Value(AREATRIGGER_SPELLID); }
+        uint32 GetSpellId() const { return GetUInt32Value(AREATRIGGER_SPELL_ID); }
+        uint32 GetSpellForVisuals() const { return GetUInt32Value(AREATRIGGER_SPELL_FOR_VISUALS); }
+        void SetSpellForVisuals(uint32 spellId) { SetUInt32Value(AREATRIGGER_SPELL_FOR_VISUALS, spellId); }
+        uint32 GetSpellXSpellVisualId() const { return GetUInt32Value(AREATRIGGER_SPELL_X_SPELL_VISUAL_ID); }
+        void SetSpellXSpellVisualId(uint32 spellVisualId) { SetUInt32Value(AREATRIGGER_SPELL_X_SPELL_VISUAL_ID, spellVisualId); }
         AuraEffect const* GetAuraEffect() const { return _aurEff; }
         uint32 GetTimeSinceCreated() const;
 
@@ -241,7 +245,6 @@ class TC_GAME_API AreaTrigger final : public WorldObject, public GridObject<Area
         Position _targetRollPitchYaw;
         std::vector<Position> _polygonVertices;
         std::unique_ptr<::Movement::Spline<float>> _spline;
-        EnumFlag<AreaTriggerFieldFlags> _flags;
 
         bool _reachedDestination;
         int32 _lastSplineIndex;

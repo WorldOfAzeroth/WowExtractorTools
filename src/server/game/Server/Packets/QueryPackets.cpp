@@ -121,7 +121,7 @@ bool WorldPackets::Query::PlayerGuidLookupData::Initialize(ObjectGuid const& gui
         BnetAccountID = player->GetSession()->GetBattlenetAccountGUID();
         Name          = player->GetName();
         Race          = player->GetRace();
-        Sex           = player->GetByteValue(PLAYER_BYTES_3, PLAYER_BYTES_3_OFFSET_GENDER);
+        Sex           = player->GetNativeSex();
         ClassID       = player->GetClass();
         Level         = player->GetLevel();
 
@@ -326,7 +326,7 @@ WorldPacket const* WorldPackets::Query::CorpseTransportQuery::Write()
 
 WorldPacket const* WorldPackets::Query::QueryTimeResponse::Write()
 {
-    _worldPacket << int32(CurrentTime);
+    _worldPacket << CurrentTime;
 
     return &_worldPacket;
 }
@@ -342,9 +342,9 @@ void WorldPackets::Query::QuestPOIQuery::Read()
 ByteBuffer& operator<<(ByteBuffer& data, QuestPOIData const& questPOIData)
 {
     data << int32(questPOIData.QuestID);
-    data << int32(questPOIData.Blobs.size());
+    data << int32(questPOIData.QuestPOIBlobDataStats.size());
 
-    for (QuestPOIBlobData const& questPOIBlobData : questPOIData.Blobs)
+    for (QuestPOIBlobData const& questPOIBlobData : questPOIData.QuestPOIBlobDataStats)
     {
         data << int32(questPOIBlobData.BlobIndex);
         data << int32(questPOIBlobData.ObjectiveIndex);
@@ -352,15 +352,14 @@ ByteBuffer& operator<<(ByteBuffer& data, QuestPOIData const& questPOIData)
         data << int32(questPOIBlobData.QuestObjectID);
         data << int32(questPOIBlobData.MapID);
         data << int32(questPOIBlobData.WorldMapAreaID);
-        data << int32(questPOIBlobData.Floor);
         data << int32(questPOIBlobData.Priority);
         data << int32(questPOIBlobData.Flags);
         data << int32(questPOIBlobData.WorldEffectID);
         data << int32(questPOIBlobData.PlayerConditionID);
         data << int32(questPOIBlobData.SpawnTrackingID);
-        data << int32(questPOIBlobData.Points.size());
+        data << int32(questPOIBlobData.QuestPOIBlobPointStats.size());
 
-        for (QuestPOIBlobPoint const& questPOIBlobPoint : questPOIBlobData.Points)
+        for (QuestPOIBlobPoint const& questPOIBlobPoint : questPOIBlobData.QuestPOIBlobPointStats)
         {
             data << int32(questPOIBlobPoint.X);
             data << int32(questPOIBlobPoint.Y);

@@ -1,5 +1,5 @@
 /*
- * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
+ * Copyright (C) 2008-2018 TrinityCore <https://www.trinitycore.org/>
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -18,7 +18,6 @@
 #include "CascHandles.h"
 #include "IoContext.h"
 #include "Resolver.h"
-#include "Socket.h"
 #include <CascLib.h>
 #include <boost/asio/streambuf.hpp>
 #include <boost/asio/read.hpp>
@@ -72,7 +71,7 @@ namespace
         if (!endpoint)
             return {};
 
-        boost::asio::ssl::stream<Trinity::Net::IoContextTcpSocket> socket(ioContext, sslContext);
+        boost::asio::ssl::stream<boost::asio::ip::tcp::socket> socket(ioContext, sslContext);
         socket.set_verify_mode(boost::asio::ssl::verify_none, error);
         if (error)
             return {};

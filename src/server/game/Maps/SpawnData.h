@@ -122,8 +122,6 @@ struct SpawnMetadata
     uint32 mapId = MAPID_INVALID;
     bool dbData = true;
     SpawnGroupTemplateData const* spawnGroupData = nullptr;
-    SpawnTrackingTemplateData const* spawnTrackingData = nullptr;
-    std::vector<uint32> spawnTrackingQuestObjectives;
     std::array<SpawnTrackingStateData, size_t(SpawnTrackingState::Max)> spawnTrackingStates;
 
     protected:

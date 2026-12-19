@@ -25,7 +25,6 @@
 #include "Player.h"
 #include "StringConvert.h"
 #include "World.h"
-#include <boost/algorithm/string/find.hpp>
 #include <fstream>
 #include <sstream>
 
@@ -99,6 +98,7 @@ DumpTable const DumpTables[] =
     { "character_cuf_profiles",           DTT_CHAR_TABLE },
     { "character_currency",               DTT_CURRENCY   },
     { "character_declinedname",           DTT_CHAR_TABLE },
+    { "character_favorite_auctions",      DTT_CHAR_TABLE },
     { "character_fishingsteps",           DTT_CHAR_TABLE },
     { "character_garrison",               DTT_CHAR_TABLE },
     { "character_garrison_blueprints",    DTT_CHAR_TABLE },
@@ -121,13 +121,13 @@ DumpTable const DumpTables[] =
     { "character_queststatus_seasonal",   DTT_CHAR_TABLE },
     { "character_queststatus_weekly",     DTT_CHAR_TABLE },
     { "character_reputation",             DTT_CHAR_TABLE },
+    { "character_select_screen_equipment_cache", DTT_CHAR_TABLE },
     { "character_skills",                 DTT_CHAR_TABLE },
     { "character_spell",                  DTT_CHAR_TABLE },
     { "character_spell_charges",          DTT_CHAR_TABLE },
     { "character_spell_cooldown",         DTT_CHAR_TABLE },
     { "character_talent",                 DTT_CHAR_TABLE },
     { "character_transmog_outfits",       DTT_CHAR_TRANSMOG },
-    /// @todo: character_void_storage
     { "mail",                             DTT_MAIL       },
     { "mail_items",                       DTT_MAIL_ITEM  }, // must be after mail
     { "pet_aura",                         DTT_PET_TABLE  }, // must be after character_pet
@@ -140,6 +140,10 @@ DumpTable const DumpTables[] =
     { "character_gifts",                  DTT_ITEM_GIFT  }, // must be after item_instance
     { "item_instance_artifact",           DTT_ITEM_TABLE }, // must be after item_instance
     { "item_instance_artifact_powers",    DTT_ITEM_TABLE }, // must be after item_instance
+    { "item_instance_azerite",            DTT_ITEM_TABLE }, // must be after item_instance
+    { "item_instance_azerite_empowered",  DTT_ITEM_TABLE }, // must be after item_instance
+    { "item_instance_azerite_milestone_power", DTT_ITEM_TABLE }, // must be after item_instance
+    { "item_instance_azerite_unlocked_essence", DTT_ITEM_TABLE }, // must be after item_instance
     { "item_instance_gems",               DTT_ITEM_TABLE }, // must be after item_instance
     { "item_instance_modifiers",          DTT_ITEM_TABLE }, // must be after item_instance
     { "item_instance_transmog",           DTT_ITEM_TABLE }, // must be after item_instance
@@ -298,7 +302,7 @@ void PlayerDump::InitializeTables()
 
             TableField f;
             f.FieldName = columnName;
-            f.IsBinaryField = !boost::ifind_first(typeName, "binary").empty() || !boost::ifind_first(typeName, "blob").empty();
+            f.IsBinaryField = StringContainsStringI(typeName, "binary"sv) || StringContainsStringI(typeName, "blob"sv);
 
             bool toUpperResult = Utf8ToUpperOnlyLatin(columnName);
             ASSERT(toUpperResult);
@@ -635,7 +639,7 @@ inline void AppendTableDump(StringTransaction& trans, TableStruct const& tableSt
                 }
                 else
                 {
-                    std::vector<uint8> b(fields[i].GetBinary());
+                    std::span<uint8 const> b = fields[i].GetBinaryView();
 
                     if (!b.empty())
                         ss << "0x" << ByteArrayToHexStr(b);
@@ -789,6 +793,8 @@ bool PlayerDumpWriter::AppendTable(StringTransaction& trans, ObjectGuid::LowType
     return true;
 }
 
+PlayerDumpWriter::PlayerDumpWriter() = default;
+
 bool PlayerDumpWriter::GetDump(ObjectGuid::LowType guid, std::string& dump)
 {
     dump =  "IMPORTANT NOTE: THIS DUMPFILE IS MADE FOR USE WITH THE 'PDUMP' COMMAND ONLY - EITHER THROUGH INGAME CHAT OR ON CONSOLE!\n";
@@ -901,8 +907,8 @@ DumpReturn PlayerDumpReader::LoadDump(std::istream& input, uint32 account, std::
     std::map<ObjectGuid::LowType, ObjectGuid::LowType> items;
     ObjectGuid::LowType itemLowGuidOffset = sObjectMgr->GetGenerator<HighGuid::Item>().GetNextAfterMaxUsed();
 
-    std::map<uint32, uint32> mails;
-    uint32 mailLowGuidOffset = sObjectMgr->_mailId;
+    std::map<uint64, uint64> mails;
+    uint64 mailLowGuidOffset = sObjectMgr->_mailId;
 
     std::map<uint32, uint32> petIds;
     uint32 petLowGuidOffset = sObjectMgr->_hiPetNumber;

@@ -1235,7 +1235,7 @@ class spell_putricide_mutation_init : public SpellScript
         SpellCastResult result = CheckRequirementInternal(extension);
         if (result != SPELL_CAST_OK)
         {
-            Spell::SendCastResult(GetExplTargetUnit()->ToPlayer(), GetSpellInfo(), GetSpell()->m_SpellVisual, GetSpell()->m_castId, result, extension);
+            Spell::SendCastResult(GetExplTargetUnit()->ToPlayer(), GetSpellInfo(), GetSpell()->m_spellXSpellVisualID, GetSpell()->m_castId, result, extension);
             return result;
         }
 
@@ -1301,7 +1301,7 @@ class spell_putricide_mutated_transformation : public SpellScript
         if (putricide->AI()->GetData(DATA_ABOMINATION))
         {
             if (Player* player = caster->ToPlayer())
-                Spell::SendCastResult(player, GetSpellInfo(), GetSpell()->m_SpellVisual, GetSpell()->m_castId, SPELL_FAILED_CUSTOM_ERROR, SPELL_CUSTOM_ERROR_TOO_MANY_ABOMINATIONS);
+                Spell::SendCastResult(player, GetSpellInfo(), GetSpell()->m_spellXSpellVisualID, GetSpell()->m_castId, SPELL_FAILED_CUSTOM_ERROR, SPELL_CUSTOM_ERROR_TOO_MANY_ABOMINATIONS);
             return;
         }
 

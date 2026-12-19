@@ -59,7 +59,6 @@ struct LiquidTypeEntry
 struct MapEntry
 {
     uint32 Id = 0;
-    int32 WdtFileDataId = 0;
     int16 ParentMapID = 0;
     std::string Name;
     std::string Directory;
@@ -182,7 +181,7 @@ uint32 GenerateUniqueObjectId(uint32 clientId, uint16 clientDoodadId, bool isWmo
 {
     // WMO client ids must be preserved, they are used in DB2 files
     uint32 newId = isWmo ? clientId : UniqueObjectIdGenerator--;
-    std::scoped_lock lock(UniqueObjectIdsMutex);
+    std::lock_guard lock(UniqueObjectIdsMutex);
     return UniqueObjectIds.emplace(std::make_pair(clientId, clientDoodadId), newId).first->second;
 }
 
@@ -191,7 +190,7 @@ std::unordered_map<std::string, ExtractedModelData> ExtractedModels;
 
 std::pair<ExtractedModelData*, bool> BeginModelExtraction(std::string const& outputName)
 {
-    std::scoped_lock lock(ExtractedModelsMutex);
+    std::lock_guard lock(ExtractedModelsMutex);
     auto [itr, isNew] = ExtractedModels.try_emplace(outputName);
     return { &itr->second, isNew };
 }
@@ -329,8 +328,8 @@ void ParsMapFiles()
         steps[mapEntry.ChildDepth].push_back(&mapEntry);
 
         // preload WDTs
-        std::string description = Trinity::StringFormat("WDT for map {} - {} (FileDataID {})", mapEntry.Id, mapEntry.Name, mapEntry.WdtFileDataId);
-        auto itr = wdts.try_emplace(mapEntry.Id, mapEntry.WdtFileDataId, description, mapEntry.Directory, mapEntry.IsParent).first;
+        std::string fileName = Trinity::StringFormat("World\\Maps\\{}\\{}.wdt", mapEntry.Directory.c_str(), mapEntry.Directory.c_str());
+        auto itr = wdts.try_emplace(mapEntry.Id, fileName, mapEntry.Directory, mapEntry.IsParent).first;
         if (!itr->second.init(mapEntry.Id))
             wdts.erase(itr);
     }
@@ -426,7 +425,6 @@ void ReadMapTable()
 
         MapEntry& map = map_ids.emplace_back();
         map.Id = record.GetId();
-        map.WdtFileDataId = record.GetInt32("WdtFileDataID");
         map.ParentMapID = int16(record.GetUInt16("ParentMapID"));
         map.Name = record.GetString("MapName");
         map.Directory = record.GetString("Directory");
@@ -462,8 +460,6 @@ void ReadMapTable()
             parentMapId = parent.ParentMapID;
         }
     }
-
-    std::erase_if(map_ids, [](MapEntry const& map) { return !map.WdtFileDataId; });
 
     printf("Done! (" SZFMTD " maps loaded)\n", map_ids.size());
 }
@@ -736,7 +732,7 @@ int main(int argc, char ** argv)
     return 0;
 }
 
-#if TRINITY_COMPILER_IS_MICROSOFT
+#if TRINITY_PLATFORM == TRINITY_PLATFORM_WINDOWS
 #include "WheatyExceptionReport.h"
 // must be at end of file because of init_seg pragma
 INIT_CRASH_HANDLER();

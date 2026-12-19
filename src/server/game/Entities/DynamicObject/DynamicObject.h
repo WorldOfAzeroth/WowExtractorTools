@@ -33,7 +33,7 @@ enum DynamicObjectType
     DYNAMIC_OBJECT_FARSIGHT_FOCUS   = 0x2
 };
 
-class TC_GAME_API DynamicObject : public WorldObject, public GridObject<DynamicObject>, public MapObject
+class TC_GAME_API DynamicObject final : public WorldObject, public GridObject<DynamicObject>, public MapObject
 {
     public:
         DynamicObject(bool isWorldObject);
@@ -61,7 +61,7 @@ class TC_GAME_API DynamicObject : public WorldObject, public GridObject<DynamicO
         ObjectGuid GetCasterGUID() const { return GetGuidValue(DYNAMICOBJECT_CASTER); }
         ObjectGuid GetCreatorGUID() const override { return GetCasterGUID(); }
         ObjectGuid GetOwnerGUID() const override { return GetCasterGUID(); }
-    float GetRadius() const { return GetFloatValue(DYNAMICOBJECT_RADIUS); }
+        float GetRadius() const { return GetFloatValue(DYNAMICOBJECT_RADIUS); }
 
     protected:
         Aura* _aura;

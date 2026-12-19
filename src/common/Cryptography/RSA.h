@@ -21,7 +21,6 @@
 #include "Define.h"
 #include <openssl/evp.h>
 #include <array>
-#include <memory>
 #include <string>
 #include <vector>
 
@@ -32,44 +31,6 @@ namespace Crypto
 class TC_COMMON_API RsaSignature
 {
 public:
-    class TC_COMMON_API DigestGenerator
-    {
-    public:
-        struct EVP_MD_Deleter
-        {
-            void operator()(EVP_MD* md) const;
-        };
-
-        virtual ~DigestGenerator() = default;
-        virtual std::unique_ptr<EVP_MD, EVP_MD_Deleter> GetGenerator() const = 0;
-
-        virtual OSSL_LIB_CTX* GetLib() const = 0;
-        virtual std::unique_ptr<OSSL_PARAM[]> GetParams() const = 0;
-    };
-
-    class TC_COMMON_API SHA256 : public DigestGenerator
-    {
-    public:
-        std::unique_ptr<EVP_MD, EVP_MD_Deleter> GetGenerator() const override;
-
-        OSSL_LIB_CTX* GetLib() const override;
-        std::unique_ptr<OSSL_PARAM[]> GetParams() const override;
-    };
-
-    class TC_COMMON_API HMAC_SHA256 : public DigestGenerator
-    {
-    public:
-        explicit HMAC_SHA256(uint8 const* key, size_t keyLength) : _key(key), _keyLength(keyLength) { }
-
-        std::unique_ptr<EVP_MD, EVP_MD_Deleter> GetGenerator() const override;
-
-        OSSL_LIB_CTX* GetLib() const override;
-        std::unique_ptr<OSSL_PARAM[]> GetParams() const override;
-
-    private:
-        uint8 const* _key;
-        size_t _keyLength;
-    };
 
     RsaSignature();
     RsaSignature(RsaSignature const& other);
@@ -83,13 +44,15 @@ public:
 
     bool LoadKeyFromString(std::string const& keyPem);
 
+    std::size_t GetOutputSize() const;
+
     template <std::size_t N>
-    bool Sign(std::array<uint8, N> const& message, DigestGenerator& generator, std::vector<uint8>& output)
+    bool Sign(std::array<uint8, N> const& message, std::vector<uint8>& output)
     {
-        return this->Sign(message.data(), message.size(), generator, output);
+        return this->Sign(message.data(), message.size(), output);
     }
 
-    bool Sign(uint8 const* message, std::size_t messageLength, DigestGenerator& generator, std::vector<uint8>& output);
+    bool Sign(uint8 const* message, std::size_t messageLength, std::vector<uint8>& output) const;
 
 private:
     EVP_MD_CTX* _ctx = nullptr;

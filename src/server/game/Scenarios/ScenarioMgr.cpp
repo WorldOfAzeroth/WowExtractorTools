@@ -16,13 +16,16 @@
  */
 
 #include "ScenarioMgr.h"
-#include "Containers.h"
-#include "DatabaseEnv.h"
 #include "DB2Stores.h"
+#include "DatabaseEnv.h"
 #include "InstanceScenario.h"
 #include "Log.h"
 #include "Map.h"
+#include "MapUtils.h"
 #include "ScenarioPackets.h"
+
+ScenarioMgr::ScenarioMgr() = default;
+ScenarioMgr::~ScenarioMgr() = default;
 
 ScenarioMgr* ScenarioMgr::Instance()
 {
@@ -30,7 +33,7 @@ ScenarioMgr* ScenarioMgr::Instance()
     return &instance;
 }
 
-InstanceScenario* ScenarioMgr::CreateInstanceScenario(InstanceMap* map, TeamId team) const
+InstanceScenario* ScenarioMgr::CreateInstanceScenarioForTeam(InstanceMap* map, TeamId team) const
 {
     auto dbDataItr = _scenarioDBData.find(std::make_pair(map->GetId(), map->GetDifficultyID()));
     // No scenario registered for this map and difficulty in the database
@@ -50,10 +53,15 @@ InstanceScenario* ScenarioMgr::CreateInstanceScenario(InstanceMap* map, TeamId t
             break;
     }
 
+    return CreateInstanceScenario(map, scenarioID);
+}
+
+InstanceScenario* ScenarioMgr::CreateInstanceScenario(InstanceMap* map, uint32 scenarioID) const
+{
     auto itr = _scenarioData.find(scenarioID);
     if (itr == _scenarioData.end())
     {
-        TC_LOG_ERROR("scenario", "Table `scenarios` contained data linking scenario (Id: {}) to map (Id: {}), difficulty (Id: {}) but no scenario data was found related to that scenario Id.", scenarioID, map->GetId(), map->GetDifficultyID());
+        TC_LOG_ERROR("scenario", "No scenario data was found related to scenario (Id: {}) for map (Id: {}), difficulty (Id: {}).", scenarioID, map->GetId(), map->GetDifficultyID());
         return nullptr;
     }
 
@@ -79,17 +87,17 @@ void ScenarioMgr::LoadDBData()
         Field* fields = result->Fetch();
 
         uint32 mapId = fields[0].GetUInt32();
-        uint8 difficulty = fields[1].GetUInt8();
+        Difficulty difficulty = Difficulty(fields[1].GetInt32());
 
         uint32 scenarioAllianceId = fields[2].GetUInt32();
-        if (scenarioAllianceId > 0 && _scenarioData.find(scenarioAllianceId) == _scenarioData.end())
+        if (scenarioAllianceId > 0 && !_scenarioData.contains(scenarioAllianceId))
         {
             TC_LOG_ERROR("sql.sql", "ScenarioMgr::LoadDBData: DB Table `scenarios`, column scenario_A contained an invalid scenario (Id: {})!", scenarioAllianceId);
             continue;
         }
 
         uint32 scenarioHordeId = fields[3].GetUInt32();
-        if (scenarioHordeId > 0 && _scenarioData.find(scenarioHordeId) == _scenarioData.end())
+        if (scenarioHordeId > 0 && !_scenarioData.contains(scenarioHordeId))
         {
             TC_LOG_ERROR("sql.sql", "ScenarioMgr::LoadDBData: DB Table `scenarios`, column scenario_H contained an invalid scenario (Id: {})!", scenarioHordeId);
             continue;
@@ -148,16 +156,16 @@ void ScenarioMgr::LoadScenarioPOI()
 
     uint32 count = 0;
 
-    //                                                      0            1        2       3              4       5       6      7               8                  9                          10
-    QueryResult result = WorldDatabase.Query("SELECT CriteriaTreeID, BlobIndex, Idx1, MapID, WorldMapAreaID, Floor, Priority, Flags, WorldEffectID, PlayerConditionID  FROM scenario_poi ORDER BY CriteriaTreeID, Idx1");
+    //                                                      0            1        2     3       4         5       6          7               8                        9
+    QueryResult result = WorldDatabase.Query("SELECT CriteriaTreeID, BlobIndex, Idx1, MapID, UiMapID, Priority, Flags, WorldEffectID, PlayerConditionID, NavigationPlayerConditionID FROM scenario_poi ORDER BY CriteriaTreeID, Idx1");
     if (!result)
     {
         TC_LOG_ERROR("server.loading", ">> Loaded 0 scenario POI definitions. DB table `scenario_poi` is empty.");
         return;
     }
 
-    //                                                                 0        1    2  3
-    QueryResult pointsResult = WorldDatabase.Query("SELECT CriteriaTreeID, Idx1, X, Y FROM scenario_poi_points ORDER BY CriteriaTreeID DESC, Idx1, Idx2");
+    //                                                       0        1    2  3  4
+    QueryResult pointsResult = WorldDatabase.Query("SELECT CriteriaTreeID, Idx1, X, Y, Z FROM scenario_poi_points ORDER BY CriteriaTreeID DESC, Idx1, Idx2");
 
     std::unordered_map<int32, std::map<int32, std::vector<ScenarioPOIPoint>>> allPoints;
 
@@ -173,8 +181,9 @@ void ScenarioMgr::LoadScenarioPOI()
             int32 Idx1 = fields[1].GetInt32();
             int32 X = fields[2].GetInt32();
             int32 Y = fields[3].GetInt32();
+            int32 Z = fields[4].GetInt32();
 
-            allPoints[CriteriaTreeID][Idx1].emplace_back(X, Y);
+            allPoints[CriteriaTreeID][Idx1].emplace_back(X, Y, Z);
         } while (pointsResult->NextRow());
     }
 
@@ -186,13 +195,12 @@ void ScenarioMgr::LoadScenarioPOI()
         int32 blobIndex = fields[1].GetInt32();
         int32 idx1 = fields[2].GetInt32();
         int32 mapID = fields[3].GetInt32();
-        int32 worldMapAreaId = fields[4].GetInt32();
-        int32 floor = fields[5].GetInt32();
-        int32 priority = fields[6].GetInt32();
-        int32 flags = fields[7].GetInt32();
-        int32 worldEffectID = fields[8].GetInt32();
-        int32 playerConditionID = fields[9].GetInt32();
-
+        int32 uiMapID = fields[4].GetInt32();
+        int32 priority = fields[5].GetInt32();
+        int32 flags = fields[6].GetInt32();
+        int32 worldEffectID = fields[7].GetInt32();
+        int32 playerConditionID = fields[8].GetInt32();
+        int32 navigationPlayerConditionID = fields[9].GetInt32();
 
         if (!sCriteriaMgr->GetCriteriaTree(criteriaTreeID))
             TC_LOG_ERROR("sql.sql", "`scenario_poi` CriteriaTreeID ({}) Idx1 ({}) does not correspond to a valid criteria tree", criteriaTreeID, idx1);
@@ -201,7 +209,7 @@ void ScenarioMgr::LoadScenarioPOI()
         {
             if (std::vector<ScenarioPOIPoint>* points = Trinity::Containers::MapGetValuePtr(*blobs, idx1))
             {
-                _scenarioPOIStore[criteriaTreeID].emplace_back(blobIndex, mapID, worldMapAreaId, floor, priority, flags, worldEffectID, playerConditionID, std::move(*points));
+                _scenarioPOIStore[criteriaTreeID].emplace_back(blobIndex, mapID, uiMapID, priority, flags, worldEffectID, playerConditionID, navigationPlayerConditionID, std::move(*points));
                 ++count;
                 continue;
             }

@@ -19,6 +19,7 @@
 #include "BattlegroundMgr.h"
 #include "BattlegroundPackets.h"
 #include "BattlegroundScore.h"
+#include "BattlegroundScript.h"
 #include "ChatTextBuilder.h"
 #include "Creature.h"
 #include "CreatureTextMgr.h"
@@ -29,6 +30,7 @@
 #include "GameTime.h"
 #include "GridNotifiersImpl.h"
 #include "Group.h"
+#include "GroupMgr.h"
 #include "Guild.h"
 #include "GuildMgr.h"
 #include "KillRewarder.h"
@@ -60,27 +62,23 @@ Battleground::Battleground(BattlegroundTemplate const* battlegroundTemplate) : _
 {
     ASSERT(_battlegroundTemplate, "Nonexisting Battleground Template passed to battleground ctor!");
 
+    m_QueueID           = BATTLEGROUND_QUEUE_NONE;
     m_InstanceID        = 0;
     m_Status            = STATUS_NONE;
     m_ClientInstanceID  = 0;
     m_EndTime           = 0;
     m_InvitedAlliance   = 0;
     m_InvitedHorde      = 0;
-    m_ArenaType         = 0;
     _winnerTeamId       = PVP_TEAM_NEUTRAL;
     m_StartTime         = 0;
     m_ResetStatTimer    = 0;
     m_ValidStartPositionTimer = 0;
     m_Events            = 0;
     m_StartDelayTime    = 0;
-    m_IsRated           = false;
     m_InBGFreeSlotQueue = false;
     m_SetDeleteThis     = false;
 
     m_Map               = nullptr;
-
-    m_ArenaTeamIds[TEAM_ALLIANCE]   = 0;
-    m_ArenaTeamIds[TEAM_HORDE]      = 0;
 
     m_ArenaTeamMMR[TEAM_ALLIANCE]   = 0;
     m_ArenaTeamMMR[TEAM_HORDE]      = 0;
@@ -95,7 +93,6 @@ Battleground::Battleground(BattlegroundTemplate const* battlegroundTemplate) : _
     m_TeamScores[TEAM_HORDE]         = 0;
 
     m_PrematureCountDown = false;
-    m_PrematureCountDownTimer = 0;
 
     m_LastPlayerPositionBroadcast = 0;
 
@@ -114,17 +111,6 @@ Battleground::Battleground(Battleground const&) = default;
 
 Battleground::~Battleground()
 {
-    // remove objects and creatures
-    // (this is done automatically in mapmanager update, when the instance is reset after the reset time)
-    uint32 size = uint32(BgCreatures.size());
-    for (uint32 i = 0; i < size; ++i)
-        DelCreature(i);
-
-    size = uint32(BgObjects.size());
-    for (uint32 i = 0; i < size; ++i)
-        DelObject(i);
-
-    sBattlegroundMgr->RemoveBattleground(GetTypeID(), GetInstanceID());
     // unload map
     if (m_Map)
     {
@@ -135,6 +121,12 @@ Battleground::~Battleground()
         m_Map->SetBG(nullptr);
         m_Map = nullptr;
     }
+
+    // Clear Group::m_bgGroup, Group might later reference it in its own destructor
+    for (Group* bgRaid : m_BgRaids)
+        if (bgRaid)
+            bgRaid->SetBattlegroundGroup(nullptr);
+
     // remove from bg free slot queue
     RemoveFromBGFreeSlotQueue();
 
@@ -189,10 +181,7 @@ void Battleground::Update(uint32 diff)
             }
             else
             {
-                if (sBattlegroundMgr->GetPrematureFinishTime() && (GetPlayersCountByTeam(ALLIANCE) < GetMinPlayersPerTeam() || GetPlayersCountByTeam(HORDE) < GetMinPlayersPerTeam()))
-                    _ProcessProgress(diff);
-                else if (m_PrematureCountDown)
-                    m_PrematureCountDown = false;
+                _ProcessProgress(diff);
             }
             break;
         case STATUS_WAIT_LEAVE:
@@ -230,11 +219,10 @@ inline void Battleground::_CheckSafePositions(uint32 diff)
 
                 Position pos = player->GetPosition();
                 WorldSafeLocsEntry const* startPos = GetTeamStartPosition(Battleground::GetTeamIndexByTeamId(player->GetBGTeam()));
-                WorldLocation loc(startPos->MapID, startPos->GetPositionX(), startPos->GetPositionY(), startPos->GetPositionZ(), startPos->GetOrientation());
-                if (pos.GetExactDistSq(loc) > maxDist)
+                if (pos.GetExactDistSq(startPos->Loc) > maxDist)
                 {
                     TC_LOG_DEBUG("bg.battleground", "BATTLEGROUND: Sending {} back to start location (map: {}) (possible exploit)", player->GetName(), GetMapId());
-                    player->TeleportTo(loc);
+                    player->TeleportTo(startPos->Loc);
                 }
             }
         }
@@ -298,33 +286,42 @@ inline void Battleground::_ProcessProgress(uint32 diff)
     // ***           BATTLEGROUND BALLANCE SYSTEM            ***
     // *********************************************************
     // if less then minimum players are in on one side, then start premature finish timer
-    if (!m_PrematureCountDown)
+    bool broadcastStatusUpdate = false;
+    if (!sBattlegroundMgr->isTesting() && sBattlegroundMgr->GetPrematureFinishTime() && (GetPlayersCountByTeam(ALLIANCE) < GetMinPlayersPerTeam() || GetPlayersCountByTeam(HORDE) < GetMinPlayersPerTeam()))
     {
-        m_PrematureCountDown = true;
-        m_PrematureCountDownTimer = sBattlegroundMgr->GetPrematureFinishTime();
+        if (!m_PrematureCountDown)
+        {
+            m_PrematureCountDown = true;
+            SetRemainingTime(sBattlegroundMgr->GetPrematureFinishTime());
+            broadcastStatusUpdate = true;
+        }
+        else if ((m_EndTime -= int32(diff)) < 0)
+        {
+            // time's up!
+            EndBattleground(GetPrematureWinner());
+            m_PrematureCountDown = false;
+        }
     }
-    else if (m_PrematureCountDownTimer < diff)
+    else if (m_PrematureCountDown)
     {
-        // time's up!
-        EndBattleground(GetPrematureWinner());
         m_PrematureCountDown = false;
+        SetRemainingTime(0);
+        broadcastStatusUpdate = true;
     }
-    else if (!sBattlegroundMgr->isTesting())
+
+    if (broadcastStatusUpdate)
     {
-        uint32 newtime = m_PrematureCountDownTimer - diff;
-        // announce every minute
-        if (newtime > (MINUTE * IN_MILLISECONDS))
+        for (auto const& [guid, playerData] : m_Players)
         {
-            if (newtime / (MINUTE * IN_MILLISECONDS) != m_PrematureCountDownTimer / (MINUTE * IN_MILLISECONDS))
-                PSendMessageToAll(LANG_BATTLEGROUND_PREMATURE_FINISH_WARNING, CHAT_MSG_SYSTEM, nullptr, (uint32)(m_PrematureCountDownTimer / (MINUTE * IN_MILLISECONDS)));
+            if (Player* player = _GetPlayer(guid, false, "_ProcessProgress"))
+            {
+                WorldPackets::Battleground::BattlefieldStatusActive battlefieldStatus;
+                BattlegroundMgr::BuildBattlegroundStatusActive(&battlefieldStatus, this, player,
+                    player->GetBattlegroundQueueIndex(playerData.queueTypeId),
+                    player->GetBattlegroundQueueJoinTime(playerData.queueTypeId), playerData.queueTypeId);
+                player->SendDirectMessage(battlefieldStatus.Write());
+            }
         }
-        else
-        {
-            //announce every 15 seconds
-            if (newtime / (15 * IN_MILLISECONDS) != m_PrematureCountDownTimer / (15 * IN_MILLISECONDS))
-                PSendMessageToAll(LANG_BATTLEGROUND_PREMATURE_FINISH_WARNING_SECS, CHAT_MSG_SYSTEM, nullptr, (uint32)(m_PrematureCountDownTimer / IN_MILLISECONDS));
-        }
-        m_PrematureCountDownTimer = newtime;
     }
 }
 
@@ -334,9 +331,6 @@ inline void Battleground::_ProcessJoin(uint32 diff)
     // ***           BATTLEGROUND STARTING SYSTEM            ***
     // *********************************************************
     ModifyStartDelayTime(diff);
-
-    if (!isArena())
-        SetRemainingTime(300000);
 
     if (m_ResetStatTimer > 5000)
     {
@@ -357,19 +351,12 @@ inline void Battleground::_ProcessJoin(uint32 diff)
             return;
         }
 
-        // Setup here, only when at least one player has ported to the map
-        if (!SetupBattleground())
-        {
-            EndNow();
-            return;
-        }
-
         _preparationStartTime = GameTime::GetGameTime();
         for (Group* group : m_BgRaids)
             if (group)
                 group->StartCountdown(CountdownTimerType::Pvp, Seconds(StartDelayTimes[BG_STARTING_EVENT_FIRST] / 1000), _preparationStartTime);
 
-        StartingEventCloseDoors();
+        GetBgMap()->GetBattlegroundScript()->OnPrepareStage1();
         SetStartDelayTime(StartDelayTimes[BG_STARTING_EVENT_FIRST]);
         // First start warning - 2 or 1 minute
         if (StartMessageIds[BG_STARTING_EVENT_FIRST])
@@ -379,6 +366,7 @@ inline void Battleground::_ProcessJoin(uint32 diff)
     else if (GetStartDelayTime() <= StartDelayTimes[BG_STARTING_EVENT_SECOND] && !(m_Events & BG_STARTING_EVENT_2))
     {
         m_Events |= BG_STARTING_EVENT_2;
+        GetBgMap()->GetBattlegroundScript()->OnPrepareStage2();
         if (StartMessageIds[BG_STARTING_EVENT_SECOND])
             SendBroadcastText(StartMessageIds[BG_STARTING_EVENT_SECOND], CHAT_MSG_BG_SYSTEM_NEUTRAL);
     }
@@ -386,6 +374,7 @@ inline void Battleground::_ProcessJoin(uint32 diff)
     else if (GetStartDelayTime() <= StartDelayTimes[BG_STARTING_EVENT_THIRD] && !(m_Events & BG_STARTING_EVENT_3))
     {
         m_Events |= BG_STARTING_EVENT_3;
+        GetBgMap()->GetBattlegroundScript()->OnPrepareStage3();
         if (StartMessageIds[BG_STARTING_EVENT_THIRD])
             SendBroadcastText(StartMessageIds[BG_STARTING_EVENT_THIRD], CHAT_MSG_BG_SYSTEM_NEUTRAL);
     }
@@ -394,12 +383,14 @@ inline void Battleground::_ProcessJoin(uint32 diff)
     {
         m_Events |= BG_STARTING_EVENT_4;
 
-        StartingEventOpenDoors();
+        GetBgMap()->GetBattlegroundScript()->OnStart();
 
         if (StartMessageIds[BG_STARTING_EVENT_FOURTH])
             SendBroadcastText(StartMessageIds[BG_STARTING_EVENT_FOURTH], CHAT_MSG_BG_SYSTEM_NEUTRAL);
         SetStatus(STATUS_IN_PROGRESS);
         SetStartDelayTime(StartDelayTimes[BG_STARTING_EVENT_FOURTH]);
+
+        SendPacketToAll(WorldPackets::Battleground::PVPMatchSetState(WorldPackets::Battleground::PVPMatchState::Engaged).Write());
 
         for (auto const& [guid, _] : GetPlayers())
         {
@@ -458,9 +449,6 @@ inline void Battleground::_ProcessJoin(uint32 diff)
                 sWorld->SendWorldText(LANG_BG_STARTED_ANNOUNCE_WORLD, GetName(), GetMinLevel(), GetMaxLevel());
         }
     }
-
-    if (GetRemainingTime() > 0 && (m_EndTime -= diff) > 0)
-        SetRemainingTime(GetRemainingTime() - diff);
 }
 
 inline void Battleground::_ProcessLeave(uint32 diff)
@@ -567,12 +555,12 @@ void Battleground::SendBroadcastText(uint32 id, ChatMsg msgType, WorldObject con
 
 void Battleground::PlaySoundToAll(uint32 soundID)
 {
-    SendPacketToAll(WorldPackets::Misc::PlaySound(ObjectGuid::Empty, soundID).Write());
+    SendPacketToAll(WorldPackets::Misc::PlaySound(ObjectGuid::Empty, soundID, 0).Write());
 }
 
 void Battleground::PlaySoundToTeam(uint32 soundID, Team team)
 {
-    SendPacketToTeam(team, WorldPackets::Misc::PlaySound(ObjectGuid::Empty, soundID).Write());
+    SendPacketToTeam(team, WorldPackets::Misc::PlaySound(ObjectGuid::Empty, soundID, 0).Write());
 }
 
 void Battleground::CastSpellOnTeam(uint32 SpellID, Team team)
@@ -593,7 +581,7 @@ void Battleground::RewardHonorToTeam(uint32 Honor, Team team)
 {
     for (BattlegroundPlayerMap::const_iterator itr = m_Players.begin(); itr != m_Players.end(); ++itr)
         if (Player* player = _GetPlayerForTeam(team, itr, "RewardHonorToTeam"))
-            UpdatePlayerScore(player, SCORE_BONUS_HONOR, Honor);
+            UpdatePlayerScore(player, SCORE_BONUS_HONOR, Honor, true, HonorGainSource::TeamContribution);
 }
 
 void Battleground::RewardReputationToTeam(uint32 faction_id, uint32 Reputation, Team team)
@@ -620,7 +608,7 @@ void Battleground::RewardReputationToTeam(uint32 faction_id, uint32 Reputation, 
 
 void Battleground::UpdateWorldState(int32 worldStateId, int32 value, bool hidden /*= false*/)
 {
-    sWorldStateMgr->SetValue(worldStateId, value, hidden, GetBgMap());
+    WorldStateMgr::SetValue(worldStateId, value, hidden, GetBgMap());
 }
 
 void Battleground::EndBattleground(Team winner)
@@ -677,8 +665,11 @@ void Battleground::EndBattleground(Team winner)
     //we must set it this way, because end time is sent in packet!
     SetRemainingTime(TIME_AUTOCLOSE_BATTLEGROUND);
 
-    WorldPackets::Battleground::PVPLogData pvpLogData;
-    BuildPvPLogDataPacket(pvpLogData);
+    WorldPackets::Battleground::PVPMatchComplete pvpMatchComplete;
+    pvpMatchComplete.Winner = GetWinner();
+    pvpMatchComplete.Duration = std::chrono::duration_cast<Seconds>(Milliseconds(std::max<int32>(0, (GetElapsedTime() - BG_START_DELAY_2M))));
+    BuildPvPLogDataPacket(pvpMatchComplete.LogData.emplace());
+    pvpMatchComplete.Write();
 
     for (BattlegroundPlayerMap::iterator itr = m_Players.begin(); itr != m_Players.end(); ++itr)
     {
@@ -739,7 +730,11 @@ void Battleground::EndBattleground(Team winner)
                 if (BattlegroundMgr::IsRandomBattleground(bgPlayer->queueTypeId.BattlemasterListId)
                     || BattlegroundMgr::IsBGWeekend(BattlegroundTypeId(bgPlayer->queueTypeId.BattlemasterListId)))
                 {
-                    UpdatePlayerScore(player, SCORE_BONUS_HONOR, GetBonusHonorFromKill(winnerKills));
+                    HonorGainSource source = HonorGainSource::BGCompletion;
+                    if (!player->GetRandomWinner())
+                        source = BattlegroundMgr::IsRandomBattleground(bgPlayer->queueTypeId.BattlemasterListId) ? HonorGainSource::RandomBGCompletion : HonorGainSource::HolidayBGCompletion;
+
+                    UpdatePlayerScore(player, SCORE_BONUS_HONOR, GetBonusHonorFromKill(winnerKills), true, source);
                     if (!player->GetRandomWinner())
                     {
                         player->SetRandomWinner(true);
@@ -769,7 +764,7 @@ void Battleground::EndBattleground(Team winner)
             {
                 if (BattlegroundMgr::IsRandomBattleground(bgPlayer->queueTypeId.BattlemasterListId)
                     || BattlegroundMgr::IsBGWeekend(BattlegroundTypeId(bgPlayer->queueTypeId.BattlemasterListId)))
-                    UpdatePlayerScore(player, SCORE_BONUS_HONOR, GetBonusHonorFromKill(loserKills));
+                    UpdatePlayerScore(player, SCORE_BONUS_HONOR, GetBonusHonorFromKill(loserKills), true, HonorGainSource::BGCompletion);
             }
         }
 
@@ -778,9 +773,11 @@ void Battleground::EndBattleground(Team winner)
 
         BlockMovement(player);
 
-        player->SendDirectMessage(pvpLogData.Write());
+        player->SendDirectMessage(pvpMatchComplete.GetRawPacket());
 
         player->UpdateCriteria(CriteriaType::ParticipateInBattleground, player->GetMapId());
+
+        GetBgMap()->GetBattlegroundScript()->OnEnd(winner);
     }
 }
 
@@ -876,7 +873,7 @@ void Battleground::RemovePlayerAtLeave(ObjectGuid guid, bool Transport, bool Sen
             if (SendPacket && bgQueueTypeId)
             {
                 WorldPackets::Battleground::BattlefieldStatusNone battlefieldStatus;
-                sBattlegroundMgr->BuildBattlegroundStatusNone(&battlefieldStatus, player, player->GetBattlegroundQueueIndex(*bgQueueTypeId), player->GetBattlegroundQueueJoinTime(*bgQueueTypeId));
+                BattlegroundMgr::BuildBattlegroundStatusNone(&battlefieldStatus, player, player->GetBattlegroundQueueIndex(*bgQueueTypeId), player->GetBattlegroundQueueJoinTime(*bgQueueTypeId));
                 player->SendDirectMessage(battlefieldStatus.Write());
             }
 
@@ -962,16 +959,14 @@ void Battleground::StartBattleground()
     // and it doesn't matter if we call StartBattleground() more times, because m_Battlegrounds is a map and instance id never changes
     sBattlegroundMgr->AddBattleground(this);
 
-    if (m_IsRated)
-        TC_LOG_DEBUG("bg.arena", "Arena match type: {} for Team1Id: {} - Team2Id: {} started.", m_ArenaType, m_ArenaTeamIds[TEAM_ALLIANCE], m_ArenaTeamIds[TEAM_HORDE]);
+    if (isRated())
+        TC_LOG_DEBUG("bg.arena", "Arena match type: {} started.", GetArenaType());
 }
 
 void Battleground::TeleportPlayerToExploitLocation(Player* player)
 {
-    if (WorldSafeLocsEntry const* loc = GetExploitTeleportLocation(Team(player->GetBGTeam()))) {
-        WorldLocation wLoc(loc->MapID, loc->GetPositionX(), loc->GetPositionY(), loc->GetPositionZ(), loc->GetOrientation());
-        player->TeleportTo(wLoc);
-    }
+    if (WorldSafeLocsEntry const* loc = GetExploitTeleportLocation(Team(player->GetBGTeam())))
+        player->TeleportTo(loc->Loc);
 }
 
 void Battleground::AddPlayer(Player* player, BattlegroundQueueTypeId queueId)
@@ -1004,12 +999,40 @@ void Battleground::AddPlayer(Player* player, BattlegroundQueueTypeId queueId)
     playerJoined.Guid = player->GetGUID();
     SendPacketToTeam(team, playerJoined.Write(), player);
 
-    // BG Status packet
-    uint32 queueSlot = player->GetBattlegroundQueueIndex(queueId);
+    WorldPackets::Battleground::PVPMatchInitialize pvpMatchInitialize;
+    pvpMatchInitialize.MapID = GetMapId();
+    switch (GetStatus())
+    {
+        case STATUS_NONE:
+        case STATUS_WAIT_QUEUE:
+            pvpMatchInitialize.State = WorldPackets::Battleground::PVPMatchState::Inactive;
+            break;
+        case STATUS_WAIT_JOIN:
+            pvpMatchInitialize.State = WorldPackets::Battleground::PVPMatchState::StartUp;
+            break;
+        case STATUS_IN_PROGRESS:
+            pvpMatchInitialize.State = WorldPackets::Battleground::PVPMatchState::Engaged;
+            break;
+        case STATUS_WAIT_LEAVE:
+            pvpMatchInitialize.State = WorldPackets::Battleground::PVPMatchState::Complete;
+            break;
+        default:
+            break;
+    }
 
-    WorldPackets::Battleground::BattlefieldStatusActive battlefieldStatus;
-    sBattlegroundMgr->BuildBattlegroundStatusActive(&battlefieldStatus, this, player, queueSlot, player->GetBattlegroundQueueJoinTime(queueId), queueId);
-    player->SendDirectMessage(battlefieldStatus.Write());
+    if (GetElapsedTime() >= BG_START_DELAY_2M)
+    {
+        Milliseconds duration(GetElapsedTime() - BG_START_DELAY_2M);
+        pvpMatchInitialize.Duration = std::chrono::duration_cast<Seconds>(duration);
+        pvpMatchInitialize.StartTime = GameTime::GetSystemTime() - duration;
+    }
+
+    pvpMatchInitialize.ArenaFaction = player->GetBGTeam() == HORDE ? PVP_TEAM_HORDE : PVP_TEAM_ALLIANCE;
+    pvpMatchInitialize.BattlemasterListID = queueId.BattlemasterListId;
+    pvpMatchInitialize.Registered = false;
+    pvpMatchInitialize.AffectsRating = isRated();
+
+    player->SendDirectMessage(pvpMatchInitialize.Write());
 
     player->RemoveAurasByType(SPELL_AURA_MOUNTED);
 
@@ -1051,6 +1074,8 @@ void Battleground::AddPlayer(Player* player, BattlegroundQueueTypeId queueId)
     // setup BG group membership
     PlayerAddedToBGCheckIfBGIsRunning(player);
     AddOrSetPlayerToCorrectBgGroup(player, team);
+
+    GetBgMap()->GetBattlegroundScript()->OnPlayerJoined(player, isInBattleground);
 }
 
 // this method adds player to his team's bg group, or sets his correct group if player is already in bg group
@@ -1063,6 +1088,7 @@ void Battleground::AddOrSetPlayerToCorrectBgGroup(Player* player, Team team)
         group = new Group;
         SetBgRaid(team, group);
         group->Create(player);
+        sGroupMgr->AddGroup(group);
         Seconds countdownMaxForBGType = Seconds(StartDelayTimes[BG_STARTING_EVENT_FIRST]  / 1000);
         if (_preparationStartTime)
             group->StartCountdown(CountdownTimerType::Pvp, countdownMaxForBGType, _preparationStartTime);
@@ -1133,7 +1159,7 @@ void Battleground::EventPlayerLoggedOut(Player* player)
 // This method should be called only once ... it adds pointer to queue
 void Battleground::AddToBGFreeSlotQueue()
 {
-    if (!m_InBGFreeSlotQueue && isBattleground())
+    if (!m_InBGFreeSlotQueue && isBattleground() && !isRated())
     {
         sBattlegroundMgr->AddToBGFreeSlotQueue(this);
         m_InBGFreeSlotQueue = true;
@@ -1145,7 +1171,7 @@ void Battleground::RemoveFromBGFreeSlotQueue()
 {
     if (m_InBGFreeSlotQueue)
     {
-        sBattlegroundMgr->RemoveFromBGFreeSlotQueue(GetMapId(), m_InstanceID);
+        sBattlegroundMgr->RemoveFromBGFreeSlotQueue(this);
         m_InBGFreeSlotQueue = false;
     }
 }
@@ -1232,25 +1258,24 @@ bool Battleground::HasFreeSlots() const
     return GetPlayersSize() < GetMaxPlayers();
 }
 
-void Battleground::BuildPvPLogDataPacket(WorldPackets::Battleground::PVPLogData& pvpLogData) const
+void Battleground::BuildPvPLogDataPacket(WorldPackets::Battleground::PVPMatchStatistics& pvpLogData) const
 {
-    if (GetStatus() == STATUS_WAIT_LEAVE)
-        pvpLogData.Winner = GetWinner();
-
-    pvpLogData.Players.reserve(GetPlayerScoresSize());
+    pvpLogData.Statistics.reserve(GetPlayerScoresSize());
     for (auto const& score : PlayerScores)
     {
-
         if (Player* player = ObjectAccessor::GetPlayer(GetBgMap(), score.first))
         {
-            WorldPackets::Battleground::PVPLogData::PlayerData playerData;
+            WorldPackets::Battleground::PVPMatchStatistics::PVPMatchPlayerStatistics playerData;
             score.second->BuildPvPLogPlayerDataPacket(playerData);
 
             playerData.IsInWorld = true;
             playerData.PrimaryTalentTree = AsUnderlyingType(player->GetPrimarySpecialization());
+            playerData.Sex = player->GetGender();
             playerData.Race = player->GetRace();
-            playerData.Prestige = player->GetPrestigeLevel();
-            pvpLogData.Players.push_back(playerData);
+            playerData.Class = player->GetClass();
+            playerData.HonorLevel = player->GetHonorLevel();
+
+            pvpLogData.Statistics.push_back(playerData);
         }
     }
 
@@ -1263,14 +1288,14 @@ BattlegroundScore const* Battleground::GetBattlegroundScore(Player* player) cons
     return Trinity::Containers::MapGetValuePtr(PlayerScores, player->GetGUID());
 }
 
-bool Battleground::UpdatePlayerScore(Player* player, uint32 type, uint32 value, bool doAddHonor)
+bool Battleground::UpdatePlayerScore(Player* player, uint32 type, uint32 value, bool doAddHonor, Optional<HonorGainSource> source)
 {
     BattlegroundScoreMap::const_iterator itr = PlayerScores.find(player->GetGUID());
     if (itr == PlayerScores.end()) // player not found...
         return false;
 
     if (type == SCORE_BONUS_HONOR && doAddHonor && isBattleground())
-        player->RewardHonor(nullptr, 1, value); // RewardHonor calls UpdatePlayerScore with doAddHonor = false
+        player->RewardHonor(nullptr, 1, value, source.value_or(HonorGainSource::Kill)); // RewardHonor calls UpdatePlayerScore with doAddHonor = false
     else
         itr->second->UpdateScore(type, value);
 
@@ -1283,303 +1308,18 @@ void Battleground::UpdatePvpStat(Player* player, uint32 pvpStatId, uint32 value)
         score->UpdatePvpStat(pvpStatId, value);
 }
 
-bool Battleground::AddObject(uint32 type, uint32 entry, float x, float y, float z, float o, float rotation0, float rotation1, float rotation2, float rotation3, uint32 /*respawnTime*/, GOState goState)
-{
-    // If the assert is called, means that BgObjects must be resized!
-    ASSERT(type < BgObjects.size());
-
-    Map* map = FindBgMap();
-    if (!map)
-        return false;
-
-    QuaternionData rot(rotation0, rotation1, rotation2, rotation3);
-    // Temporally add safety check for bad spawns and send log (object rotations need to be rechecked in sniff)
-    if (!rotation0 && !rotation1 && !rotation2 && !rotation3)
-    {
-        TC_LOG_DEBUG("bg.battleground", "Battleground::AddObject: gameoobject [entry: {}, object type: {}] for BG (map: {}) has zeroed rotation fields, "
-            "orientation used temporally, but please fix the spawn", entry, type, GetMapId());
-
-        rot = QuaternionData::fromEulerAnglesZYX(o, 0.f, 0.f);
-    }
-
-    // Must be created this way, adding to godatamap would add it to the base map of the instance
-    // and when loading it (in go::LoadFromDB()), a new guid would be assigned to the object, and a new object would be created
-    // So we must create it specific for this instance
-    GameObject* go = GameObject::CreateGameObject(entry, GetBgMap(), Position(x, y, z, o), rot, 255, goState);
-    if (!go)
-    {
-        TC_LOG_ERROR("bg.battleground", "Battleground::AddObject: cannot create gameobject (entry: {}) for BG (map: {}, instance id: {})!",
-                entry, GetMapId(), m_InstanceID);
-        return false;
-    }
-
-/*
-    uint32 guid = go->GetGUIDLow();
-
-    // without this, UseButtonOrDoor caused the crash, since it tried to get go info from godata
-    // iirc that was changed, so adding to go data map is no longer required if that was the only function using godata from GameObject without checking if it existed
-    GameObjectData& data = sObjectMgr->NewGOData(guid);
-
-    data.id             = entry;
-    data.mapid          = GetMapId();
-    data.posX           = x;
-    data.posY           = y;
-    data.posZ           = z;
-    data.orientation    = o;
-    data.rotation0      = rotation0;
-    data.rotation1      = rotation1;
-    data.rotation2      = rotation2;
-    data.rotation3      = rotation3;
-    data.spawntimesecs  = respawnTime;
-    data.spawnMask      = 1;
-    data.animprogress   = 100;
-    data.go_state       = 1;
-*/
-    // Add to world, so it can be later looked up from HashMapHolder
-    if (!map->AddToMap(go))
-    {
-        delete go;
-        return false;
-    }
-    BgObjects[type] = go->GetGUID();
-    return true;
-}
-
-bool Battleground::AddObject(uint32 type, uint32 entry, Position const& pos, float rotation0, float rotation1, float rotation2, float rotation3, uint32 respawnTime /*= 0*/, GOState goState /*= GO_STATE_READY*/)
-{
-    return AddObject(type, entry, pos.GetPositionX(), pos.GetPositionY(), pos.GetPositionZ(), pos.GetOrientation(), rotation0, rotation1, rotation2, rotation3, respawnTime, goState);
-}
-
-// Some doors aren't despawned so we cannot handle their closing in gameobject::update()
-// It would be nice to correctly implement GO_ACTIVATED state and open/close doors in gameobject code
-void Battleground::DoorClose(uint32 type)
-{
-    if (GameObject* obj = GetBgMap()->GetGameObject(BgObjects[type]))
-    {
-        // If doors are open, close it
-        if (obj->getLootState() == GO_ACTIVATED && obj->GetGoState() != GO_STATE_READY)
-        {
-            obj->SetLootState(GO_READY);
-            obj->SetGoState(GO_STATE_READY);
-        }
-    }
-    else
-        TC_LOG_ERROR("bg.battleground", "Battleground::DoorClose: door gameobject (type: {}, {}) not found for BG (map: {}, instance id: {})!",
-            type, BgObjects[type].ToString(), GetMapId(), m_InstanceID);
-}
-
-void Battleground::DoorOpen(uint32 type)
-{
-    if (GameObject* obj = GetBgMap()->GetGameObject(BgObjects[type]))
-    {
-        obj->SetLootState(GO_ACTIVATED);
-        obj->SetGoState(GO_STATE_ACTIVE);
-    }
-    else
-        TC_LOG_ERROR("bg.battleground", "Battleground::DoorOpen: door gameobject (type: {}, {}) not found for BG (map: {}, instance id: {})!",
-            type, BgObjects[type].ToString(), GetMapId(), m_InstanceID);
-}
-
-GameObject* Battleground::GetBGObject(uint32 type, bool logError)
-{
-    GameObject* obj = GetBgMap()->GetGameObject(BgObjects[type]);
-    if (!obj)
-    {
-        if (logError)
-            TC_LOG_ERROR("bg.battleground", "Battleground::GetBGObject: gameobject (type: {}, {}) not found for BG (map: {}, instance id: {})!",
-                type, BgObjects[type].ToString(), GetMapId(), m_InstanceID);
-        else
-            TC_LOG_INFO("bg.battleground", "Battleground::GetBGObject: gameobject (type: {}, {}) not found for BG (map: {}, instance id: {})!",
-                type, BgObjects[type].ToString(), GetMapId(), m_InstanceID);
-    }
-    return obj;
-}
-
-Creature* Battleground::GetBGCreature(uint32 type, bool logError)
-{
-    Creature* creature = GetBgMap()->GetCreature(BgCreatures[type]);
-    if (!creature)
-    {
-        if (logError)
-            TC_LOG_ERROR("bg.battleground", "Battleground::GetBGCreature: creature (type: {}, {}) not found for BG (map: {}, instance id: {})!",
-                type, BgCreatures[type].ToString(), GetMapId(), m_InstanceID);
-        else
-            TC_LOG_INFO("bg.battleground", "Battleground::GetBGCreature: creature (type: {}, {}) not found for BG (map: {}, instance id: {})!",
-                type, BgCreatures[type].ToString(), GetMapId(), m_InstanceID);
-    }
-    return creature;
-}
-
 uint32 Battleground::GetMapId() const
 {
-    return _battlegroundTemplate->BattlemasterEntry->MapID[0];
+    return _battlegroundTemplate->MapIDs.front();
 }
 
 void Battleground::SetBgMap(BattlegroundMap* map)
 {
     m_Map = map;
     if (map)
-    {
-        //TODO fill stat data here.
-        _pvpStatIds = nullptr;        OnMapSet(map);
-    }
+        _pvpStatIds = sDB2Manager.GetPVPStatIDsForMap(map->GetId());
     else
         _pvpStatIds = nullptr;
-}
-
-void Battleground::SpawnBGObject(uint32 type, uint32 respawntime)
-{
-    if (Map* map = FindBgMap())
-        if (GameObject* obj = map->GetGameObject(BgObjects[type]))
-        {
-            if (respawntime)
-            {
-                obj->SetLootState(GO_JUST_DEACTIVATED);
-
-                if (GameObjectOverride const* goOverride = obj->GetGameObjectOverride())
-                    if (goOverride->Flags & GO_FLAG_NODESPAWN)
-                    {
-                        // This function should be called in GameObject::Update() but in case of
-                        // GO_FLAG_NODESPAWN flag the function is never called, so we call it here
-                        obj->SendGameObjectDespawn();
-                    }
-            }
-            else if (obj->getLootState() == GO_JUST_DEACTIVATED)
-            {
-                // Change state from GO_JUST_DEACTIVATED to GO_READY in case battleground is starting again
-                obj->SetLootState(GO_READY);
-            }
-            obj->SetRespawnTime(respawntime);
-            map->AddToMap(obj);
-        }
-}
-
-Creature* Battleground::AddCreature(uint32 entry, uint32 type, float x, float y, float z, float o, TeamId /*teamId = TEAM_NEUTRAL*/, uint32 respawntime /*= 0*/, Transport* transport)
-{
-    // If the assert is called, means that BgCreatures must be resized!
-    ASSERT(type < BgCreatures.size());
-
-    Map* map = FindBgMap();
-    if (!map)
-        return nullptr;
-
-    if (!sObjectMgr->GetCreatureTemplate(entry))
-    {
-        TC_LOG_ERROR("bg.battleground", "Battleground::AddCreature: creature template (entry: {}) does not exist for BG (map: {}, instance id: {})!",
-            entry, GetMapId(), m_InstanceID);
-        return nullptr;
-    }
-
-    if (transport)
-    {
-        if (Creature* creature = transport->SummonPassenger(entry, { x, y, z, o }, TEMPSUMMON_MANUAL_DESPAWN))
-        {
-            BgCreatures[type] = creature->GetGUID();
-            return creature;
-        }
-
-        return nullptr;
-    }
-
-    Position pos = { x, y, z, o };
-
-    Creature* creature = Creature::CreateCreature(entry, map, pos);
-    if (!creature)
-    {
-        TC_LOG_ERROR("bg.battleground", "Battleground::AddCreature: cannot create creature (entry: {}) for BG (map: {}, instance id: {})!",
-            entry, GetMapId(), m_InstanceID);
-        return nullptr;
-    }
-
-    creature->SetHomePosition(pos);
-
-    if (!map->AddToMap(creature))
-    {
-        delete creature;
-        return nullptr;
-    }
-
-    BgCreatures[type] = creature->GetGUID();
-
-    if (respawntime)
-        creature->SetRespawnDelay(respawntime);
-
-    return creature;
-}
-
-Creature* Battleground::AddCreature(uint32 entry, uint32 type, Position const& pos, TeamId teamId /*= TEAM_NEUTRAL*/, uint32 respawntime /*= 0*/, Transport* transport)
-{
-    return AddCreature(entry, type, pos.GetPositionX(), pos.GetPositionY(), pos.GetPositionZ(), pos.GetOrientation(), teamId, respawntime, transport);
-}
-
-bool Battleground::DelCreature(uint32 type)
-{
-    if (!BgCreatures[type])
-        return true;
-
-    if (Creature* creature = GetBgMap()->GetCreature(BgCreatures[type]))
-    {
-        creature->AddObjectToRemoveList();
-        BgCreatures[type].Clear();
-        return true;
-    }
-
-    TC_LOG_ERROR("bg.battleground", "Battleground::DelCreature: creature (type: {}, {}) not found for BG (map: {}, instance id: {})!",
-        type, BgCreatures[type].ToString(), GetMapId(), m_InstanceID);
-    BgCreatures[type].Clear();
-    return false;
-}
-
-bool Battleground::DelObject(uint32 type)
-{
-    if (!BgObjects[type])
-        return true;
-
-    if (GameObject* obj = GetBgMap()->GetGameObject(BgObjects[type]))
-    {
-        obj->SetRespawnTime(0);                                 // not save respawn time
-        obj->Delete();
-        BgObjects[type].Clear();
-        return true;
-    }
-    TC_LOG_ERROR("bg.battleground", "Battleground::DelObject: gameobject (type: {}, {}) not found for BG (map: {}, instance id: {})!",
-        type, BgObjects[type].ToString(), GetMapId(), m_InstanceID);
-    BgObjects[type].Clear();
-    return false;
-}
-
-bool Battleground::RemoveObjectFromWorld(uint32 type)
-{
-    if (!BgObjects[type])
-        return true;
-
-    if (GameObject* obj = GetBgMap()->GetGameObject(BgObjects[type]))
-    {
-        obj->RemoveFromWorld();
-        BgObjects[type].Clear();
-        return true;
-    }
-    TC_LOG_INFO("bg.battleground", "Battleground::RemoveObjectFromWorld: gameobject (type: {}, {}) not found for BG (map: {}, instance id: {})!",
-        type, BgObjects[type].ToString(), GetMapId(), m_InstanceID);
-    return false;
-}
-
-bool Battleground::AddSpiritGuide(uint32 type, float x, float y, float z, float o, TeamId teamId /*= TEAM_NEUTRAL*/)
-{
-    uint32 entry = (teamId == TEAM_ALLIANCE) ? BG_CREATURE_ENTRY_A_SPIRITGUIDE : BG_CREATURE_ENTRY_H_SPIRITGUIDE;
-
-    if (AddCreature(entry, type, x, y, z, o, teamId))
-        return true;
-
-    TC_LOG_ERROR("bg.battleground", "Battleground::AddSpiritGuide: cannot create spirit guide (type: {}, entry: {}) for BG (map: {}, instance id: {})!",
-        type, entry, GetMapId(), m_InstanceID);
-    EndNow();
-    return false;
-}
-
-bool Battleground::AddSpiritGuide(uint32 type, Position const& pos, TeamId teamId /*= TEAM_NEUTRAL*/)
-{
-    return AddSpiritGuide(type, pos.GetPositionX(), pos.GetPositionY(), pos.GetPositionZ(), pos.GetOrientation(), teamId);
 }
 
 void Battleground::SendMessageToAll(uint32 entry, ChatMsg msgType, Player const* source)
@@ -1592,21 +1332,6 @@ void Battleground::SendMessageToAll(uint32 entry, ChatMsg msgType, Player const*
     BroadcastWorker(localizer);
 }
 
-void Battleground::PSendMessageToAll(uint32 entry, ChatMsg msgType, Player const* source, ...)
-{
-    if (!entry)
-        return;
-
-    va_list ap;
-    va_start(ap, source);
-
-    Trinity::TrinityStringChatBuilder builder(nullptr, msgType, entry, source, &ap);
-    Trinity::LocalizedDo<Trinity::TrinityStringChatBuilder> localizer(builder);
-    BroadcastWorker(localizer);
-
-    va_end(ap);
-}
-
 void Battleground::AddPlayerPosition(WorldPackets::Battleground::BattlegroundPlayerPosition const& position)
 {
     _playerPositions.push_back(position);
@@ -1614,12 +1339,8 @@ void Battleground::AddPlayerPosition(WorldPackets::Battleground::BattlegroundPla
 
 void Battleground::RemovePlayerPosition(ObjectGuid guid)
 {
-    auto itr = std::remove_if(_playerPositions.begin(), _playerPositions.end(), [guid](WorldPackets::Battleground::BattlegroundPlayerPosition const& playerPosition)
-    {
-        return playerPosition.Guid == guid;
-    });
-
-    _playerPositions.erase(itr, _playerPositions.end());
+    auto itr = std::ranges::remove(_playerPositions, guid, &WorldPackets::Battleground::BattlegroundPlayerPosition::Guid);
+    _playerPositions.erase(itr.begin(), itr.end());
 }
 
 void Battleground::EndNow()
@@ -1646,6 +1367,7 @@ void Battleground::HandleKillPlayer(Player* victim, Player* killer)
 
         UpdatePlayerScore(killer, SCORE_HONORABLE_KILLS, 1);
         UpdatePlayerScore(killer, SCORE_KILLING_BLOWS, 1);
+        killer->UpdateCriteria(CriteriaType::KillPlayer, 1, 0, 0, victim);
 
         for (BattlegroundPlayerMap::const_iterator itr = m_Players.begin(); itr != m_Players.end(); ++itr)
         {
@@ -1654,7 +1376,10 @@ void Battleground::HandleKillPlayer(Player* victim, Player* killer)
                 continue;
 
             if (itr->second.Team == killerTeam && creditedPlayer->IsAtGroupRewardDistance(victim))
+            {
                 UpdatePlayerScore(creditedPlayer, SCORE_HONORABLE_KILLS, 1);
+                creditedPlayer->UpdateCriteria(CriteriaType::KillPlayer, 1, 0, 0, victim);
+            }
         }
     }
 
@@ -1664,6 +1389,15 @@ void Battleground::HandleKillPlayer(Player* victim, Player* killer)
         victim->SetUnitFlag(UNIT_FLAG_SKINNABLE);
         RewardXPAtKill(killer, victim);
     }
+
+    if (BattlegroundScript* script = GetBgMap()->GetBattlegroundScript())
+        script->OnPlayerKilled(victim, killer);
+}
+
+void Battleground::HandleKillUnit(Creature* victim, Unit* killer)
+{
+    if (BattlegroundScript* script = GetBgMap()->GetBattlegroundScript())
+        script->OnUnitKilled(victim, killer);
 }
 
 // Return the player's team based on battlegroundplayer info
@@ -1674,11 +1408,6 @@ Team Battleground::GetPlayerTeam(ObjectGuid guid) const
     if (itr != m_Players.end())
         return itr->second.Team;
     return TEAM_OTHER;
-}
-
-Team Battleground::GetOtherTeam(Team team) const
-{
-    return team ? ((team == ALLIANCE) ? HORDE : ALLIANCE) : TEAM_OTHER;
 }
 
 bool Battleground::IsPlayerInBattleground(ObjectGuid guid) const
@@ -1704,9 +1433,9 @@ void Battleground::PlayerAddedToBGCheckIfBGIsRunning(Player* player)
 
     BlockMovement(player);
 
-    WorldPackets::Battleground::PVPLogData pvpLogData;
-    BuildPvPLogDataPacket(pvpLogData);
-    player->SendDirectMessage(pvpLogData.Write());
+    WorldPackets::Battleground::PVPMatchStatisticsMessage pvpMatchStatistics;
+    BuildPvPLogDataPacket(pvpMatchStatistics.Data);
+    player->SendDirectMessage(pvpMatchStatistics.Write());
 }
 
 uint32 Battleground::GetAlivePlayersCountByTeam(Team team) const
@@ -1724,16 +1453,6 @@ uint32 Battleground::GetAlivePlayersCountByTeam(Team team) const
     return count;
 }
 
-int32 Battleground::GetObjectType(ObjectGuid guid)
-{
-    for (uint32 i = 0; i < BgObjects.size(); ++i)
-        if (BgObjects[i] == guid)
-            return i;
-    TC_LOG_ERROR("bg.battleground", "Battleground::GetObjectType: player used gameobject ({}) which is not in internal data for BG (map: {}, instance id: {}), cheating?",
-        guid.ToString(), GetMapId(), m_InstanceID);
-    return -1;
-}
-
 void Battleground::SetBgRaid(Team team, Group* bg_raid)
 {
     Group*& old_raid = team == ALLIANCE ? m_BgRaids[TEAM_ALLIANCE] : m_BgRaids[TEAM_HORDE];
@@ -1742,20 +1461,6 @@ void Battleground::SetBgRaid(Team team, Group* bg_raid)
     if (bg_raid)
         bg_raid->SetBattlegroundGroup(this);
     old_raid = bg_raid;
-}
-
-WorldSafeLocsEntry const* Battleground::GetClosestGraveyard(Player* player)
-{
-    return sObjectMgr->GetClosestGraveyard(*player, GetPlayerTeam(player->GetGUID()), player);
-}
-
-void Battleground::TriggerGameEvent(uint32 gameEventId, WorldObject* source /*= nullptr*/, WorldObject* target /*= nullptr*/)
-{
-    ProcessEvent(target, gameEventId, source);
-    GameEvents::TriggerForMap(gameEventId, GetBgMap(), source, target);
-    for (BattlegroundPlayerMap::const_iterator itr = GetPlayers().begin(); itr != GetPlayers().end(); ++itr)
-        if (Player* player = ObjectAccessor::FindPlayer(itr->first))
-            GameEvents::TriggerForPlayer(gameEventId, player);
 }
 
 void Battleground::SetBracket(PVPDifficultyEntry const* bracketEntry)
@@ -1779,12 +1484,6 @@ uint32 Battleground::GetTeamScore(TeamId teamId) const
 
     TC_LOG_ERROR("bg.battleground", "GetTeamScore with wrong Team {} for BG {}", teamId, GetTypeID());
     return 0;
-}
-
-void Battleground::HandleAreaTrigger(Player* player, uint32 trigger, bool /*entered*/)
-{
-    TC_LOG_DEBUG("bg.battleground", "Unhandled AreaTrigger {} in Battleground {}. Player coords (x: {}, y: {}, z: {})",
-                   trigger, player->GetMapId(), player->GetPositionX(), player->GetPositionY(), player->GetPositionZ());
 }
 
 char const* Battleground::GetName() const

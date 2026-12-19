@@ -15,6752 +15,15452 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef DB2Metadata_h__
-#define DB2Metadata_h__
+#ifndef TRINITYCORE_DB2_METADATA_H
+#define TRINITYCORE_DB2_METADATA_H
 
 #include "DB2Meta.h"
 
 struct AchievementMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[15] =
     {
-        static char const* types = "sssihhhhhbbbiii";
-        static uint8 const arraySizes[15] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(12, 15, 0x2C4BE18C, types, arraySizes, 7);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1260179,
+        .IndexField         = 12,
+        .ParentIndexField   = 7,
+        .FieldCount         = 15,
+        .FileFieldCount     = 15,
+        .LayoutHash         = 0x2C4BE18C,
+        .Fields             = Fields
+    };
+
 };
 
 struct Achievement_CategoryMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "shbi";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(3, 4, 0xED226BC9, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1324299,
+        .IndexField         = 3,
+        .ParentIndexField   = 2,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0xED226BC9,
+        .Fields             = Fields
+    };
+
 };
 
 struct AdventureJournalMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[22] =
     {
-        static char const* types = "sssssiihhhhhhbbbbbbbii";
-        static uint8 const arraySizes[22] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1 };
-        static DB2Meta instance(-1, 22, 0xB2FFA8DD, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  2, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  2, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1115949,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 22,
+        .FileFieldCount     = 22,
+        .LayoutHash         = 0xB2FFA8DD,
+        .Fields             = Fields
+    };
+
 };
 
 struct AdventureMapPOIMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[13] =
     {
-        static char const* types = "ssfibiiiiiiii";
-        static uint8 const arraySizes[13] = { 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 13, 0x0C288A82, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1267070,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 13,
+        .FileFieldCount     = 13,
+        .LayoutHash         = 0x0C288A82,
+        .Fields             = Fields
+    };
+
 };
 
 struct AlliedRaceMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[8] =
     {
-        static char const* types = "iiiiiiii";
-        static uint8 const arraySizes[8] = { 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(1, 8, 0xB13ABE04, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1710672,
+        .IndexField         = 1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 8,
+        .FileFieldCount     = 8,
+        .LayoutHash         = 0xB13ABE04,
+        .Fields             = Fields
+    };
+
 };
 
 struct AlliedRaceRacialAbilityMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "ssbii";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0x9EBF9B09, types, arraySizes, 4);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1720145,
+        .IndexField         = -1,
+        .ParentIndexField   = 4,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x9EBF9B09,
+        .Fields             = Fields
+    };
+
 };
 
 struct AnimKitMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "ihh";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x81D6D250, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1304323,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x81D6D250,
+        .Fields             = Fields
+    };
+
 };
 
 struct AnimKitBoneSetMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "sbbbb";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0xFE4B9B1F, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1375433,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0xFE4B9B1F,
+        .Fields             = Fields
+    };
+
 };
 
 struct AnimKitBoneSetAliasMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "bb";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xEA8B67BC, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1266937,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xEA8B67BC,
+        .Fields             = Fields
+    };
+
 };
 
 struct AnimKitConfigMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "i";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x8A70ED4C, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1300872,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x8A70ED4C,
+        .Fields             = Fields
+    };
+
 };
 
 struct AnimKitConfigBoneSetMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "hbh";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x3D9B3BA7, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1300873,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x3D9B3BA7,
+        .Fields             = Fields
+    };
+
 };
 
 struct AnimKitPriorityMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "b";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x5E93C107, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1266540,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x5E93C107,
+        .Fields             = Fields
+    };
+
 };
 
 struct AnimKitReplacementMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "hhhih";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(3, 5, 0x0735DB83, types, arraySizes, 4);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1559807,
+        .IndexField         = 3,
+        .ParentIndexField   = 4,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x0735DB83,
+        .Fields             = Fields
+    };
+
 };
 
 struct AnimKitSegmentMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[18] =
     {
-        static char const* types = "iiifihhhhhhbbbbbbi";
-        static uint8 const arraySizes[18] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 18, 0x08F09B89, types, arraySizes, 5);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1304324,
+        .IndexField         = -1,
+        .ParentIndexField   = 5,
+        .FieldCount         = 18,
+        .FileFieldCount     = 18,
+        .LayoutHash         = 0x08F09B89,
+        .Fields             = Fields
+    };
+
 };
 
 struct AnimReplacementMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "hhhih";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(3, 5, 0x2C8B0F35, types, arraySizes, 4);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1301100,
+        .IndexField         = 3,
+        .ParentIndexField   = 4,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x2C8B0F35,
+        .Fields             = Fields
+    };
+
 };
 
 struct AnimReplacementSetMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "b";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x3761247A, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1284817,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x3761247A,
+        .Fields             = Fields
+    };
+
 };
 
 struct AnimationDataMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "ihhb";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x03182786, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1375431,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x03182786,
+        .Fields             = Fields
+    };
+
 };
 
 struct AreaFarClipOverrideMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "iffii";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(4, 5, 0xEB5921CC, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1537162,
+        .IndexField         = 4,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0xEB5921CC,
+        .Fields             = Fields
+    };
+
 };
 
 struct AreaGroupMemberMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "hh";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x50AA43EE, types, arraySizes, 1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1093406,
+        .IndexField         = -1,
+        .ParentIndexField   = 1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x50AA43EE,
+        .Fields             = Fields
+    };
+
 };
 
 struct AreaPOIMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[16] =
     {
-        static char const* types = "ssifiihhhhbbiiii";
-        static uint8 const arraySizes[16] = { 1, 1, 1, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 16, 0xB161EE90, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1000630,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 16,
+        .FileFieldCount     = 16,
+        .LayoutHash         = 0xB161EE90,
+        .Fields             = Fields
+    };
+
 };
 
 struct AreaPOIStateMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "sbbih";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0x673BDA80, types, arraySizes, 4);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1000631,
+        .IndexField         = -1,
+        .ParentIndexField   = 4,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x673BDA80,
+        .Fields             = Fields
+    };
+
 };
 
 struct AreaTableMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[23] =
     {
-        static char const* types = "Ssifhhhhhhhhhhbbbbbbbbi";
-        static uint8 const arraySizes[23] = { 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 23, 0x0CA01129, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  4, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1353545,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 23,
+        .FileFieldCount     = 23,
+        .LayoutHash         = 0x0CA01129,
+        .Fields             = Fields
+    };
+
 };
 
 struct AreaTriggerMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[15] =
     {
-        static char const* types = "ffffffhhhhhbbbi";
-        static uint8 const arraySizes[15] = { 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(14, 15, 0x378573E8, types, arraySizes, 6);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1354401,
+        .IndexField         = 14,
+        .ParentIndexField   = 6,
+        .FieldCount         = 15,
+        .FileFieldCount     = 15,
+        .LayoutHash         = 0x378573E8,
+        .Fields             = Fields
+    };
+
 };
 
 struct AreaTriggerActionSetMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "h";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x5DA480BD, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1352378,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x5DA480BD,
+        .Fields             = Fields
+    };
+
 };
 
 struct AreaTriggerBoxMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "f";
-        static uint8 const arraySizes[1] = { 3 };
-        static DB2Meta instance(-1, 1, 0x602CFDA6, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1332554,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x602CFDA6,
+        .Fields             = Fields
+    };
+
 };
 
 struct AreaTriggerCylinderMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "fff";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x26D4052D, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1121943,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x26D4052D,
+        .Fields             = Fields
+    };
+
 };
 
 struct AreaTriggerSphereMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "f";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x9141AC7F, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1315630,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x9141AC7F,
+        .Fields             = Fields
+    };
+
 };
 
 struct ArmorLocationMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "fffff";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0xCCFBD16E, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1284818,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0xCCFBD16E,
+        .Fields             = Fields
+    };
+
 };
 
 struct ArtifactMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[10] =
     {
-        static char const* types = "siiihhbbii";
-        static uint8 const arraySizes[10] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 10, 0x76CF31A8, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1007934,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 10,
+        .FileFieldCount     = 10,
+        .LayoutHash         = 0x76CF31A8,
+        .Fields             = Fields
+    };
+
 };
 
 struct ArtifactAppearanceMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[15] =
     {
-        static char const* types = "siffihhbbbbiiii";
-        static uint8 const arraySizes[15] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(11, 15, 0xAEED7395, types, arraySizes, 5);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1116407,
+        .IndexField         = 11,
+        .ParentIndexField   = 5,
+        .FieldCount         = 15,
+        .FileFieldCount     = 15,
+        .LayoutHash         = 0xAEED7395,
+        .Fields             = Fields
+    };
+
 };
 
 struct ArtifactAppearanceSetMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[9] =
     {
-        static char const* types = "sshhbbbib";
-        static uint8 const arraySizes[9] = { 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(7, 9, 0x53DFED74, types, arraySizes, 8);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1116408,
+        .IndexField         = 7,
+        .ParentIndexField   = 8,
+        .FieldCount         = 9,
+        .FileFieldCount     = 9,
+        .LayoutHash         = 0x53DFED74,
+        .Fields             = Fields
+    };
+
 };
 
 struct ArtifactCategoryMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "hh";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x21328475, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1376210,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x21328475,
+        .Fields             = Fields
+    };
+
 };
 
 struct ArtifactPowerMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[7] =
     {
-        static char const* types = "fbbbbii";
-        static uint8 const arraySizes[7] = { 2, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(5, 7, 0x45240818, types, arraySizes, 1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned = true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1007937,
+        .IndexField         = 5,
+        .ParentIndexField   = 1,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0x45240818,
+        .Fields             = Fields
+    };
+
 };
 
 struct ArtifactPowerLinkMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "hh";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xE179618C, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1133731,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xE179618C,
+        .Fields             = Fields
+    };
+
 };
 
 struct ArtifactPowerPickerMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "i";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x2D6AF006, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1597467,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x2D6AF006,
+        .Fields             = Fields
+    };
+
 };
 
 struct ArtifactPowerRankMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "ifhbh";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0xA87EACC4, types, arraySizes, 4);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1261405,
+        .IndexField         = -1,
+        .ParentIndexField   = 4,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0xA87EACC4,
+        .Fields             = Fields
+    };
+
 };
 
 struct ArtifactQuestXPMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "i";
-        static uint8 const arraySizes[1] = { 10 };
-        static DB2Meta instance(-1, 1, 0x86397302, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize = 10, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1036203,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x86397302,
+        .Fields             = Fields
+    };
+
 };
 
 struct ArtifactTierMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "iiiii";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0x1A5A50B9, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1600114,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x1A5A50B9,
+        .Fields             = Fields
+    };
+
 };
 
 struct ArtifactUnlockMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "hbiib";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0x52839A77, types, arraySizes, 4);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1094540,
+        .IndexField         = -1,
+        .ParentIndexField   = 4,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x52839A77,
+        .Fields             = Fields
+    };
+
 };
 
 struct AuctionHouseMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "shbb";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x51CFEEFF, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1237439,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x51CFEEFF,
+        .Fields             = Fields
+    };
+
 };
 
 struct BankBagSlotPricesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "i";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0xEA0AC2AA, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1284819,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0xEA0AC2AA,
+        .Fields             = Fields
+    };
+
 };
 
 struct BannedAddonsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "SSb";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xF779B6E5, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1373459,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xF779B6E5,
+        .Fields             = Fields
+    };
+
 };
 
 struct BarberShopStyleMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[8] =
     {
-        static char const* types = "ssfbbbbi";
-        static uint8 const arraySizes[8] = { 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(7, 8, 0x670C71AE, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1237437,
+        .IndexField         = 7,
+        .ParentIndexField   = -1,
+        .FieldCount         = 8,
+        .FileFieldCount     = 8,
+        .LayoutHash         = 0x670C71AE,
+        .Fields             = Fields
+    };
+
 };
 
 struct BattlePetAbilityMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[7] =
     {
-        static char const* types = "ssihbbi";
-        static uint8 const arraySizes[7] = { 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 7, 0x0F29944D, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 841610,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0x0F29944D,
+        .Fields             = Fields
+    };
+
 };
 
 struct BattlePetAbilityEffectMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[7] =
     {
-        static char const* types = "hhhhhbi";
-        static uint8 const arraySizes[7] = { 1, 1, 1, 1, 6, 1, 1 };
-        static DB2Meta instance(6, 7, 0x5D30EBC5, types, arraySizes, 0);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  6, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 801575,
+        .IndexField         = 6,
+        .ParentIndexField   = 0,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0x5D30EBC5,
+        .Fields             = Fields
+    };
+
 };
 
 struct BattlePetAbilityStateMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "ibh";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x0E40A884, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 801576,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x0E40A884,
+        .Fields             = Fields
+    };
+
 };
 
 struct BattlePetAbilityTurnMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[6] =
     {
-        static char const* types = "hhbbbi";
-        static uint8 const arraySizes[6] = { 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(5, 6, 0xCB063F4F, types, arraySizes, 0);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 801577,
+        .IndexField         = 5,
+        .ParentIndexField   = 0,
+        .FieldCount         = 6,
+        .FileFieldCount     = 6,
+        .LayoutHash         = 0xCB063F4F,
+        .Fields             = Fields
+    };
+
 };
 
 struct BattlePetBreedQualityMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "fb";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xBDE74E1D, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 801578,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xBDE74E1D,
+        .Fields             = Fields
+    };
+
 };
 
 struct BattlePetBreedStateMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "hbb";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x68D5C999, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 801579,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x68D5C999,
+        .Fields             = Fields
+    };
+
 };
 
 struct BattlePetDisplayOverrideMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "iiib";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0xDE5129EA, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1802988,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0xDE5129EA,
+        .Fields             = Fields
+    };
+
 };
 
 struct BattlePetEffectPropertiesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "shb";
-        static uint8 const arraySizes[3] = { 6, 1, 6 };
-        static DB2Meta instance(-1, 3, 0x56070751, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  6, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  6, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 801580,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x56070751,
+        .Fields             = Fields
+    };
+
 };
 
 struct BattlePetNPCTeamMemberMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "s";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x4423F004, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 841648,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x4423F004,
+        .Fields             = Fields
+    };
+
 };
 
 struct BattlePetSpeciesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[11] =
     {
-        static char const* types = "ssiiihbbiii";
-        static uint8 const arraySizes[11] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(8, 11, 0x8A3D97A4, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 841622,
+        .IndexField         = 8,
+        .ParentIndexField   = -1,
+        .FieldCount         = 11,
+        .FileFieldCount     = 11,
+        .LayoutHash         = 0x8A3D97A4,
+        .Fields             = Fields
+    };
+
 };
 
 struct BattlePetSpeciesStateMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "ibh";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x8F958D5C, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 801581,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x8F958D5C,
+        .Fields             = Fields
+    };
+
 };
 
 struct BattlePetSpeciesXAbilityMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "hbbh";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x9EE27D6A, types, arraySizes, 3);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 801582,
+        .IndexField         = -1,
+        .ParentIndexField   = 3,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x9EE27D6A,
+        .Fields             = Fields
+    };
+
 };
 
 struct BattlePetStateMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "shh";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x1797AB4A, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 801583,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x1797AB4A,
+        .Fields             = Fields
+    };
+
 };
 
 struct BattlePetVisualMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[7] =
     {
-        static char const* types = "sihhhbb";
-        static uint8 const arraySizes[7] = { 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 7, 0x097E0F6C, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 801584,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0x097E0F6C,
+        .Fields             = Fields
+    };
+
 };
 
 struct BattlemasterListMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[17] =
     {
-        static char const* types = "ssssihhhbbbbbbbbb";
-        static uint8 const arraySizes[17] = { 1, 1, 1, 1, 1, 16, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 17, 0xD8AAA088, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize = 16, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1360265,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 17,
+        .FileFieldCount     = 17,
+        .LayoutHash         = 0xD8AAA088,
+        .Fields             = Fields
+    };
+
 };
 
 struct BeamEffectMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[10] =
     {
-        static char const* types = "iffihhhhhh";
-        static uint8 const arraySizes[10] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 10, 0x42C18603, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1525607,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 10,
+        .FileFieldCount     = 10,
+        .LayoutHash         = 0x42C18603,
+        .Fields             = Fields
+    };
+
 };
 
 struct BoneWindModifierModelMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "ii";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x577A0772, types, arraySizes, 0);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1467254,
+        .IndexField         = -1,
+        .ParentIndexField   = 0,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x577A0772,
+        .Fields             = Fields
+    };
+
 };
 
 struct BoneWindModifiersMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "ff";
-        static uint8 const arraySizes[2] = { 3, 1 };
-        static DB2Meta instance(-1, 2, 0xB4E7449E, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1416756,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xB4E7449E,
+        .Fields             = Fields
+    };
+
 };
 
 struct BountyMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "ihhib";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0xE76E716C, types, arraySizes, 4);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1367866,
+        .IndexField         = -1,
+        .ParentIndexField   = 4,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0xE76E716C,
+        .Fields             = Fields
+    };
+
 };
 
 struct BountySetMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "hi";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x96B908A5, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1367865,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x96B908A5,
+        .Fields             = Fields
+    };
+
 };
 
 struct BroadcastTextMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[9] =
     {
-        static char const* types = "sshhhbbii";
-        static uint8 const arraySizes[9] = { 1, 1, 3, 3, 1, 1, 1, 1, 2 };
-        static DB2Meta instance(-1, 9, 0x51BF0C33, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  3, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  3, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 841604,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 9,
+        .FileFieldCount     = 9,
+        .LayoutHash         = 0x51BF0C33,
+        .Fields             = Fields
+    };
+
 };
 
 struct CameraEffectMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "b";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0xF6AB4622, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1117695,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0xF6AB4622,
+        .Fields             = Fields
+    };
+
 };
 
 struct CameraEffectEntryMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[16] =
     {
-        static char const* types = "ffffffffhbbbbbbh";
-        static uint8 const arraySizes[16] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 16, 0xC5105557, types, arraySizes, 15);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1117696,
+        .IndexField         = -1,
+        .ParentIndexField   = 15,
+        .FieldCount         = 16,
+        .FileFieldCount     = 16,
+        .LayoutHash         = 0xC5105557,
+        .Fields             = Fields
+    };
+
 };
 
 struct CameraModeMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[11] =
     {
-        static char const* types = "fffffhbbbbb";
-        static uint8 const arraySizes[11] = { 3, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 11, 0xCDB6BC2F, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1343308,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 11,
+        .FileFieldCount     = 11,
+        .LayoutHash         = 0xCDB6BC2F,
+        .Fields             = Fields
+    };
+
 };
 
 struct CastableRaidBuffsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "ii";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x5BDD4028, types, arraySizes, 1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1283018,
+        .IndexField         = -1,
+        .ParentIndexField   = 1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x5BDD4028,
+        .Fields             = Fields
+    };
+
 };
 
 struct CelestialBodyMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[15] =
     {
-        static char const* types = "iiiiiifffffffhi";
-        static uint8 const arraySizes[15] = { 1, 1, 2, 1, 1, 2, 2, 2, 1, 2, 1, 3, 1, 1, 1 };
-        static DB2Meta instance(14, 15, 0xD09BE31C, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1592470,
+        .IndexField         = 14,
+        .ParentIndexField   = -1,
+        .FieldCount         = 15,
+        .FileFieldCount     = 15,
+        .LayoutHash         = 0xD09BE31C,
+        .Fields             = Fields
+    };
+
 };
 
 struct Cfg_CategoriesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "shbbb";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0x705B82C8, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1068162,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x705B82C8,
+        .Fields             = Fields
+    };
+
 };
 
 struct Cfg_ConfigsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "fhbb";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0xC618392F, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1080949,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0xC618392F,
+        .Fields             = Fields
+    };
+
 };
 
 struct Cfg_RegionsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "Siihb";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0x9F4272BF, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1082876,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x9F4272BF,
+        .Fields             = Fields
+    };
+
 };
 
 struct CharBaseInfoMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "bb";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x9E9939B8, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1343386,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x9E9939B8,
+        .Fields             = Fields
+    };
+
 };
 
 struct CharBaseSectionMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "bbb";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x4F08B5F3, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1375798,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x4F08B5F3,
+        .Fields             = Fields
+    };
+
 };
 
 struct CharComponentTextureLayoutsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "hh";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x0F515E34, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1360262,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x0F515E34,
+        .Fields             = Fields
+    };
+
 };
 
 struct CharComponentTextureSectionsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[7] =
     {
-        static char const* types = "ihhhhbb";
-        static uint8 const arraySizes[7] = { 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 7, 0xCE76000F, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1360263,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0xCE76000F,
+        .Fields             = Fields
+    };
+
 };
 
 struct CharHairGeosetsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[10] =
     {
-        static char const* types = "ibbbbbbbbi";
-        static uint8 const arraySizes[10] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 10, 0x33EB32D2, types, arraySizes, 1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1256914,
+        .IndexField         = -1,
+        .ParentIndexField   = 1,
+        .FieldCount         = 10,
+        .FileFieldCount     = 10,
+        .LayoutHash         = 0x33EB32D2,
+        .Fields             = Fields
+    };
+
 };
 
 struct CharSectionsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[7] =
     {
-        static char const* types = "ihbbbbb";
-        static uint8 const arraySizes[7] = { 3, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 7, 0xE349E55B, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1365366,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0xE349E55B,
+        .Fields             = Fields
+    };
+
 };
 
 struct CharShipmentMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[9] =
     {
-        static char const* types = "iiiiihhbb";
-        static uint8 const arraySizes[9] = { 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 9, 0xE6D3C7C1, types, arraySizes, 5);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 972425,
+        .IndexField         = -1,
+        .ParentIndexField   = 5,
+        .FieldCount         = 9,
+        .FileFieldCount     = 9,
+        .LayoutHash         = 0xE6D3C7C1,
+        .Fields             = Fields
+    };
+
 };
 
 struct CharShipmentContainerMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[16] =
     {
-        static char const* types = "ssihhhhhhbbbbbbi";
-        static uint8 const arraySizes[16] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 16, 0x194896E3, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 972405,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 16,
+        .FileFieldCount     = 16,
+        .LayoutHash         = 0x194896E3,
+        .Fields             = Fields
+    };
+
 };
 
 struct CharStartOutfitMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[7] =
     {
-        static char const* types = "iibbbbb";
-        static uint8 const arraySizes[7] = { 24, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 7, 0x0EEBEE24, types, arraySizes, 6);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize = 24, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1237591,
+        .IndexField         = -1,
+        .ParentIndexField   = 6,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0x0EEBEE24,
+        .Fields             = Fields
+    };
+
 };
 
 struct CharTitlesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "sshb";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x7A58AA5F, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1349054,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x7A58AA5F,
+        .Fields             = Fields
+    };
+
 };
 
 struct CharacterFaceBoneSetMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "ibbbb";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0x1C634076, types, arraySizes, 4);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1028733,
+        .IndexField         = -1,
+        .ParentIndexField   = 4,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x1C634076,
+        .Fields             = Fields
+    };
+
 };
 
 struct CharacterFacialHairStylesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "ibbb";
-        static uint8 const arraySizes[4] = { 5, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x47D79688, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  5, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1369752,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x47D79688,
+        .Fields             = Fields
+    };
+
 };
 
 struct CharacterLoadoutMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "lbb";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x87B51673, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_LONG,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1344281,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x87B51673,
+        .Fields             = Fields
+    };
+
 };
 
 struct CharacterLoadoutItemMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "ih";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x3C3D40B9, types, arraySizes, 1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1302846,
+        .IndexField         = -1,
+        .ParentIndexField   = 1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x3C3D40B9,
+        .Fields             = Fields
+    };
+
 };
 
 struct CharacterServiceInfoMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[11] =
     {
-        static char const* types = "sssiiiiiiii";
-        static uint8 const arraySizes[11] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 11, 0xADE120EF, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1815417,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 11,
+        .FileFieldCount     = 11,
+        .LayoutHash         = 0xADE120EF,
+        .Fields             = Fields
+    };
+
 };
 
 struct ChatChannelsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "ssib";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x1A325E80, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1345278,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x1A325E80,
+        .Fields             = Fields
+    };
+
 };
 
 struct ChatProfanityMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "sb";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x328E1FE6, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1117084,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x328E1FE6,
+        .Fields             = Fields
+    };
+
 };
 
 struct ChrClassRaceSexMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[6] =
     {
-        static char const* types = "bbbiii";
-        static uint8 const arraySizes[6] = { 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 6, 0x5E29DFA1, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1306188,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 6,
+        .FileFieldCount     = 6,
+        .LayoutHash         = 0x5E29DFA1,
+        .Fields             = Fields
+    };
+
 };
 
 struct ChrClassTitleMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "ssb";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xC155DB2C, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1267497,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xC155DB2C,
+        .Fields             = Fields
+    };
+
 };
 
 struct ChrClassUIDisplayMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "bii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x59A95A73, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1316515,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x59A95A73,
+        .Fields             = Fields
+    };
+
 };
 
 struct ChrClassVillainMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "sbb";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xA6AC18CD, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1267498,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xA6AC18CD,
+        .Fields             = Fields
+    };
+
 };
 
 struct ChrClassesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[20] =
     {
-        static char const* types = "SsssSiiiiihhhbbbbbbi";
-        static uint8 const arraySizes[20] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(19, 20, 0x6F7AB8E7, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1361031,
+        .IndexField         = 19,
+        .ParentIndexField   = -1,
+        .FieldCount         = 20,
+        .FileFieldCount     = 20,
+        .LayoutHash         = 0x6F7AB8E7,
+        .Fields             = Fields
+    };
+
 };
 
 struct ChrClassesXPowerTypesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "bb";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xAF977B23, types, arraySizes, 1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1121420,
+        .IndexField         = -1,
+        .ParentIndexField   = 1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xAF977B23,
+        .Fields             = Fields
+    };
+
 };
 
 struct ChrCustomizationMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[6] =
     {
-        static char const* types = "siiiii";
-        static uint8 const arraySizes[6] = { 1, 1, 1, 1, 3, 1 };
-        static DB2Meta instance(-1, 6, 0x71833CE5, types, arraySizes, 5);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1611874,
+        .IndexField         = -1,
+        .ParentIndexField   = 5,
+        .FieldCount         = 6,
+        .FileFieldCount     = 6,
+        .LayoutHash         = 0x71833CE5,
+        .Fields             = Fields
+    };
+
 };
 
 struct ChrRacesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[38] =
     {
-        static char const* types = "SSssssiiiiiffiiihhhhbbbbbbbbbbiiiiiiii";
-        static uint8 const arraySizes[38] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3 };
-        static DB2Meta instance(30, 38, 0x51C511F9, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  3, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  3, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1305311,
+        .IndexField         = 30,
+        .ParentIndexField   = -1,
+        .FieldCount         = 38,
+        .FileFieldCount     = 38,
+        .LayoutHash         = 0x51C511F9,
+        .Fields             = Fields
+    };
+
 };
 
 struct ChrSpecializationMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[13] =
     {
-        static char const* types = "sssibbbbbiiii";
-        static uint8 const arraySizes[13] = { 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(9, 13, 0x3D86B8F7, types, arraySizes, 4);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1343390,
+        .IndexField         = 9,
+        .ParentIndexField   = 4,
+        .FieldCount         = 13,
+        .FileFieldCount     = 13,
+        .LayoutHash         = 0x3D86B8F7,
+        .Fields             = Fields
+    };
+
 };
 
 struct ChrUpgradeBucketMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "hib";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(1, 3, 0xACF64A80, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 984529,
+        .IndexField         = 1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xACF64A80,
+        .Fields             = Fields
+    };
+
 };
 
 struct ChrUpgradeBucketSpellMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "ih";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xDF939031, types, arraySizes, 1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 984528,
+        .IndexField         = -1,
+        .ParentIndexField   = 1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xDF939031,
+        .Fields             = Fields
+    };
+
 };
 
 struct ChrUpgradeTierMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "sbbi";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(3, 4, 0x2C87937D, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 984530,
+        .IndexField         = 3,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x2C87937D,
+        .Fields             = Fields
+    };
+
 };
 
 struct CinematicCameraMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "iffi";
-        static uint8 const arraySizes[4] = { 1, 3, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x0062B0F4, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1294214,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x0062B0F4,
+        .Fields             = Fields
+    };
+
 };
 
 struct CinematicSequencesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "ih";
-        static uint8 const arraySizes[2] = { 1, 8 };
-        static DB2Meta instance(-1, 2, 0x470FDA8C, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  8, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1134583,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x470FDA8C,
+        .Fields             = Fields
+    };
+
 };
 
 struct CloakDampeningMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[7] =
     {
-        static char const* types = "fffffff";
-        static uint8 const arraySizes[7] = { 5, 5, 2, 2, 1, 1, 1 };
-        static DB2Meta instance(-1, 7, 0xB2DF7F2A, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  5, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  5, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1465903,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0xB2DF7F2A,
+        .Fields             = Fields
+    };
+
 };
 
 struct CombatConditionMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[11] =
     {
-        static char const* types = "hhhhhbbbbbb";
-        static uint8 const arraySizes[11] = { 1, 1, 1, 2, 2, 2, 2, 1, 2, 2, 1 };
-        static DB2Meta instance(-1, 11, 0x28D253C6, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1120958,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 11,
+        .FileFieldCount     = 11,
+        .LayoutHash         = 0x28D253C6,
+        .Fields             = Fields
+    };
+
 };
 
 struct CommentatorStartLocationMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "fi";
-        static uint8 const arraySizes[2] = { 3, 1 };
-        static DB2Meta instance(-1, 2, 0xEFD540EF, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1664251,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xEFD540EF,
+        .Fields             = Fields
+    };
+
 };
 
 struct CommentatorTrackedCooldownMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "bbih";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x84985168, types, arraySizes, 3);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1661584,
+        .IndexField         = -1,
+        .ParentIndexField   = 3,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x84985168,
+        .Fields             = Fields
+    };
+
 };
 
 struct ComponentModelFileDataMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "bbbb";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x25BB55A7, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1349053,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x25BB55A7,
+        .Fields             = Fields
+    };
+
 };
 
 struct ComponentTextureFileDataMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "bbb";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x50C58D4F, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1278239,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x50C58D4F,
+        .Fields             = Fields
+    };
+
 };
 
 struct ConfigurationWarningMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "si";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x0B350390, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1709409,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x0B350390,
+        .Fields             = Fields
+    };
+
 };
 
 struct ContributionMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[6] =
     {
-        static char const* types = "ssiiii";
-        static uint8 const arraySizes[6] = { 1, 1, 1, 1, 4, 1 };
-        static DB2Meta instance(2, 6, 0x8EDF6090, types, arraySizes, 3);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  4, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1587153,
+        .IndexField         = 2,
+        .ParentIndexField   = 3,
+        .FieldCount         = 6,
+        .FileFieldCount     = 6,
+        .LayoutHash         = 0x8EDF6090,
+        .Fields             = Fields
+    };
+
 };
 
 struct ConversationLineMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[8] =
     {
-        static char const* types = "iiihhbbb";
-        static uint8 const arraySizes[8] = { 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 8, 0x032B137B, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1260801,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 8,
+        .FileFieldCount     = 8,
+        .LayoutHash         = 0x032B137B,
+        .Fields             = Fields
+    };
+
 };
 
 struct CreatureMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[12] =
     {
-        static char const* types = "ssssiiifbbbb";
-        static uint8 const arraySizes[12] = { 1, 1, 1, 1, 3, 1, 4, 4, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 12, 0xCFB508A9, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  4, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  4, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 841631,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 12,
+        .FileFieldCount     = 12,
+        .LayoutHash         = 0xCFB508A9,
+        .Fields             = Fields
+    };
+
 };
 
 struct CreatureDifficultyMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[6] =
     {
-        static char const* types = "ihbbbi";
-        static uint8 const arraySizes[6] = { 7, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 6, 0x4291EEC6, types, arraySizes, 5);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  7, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 879282,
+        .IndexField         = -1,
+        .ParentIndexField   = 5,
+        .FieldCount         = 6,
+        .FileFieldCount     = 6,
+        .LayoutHash         = 0x4291EEC6,
+        .Fields             = Fields
+    };
+
 };
 
 struct CreatureDispXUiCameraMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "ih";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x6E0E7C15, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1146692,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x6E0E7C15,
+        .Fields             = Fields
+    };
+
 };
 
 struct CreatureDisplayInfoMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[23] =
     {
-        static char const* types = "ifhhbbbiibhfibhihhbifii";
-        static uint8 const arraySizes[23] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3 };
-        static DB2Meta instance(0, 23, 0x406268DF, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  3, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1108759,
+        .IndexField         = 0,
+        .ParentIndexField   = -1,
+        .FieldCount         = 23,
+        .FileFieldCount     = 23,
+        .LayoutHash         = 0x406268DF,
+        .Fields             = Fields
+    };
+
 };
 
 struct CreatureDisplayInfoCondMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[15] =
     {
-        static char const* types = "liiibbiiiiiiiii";
-        static uint8 const arraySizes[15] = { 1, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1 };
-        static DB2Meta instance(-1, 15, 0x26CD44AB, types, arraySizes, 14);
-        return &instance;
-    }
+        { .Type = FT_LONG,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1332686,
+        .IndexField         = -1,
+        .ParentIndexField   = 14,
+        .FieldCount         = 15,
+        .FileFieldCount     = 15,
+        .LayoutHash         = 0x26CD44AB,
+        .Fields             = Fields
+    };
+
 };
 
 struct CreatureDisplayInfoEvtMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "iibi";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x3FEF69BB, types, arraySizes, 3);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1586882,
+        .IndexField         = -1,
+        .ParentIndexField   = 3,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x3FEF69BB,
+        .Fields             = Fields
+    };
+
 };
 
 struct CreatureDisplayInfoExtraMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[12] =
     {
-        static char const* types = "iibbbbbbbbbb";
-        static uint8 const arraySizes[12] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1 };
-        static DB2Meta instance(-1, 12, 0x6DF98EF6, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  3, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1264997,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 12,
+        .FileFieldCount     = 12,
+        .LayoutHash         = 0x6DF98EF6,
+        .Fields             = Fields
+    };
+
 };
 
 struct CreatureDisplayInfoTrnMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[6] =
     {
-        static char const* types = "ifiiii";
-        static uint8 const arraySizes[6] = { 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 6, 0x8E687740, types, arraySizes, 5);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1146698,
+        .IndexField         = -1,
+        .ParentIndexField   = 5,
+        .FieldCount         = 6,
+        .FileFieldCount     = 6,
+        .LayoutHash         = 0x8E687740,
+        .Fields             = Fields
+    };
+
 };
 
 struct CreatureFamilyMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[9] =
     {
-        static char const* types = "sffihhbbb";
-        static uint8 const arraySizes[9] = { 1, 1, 1, 1, 2, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 9, 0xE2DC5126, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1351351,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 9,
+        .FileFieldCount     = 9,
+        .LayoutHash         = 0xE2DC5126,
+        .Fields             = Fields
+    };
+
 };
 
 struct CreatureImmunitiesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[9] =
     {
-        static char const* types = "ibbbbbiii";
-        static uint8 const arraySizes[9] = { 2, 1, 1, 1, 1, 1, 1, 8, 16 };
-        static DB2Meta instance(-1, 9, 0x2D20050B, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  8, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize = 16, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1131322,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 9,
+        .FileFieldCount     = 9,
+        .LayoutHash         = 0x2D20050B,
+        .Fields             = Fields
+    };
+
 };
 
 struct CreatureModelDataMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[28] =
     {
-        static char const* types = "ffffffffffffffffffiiiiiiiiii";
-        static uint8 const arraySizes[28] = { 1, 1, 1, 1, 1, 1, 1, 6, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 28, 0x983BD312, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  6, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1365368,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 28,
+        .FileFieldCount     = 28,
+        .LayoutHash         = 0x983BD312,
+        .Fields             = Fields
+    };
+
 };
 
 struct CreatureMovementInfoMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "f";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x39F710E3, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1125666,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x39F710E3,
+        .Fields             = Fields
+    };
+
 };
 
 struct CreatureSoundDataMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[37] =
     {
-        static char const* types = "ffbiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii";
-        static uint8 const arraySizes[37] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 5, 4 };
-        static DB2Meta instance(-1, 37, 0x7C3C39B9, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  5, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  4, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1344466,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 37,
+        .FileFieldCount     = 37,
+        .LayoutHash         = 0x7C3C39B9,
+        .Fields             = Fields
+    };
+
 };
 
 struct CreatureTypeMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "sb";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x7BA9D2F8, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1131315,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x7BA9D2F8,
+        .Fields             = Fields
+    };
+
 };
 
 struct CreatureXContributionMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "iii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(0, 3, 0x3448DF58, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1587158,
+        .IndexField         = 0,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x3448DF58,
+        .Fields             = Fields
+    };
+
 };
 
 struct CriteriaMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[11] =
     {
-        static char const* types = "iiiihhbbbbb";
-        static uint8 const arraySizes[11] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 11, 0xA87A5BB9, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1263817,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 11,
+        .FileFieldCount     = 11,
+        .LayoutHash         = 0xA87A5BB9,
+        .Fields             = Fields
+    };
+
 };
 
 struct CriteriaTreeMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[7] =
     {
-        static char const* types = "sihbiii";
-        static uint8 const arraySizes[7] = { 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 7, 0x0A1B99C2, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1263818,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0x0A1B99C2,
+        .Fields             = Fields
+    };
+
 };
 
 struct CriteriaTreeXEffectMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "hi";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x929D9B0C, types, arraySizes, 1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1345969,
+        .IndexField         = -1,
+        .ParentIndexField   = 1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x929D9B0C,
+        .Fields             = Fields
+    };
+
 };
 
 struct CurrencyCategoryMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "sbb";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xC3735D76, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1125667,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xC3735D76,
+        .Fields             = Fields
+    };
+
 };
 
 struct CurrencyTypesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[10] =
     {
-        static char const* types = "ssiiibbbii";
-        static uint8 const arraySizes[10] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 10, 0x6CC25CBF, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1095531,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 10,
+        .FileFieldCount     = 10,
+        .LayoutHash         = 0x6CC25CBF,
+        .Fields             = Fields
+    };
+
 };
 
 struct CurveMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "bb";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x17EA5154, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 892585,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x17EA5154,
+        .Fields             = Fields
+    };
+
 };
 
 struct CurvePointMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "fhb";
-        static uint8 const arraySizes[3] = { 2, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xF36752EB, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 892586,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xF36752EB,
+        .Fields             = Fields
+    };
+
 };
 
 struct DeathThudLookupsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "bbii";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0xD469085C, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1279415,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0xD469085C,
+        .Fields             = Fields
+    };
+
 };
 
 struct DecalPropertiesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[17] =
     {
-        static char const* types = "iiffffffffbbiiiii";
-        static uint8 const arraySizes[17] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(0, 17, 0xDD48C72A, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1278176,
+        .IndexField         = 0,
+        .ParentIndexField   = -1,
+        .FieldCount         = 17,
+        .FileFieldCount     = 17,
+        .LayoutHash         = 0xDD48C72A,
+        .Fields             = Fields
+    };
+
 };
 
 struct DeclinedWordMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "si";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(1, 2, 0x3FF5EC3E, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1279100,
+        .IndexField         = 1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x3FF5EC3E,
+        .Fields             = Fields
+    };
+
 };
 
 struct DeclinedWordCasesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "sbi";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x821A20A9, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1279099,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x821A20A9,
+        .Fields             = Fields
+    };
+
 };
 
 struct DestructibleModelDataMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[22] =
     {
-        static char const* types = "hhhhhbbbbbbbbbbbbbbbbb";
-        static uint8 const arraySizes[22] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 22, 0x1092C9AF, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1122116,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 22,
+        .FileFieldCount     = 22,
+        .LayoutHash         = 0x1092C9AF,
+        .Fields             = Fields
+    };
+
 };
 
 struct DeviceBlacklistMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "hh";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xD956413D, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 922722,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xD956413D,
+        .Fields             = Fields
+    };
+
 };
 
 struct DeviceDefaultSettingsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "hhb";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x90CFEC8C, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 925422,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x90CFEC8C,
+        .Fields             = Fields
+    };
+
 };
 
 struct DifficultyMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[13] =
     {
-        static char const* types = "shhhbbbbbbbbb";
-        static uint8 const arraySizes[13] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 13, 0x92302BB8, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1352127,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 13,
+        .FileFieldCount     = 13,
+        .LayoutHash         = 0x92302BB8,
+        .Fields             = Fields
+    };
+
 };
 
 struct DissolveEffectMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[14] =
     {
-        static char const* types = "ffffffffbbiiii";
-        static uint8 const arraySizes[14] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 14, 0x566413E7, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1304325,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 14,
+        .FileFieldCount     = 14,
+        .LayoutHash         = 0x566413E7,
+        .Fields             = Fields
+    };
+
 };
 
 struct DriverBlacklistMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[7] =
     {
-        static char const* types = "iihbbbb";
-        static uint8 const arraySizes[7] = { 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 7, 0x1466ACAD, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 922720,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0x1466ACAD,
+        .Fields             = Fields
+    };
+
 };
 
 struct DungeonEncounterMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[9] =
     {
-        static char const* types = "sihbbbiii";
-        static uint8 const arraySizes[9] = { 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(6, 9, 0xB04A2596, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1347279,
+        .IndexField         = 6,
+        .ParentIndexField   = 2,
+        .FieldCount         = 9,
+        .FileFieldCount     = 9,
+        .LayoutHash         = 0xB04A2596,
+        .Fields             = Fields
+    };
+
 };
 
 struct DungeonMapMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[8] =
     {
-        static char const* types = "ffhhbbbi";
-        static uint8 const arraySizes[8] = { 2, 2, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(7, 8, 0xB5A245F4, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1347271,
+        .IndexField         = 7,
+        .ParentIndexField   = 2,
+        .FieldCount         = 8,
+        .FileFieldCount     = 8,
+        .LayoutHash         = 0xB5A245F4,
+        .Fields             = Fields
+    };
+
 };
 
 struct DungeonMapChunkMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "fihhh";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0x7927A3A7, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1294215,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x7927A3A7,
+        .Fields             = Fields
+    };
+
 };
 
 struct DurabilityCostsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "hh";
-        static uint8 const arraySizes[2] = { 21, 8 };
-        static DB2Meta instance(-1, 2, 0x8447966A, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize = 21, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  8, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1283019,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x8447966A,
+        .Fields             = Fields
+    };
+
 };
 
 struct DurabilityQualityMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "f";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x6F64793D, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1130268,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x6F64793D,
+        .Fields             = Fields
+    };
+
 };
 
 struct EdgeGlowEffectMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[13] =
     {
-        static char const* types = "ffffffffffbii";
-        static uint8 const arraySizes[13] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 13, 0x083BF2C4, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1387381,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 13,
+        .FileFieldCount     = 13,
+        .LayoutHash         = 0x083BF2C4,
+        .Fields             = Fields
+    };
+
 };
 
 struct EmotesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[9] =
     {
-        static char const* types = "lSiihbiii";
-        static uint8 const arraySizes[9] = { 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 9, 0x14467F27, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_LONG,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1343602,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 9,
+        .FileFieldCount     = 9,
+        .LayoutHash         = 0x14467F27,
+        .Fields             = Fields
+    };
+
 };
 
 struct EmotesTextMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "Sh";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xE85AFA10, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1347273,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xE85AFA10,
+        .Fields             = Fields
+    };
+
 };
 
 struct EmotesTextDataMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "sbh";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x0E19BCF1, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1283024,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x0E19BCF1,
+        .Fields             = Fields
+    };
+
 };
 
 struct EmotesTextSoundMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "bbbih";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0x6DFAF9BC, types, arraySizes, 4);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1286524,
+        .IndexField         = -1,
+        .ParentIndexField   = 4,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x6DFAF9BC,
+        .Fields             = Fields
+    };
+
 };
 
 struct EnvironmentalDamageMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "hb";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xC4552C14, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1278398,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xC4552C14,
+        .Fields             = Fields
+    };
+
 };
 
 struct ExhaustionMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[8] =
     {
-        static char const* types = "ssiffffi";
-        static uint8 const arraySizes[8] = { 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(7, 8, 0xE6E16045, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1343313,
+        .IndexField         = 7,
+        .ParentIndexField   = -1,
+        .FieldCount         = 8,
+        .FileFieldCount     = 8,
+        .LayoutHash         = 0xE6E16045,
+        .Fields             = Fields
+    };
+
 };
 
 struct FactionMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[16] =
     {
-        static char const* types = "lssiifihhhhhbbbb";
-        static uint8 const arraySizes[16] = { 4, 1, 1, 1, 4, 2, 4, 1, 4, 4, 1, 1, 2, 1, 1, 1 };
-        static DB2Meta instance(3, 16, 0x6BFE8737, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_LONG,                .ArraySize =  4, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  4, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  4, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  4, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  4, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  2, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1361972,
+        .IndexField         = 3,
+        .ParentIndexField   = -1,
+        .FieldCount         = 16,
+        .FileFieldCount     = 16,
+        .LayoutHash         = 0x6BFE8737,
+        .Fields             = Fields
+    };
+
 };
 
 struct FactionGroupMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[6] =
     {
-        static char const* types = "ssibii";
-        static uint8 const arraySizes[6] = { 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(2, 6, 0x7A7F9A51, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1343595,
+        .IndexField         = 2,
+        .ParentIndexField   = -1,
+        .FieldCount         = 6,
+        .FileFieldCount     = 6,
+        .LayoutHash         = 0x7A7F9A51,
+        .Fields             = Fields
+    };
+
 };
 
 struct FactionTemplateMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[7] =
     {
-        static char const* types = "hhhhbbb";
-        static uint8 const arraySizes[7] = { 1, 1, 4, 4, 1, 1, 1 };
-        static DB2Meta instance(-1, 7, 0x6F1D2135, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  4, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  4, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1361579,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0x6F1D2135,
+        .Fields             = Fields
+    };
+
 };
 
 struct FootprintTexturesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "iii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xFD6FF285, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1308056,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xFD6FF285,
+        .Fields             = Fields
+    };
+
 };
 
 struct FootstepTerrainLookupMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "hbii";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x454895AE, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1267647,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x454895AE,
+        .Fields             = Fields
+    };
+
 };
 
 struct FriendshipRepReactionMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "shb";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x9C412E5B, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1237638,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x9C412E5B,
+        .Fields             = Fields
+    };
+
 };
 
 struct FriendshipReputationMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "sihi";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(3, 4, 0x406EE0AB, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1237639,
+        .IndexField         = 3,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x406EE0AB,
+        .Fields             = Fields
+    };
+
 };
 
 struct FullScreenEffectMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[27] =
     {
-        static char const* types = "fffffffffffffffffffffffiiii";
-        static uint8 const arraySizes[27] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 27, 0x5CBF1D1B, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1348282,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 27,
+        .FileFieldCount     = 27,
+        .LayoutHash         = 0x5CBF1D1B,
+        .Fields             = Fields
+    };
+
 };
 
 struct GMSurveyAnswersMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "sbi";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x422747F6, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1283025,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x422747F6,
+        .Fields             = Fields
+    };
+
 };
 
 struct GMSurveyCurrentSurveyMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "b";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x617205BF, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1278177,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x617205BF,
+        .Fields             = Fields
+    };
+
 };
 
 struct GMSurveyQuestionsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "s";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x9D852FDC, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1278178,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x9D852FDC,
+        .Fields             = Fields
+    };
+
 };
 
 struct GMSurveySurveysMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "b";
-        static uint8 const arraySizes[1] = { 15 };
-        static DB2Meta instance(-1, 1, 0x17FEF812, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize = 15, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1283020,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x17FEF812,
+        .Fields             = Fields
+    };
+
 };
 
 struct GameObjectArtKitMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "ii";
-        static uint8 const arraySizes[2] = { 1, 3 };
-        static DB2Meta instance(-1, 2, 0x6F65BC41, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  3, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1266737,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x6F65BC41,
+        .Fields             = Fields
+    };
+
 };
 
 struct GameObjectDiffAnimMapMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "hbbb";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x89A617CF, types, arraySizes, 3);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1302847,
+        .IndexField         = -1,
+        .ParentIndexField   = 3,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x89A617CF,
+        .Fields             = Fields
+    };
+
 };
 
 struct GameObjectDisplayInfoMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "ifffh";
-        static uint8 const arraySizes[5] = { 1, 6, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0x9F2098D1, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  6, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1266277,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x9F2098D1,
+        .Fields             = Fields
+    };
+
 };
 
 struct GameObjectDisplayInfoXSoundKitMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "bii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x4BBA66F2, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1345272,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x4BBA66F2,
+        .Fields             = Fields
+    };
+
 };
 
 struct GameObjectsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[12] =
     {
-        static char const* types = "sfffihhhhbbi";
-        static uint8 const arraySizes[12] = { 1, 3, 4, 1, 8, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(11, 12, 0x597E8643, types, arraySizes, 5);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  4, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  8, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 841620,
+        .IndexField         = 11,
+        .ParentIndexField   = 5,
+        .FieldCount         = 12,
+        .FileFieldCount     = 12,
+        .LayoutHash         = 0x597E8643,
+        .Fields             = Fields
+    };
+
 };
 
 struct GameTipsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "shhb";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x547E3F0F, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1368021,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x547E3F0F,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrAbilityMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[8] =
     {
-        static char const* types = "ssihhbbi";
-        static uint8 const arraySizes[8] = { 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(7, 8, 0x5DF95DBD, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 966238,
+        .IndexField         = 7,
+        .ParentIndexField   = -1,
+        .FieldCount         = 8,
+        .FileFieldCount     = 8,
+        .LayoutHash         = 0x5DF95DBD,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrAbilityCategoryMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "s";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x96663ABF, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1020248,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x96663ABF,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrAbilityEffectMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[12] =
     {
-        static char const* types = "fffihbbbbbbi";
-        static uint8 const arraySizes[12] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(11, 12, 0xE6A6CB99, types, arraySizes, 4);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 966241,
+        .IndexField         = 11,
+        .ParentIndexField   = 4,
+        .FieldCount         = 12,
+        .FileFieldCount     = 12,
+        .LayoutHash         = 0xE6A6CB99,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrBuildingMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[24] =
     {
-        static char const* types = "ssssiiihhhhhhhhbbbbbbiii";
-        static uint8 const arraySizes[24] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 24, 0x200F9858, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 929747,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 24,
+        .FileFieldCount     = 24,
+        .LayoutHash         = 0x200F9858,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrBuildingDoodadSetMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "bbbbb";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0x2A861C7F, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 943937,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x2A861C7F,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrBuildingPlotInstMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "fhhbi";
-        static uint8 const arraySizes[5] = { 2, 1, 1, 1, 1 };
-        static DB2Meta instance(4, 5, 0xF45B6227, types, arraySizes, 3);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 983298,
+        .IndexField         = 4,
+        .ParentIndexField   = 3,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0xF45B6227,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrClassSpecMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[8] =
     {
-        static char const* types = "ssshhbbi";
-        static uint8 const arraySizes[8] = { 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(7, 8, 0x194CD478, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 981570,
+        .IndexField         = 7,
+        .ParentIndexField   = -1,
+        .FieldCount         = 8,
+        .FileFieldCount     = 8,
+        .LayoutHash         = 0x194CD478,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrClassSpecPlayerCondMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[6] =
     {
-        static char const* types = "sibiii";
-        static uint8 const arraySizes[6] = { 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 6, 0x06936172, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1380674,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 6,
+        .FileFieldCount     = 6,
+        .LayoutHash         = 0x06936172,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrEncounterMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[7] =
     {
-        static char const* types = "siffiii";
-        static uint8 const arraySizes[7] = { 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(5, 7, 0x63EF121A, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 975304,
+        .IndexField         = 5,
+        .ParentIndexField   = -1,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0x63EF121A,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrEncounterSetXEncounterMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "iii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(0, 3, 0x3AA64423, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1354772,
+        .IndexField         = 0,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x3AA64423,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrEncounterXMechanicMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "bbh";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x97080E17, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 967961,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x97080E17,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrFollItemSetMemberMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "ihbh";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0xCA1C4CBF, types, arraySizes, 3);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 981569,
+        .IndexField         = -1,
+        .ParentIndexField   = 3,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0xCA1C4CBF,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrFollSupportSpellMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "iibi";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0xB7DBA2D1, types, arraySizes, 3);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1345970,
+        .IndexField         = -1,
+        .ParentIndexField   = 3,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0xB7DBA2D1,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrFollowerMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[32] =
     {
-        static char const* types = "sssiiiiiihhhhhhbbbbbbbbbbbbbbbbi";
-        static uint8 const arraySizes[32] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(31, 32, 0xAAB75E04, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 949906,
+        .IndexField         = 31,
+        .ParentIndexField   = -1,
+        .FieldCount         = 32,
+        .FileFieldCount     = 32,
+        .LayoutHash         = 0xAAB75E04,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrFollowerLevelXPMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "hhbb";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x1ED485E2, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 970979,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x1ED485E2,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrFollowerQualityMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[7] =
     {
-        static char const* types = "ihbbbbi";
-        static uint8 const arraySizes[7] = { 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 7, 0xAFF4CF7E, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1027793,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0xAFF4CF7E,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrFollowerSetXFollowerMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "ii";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xDB0E0A17, types, arraySizes, 1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1361029,
+        .IndexField         = -1,
+        .ParentIndexField   = 1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xDB0E0A17,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrFollowerTypeMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[7] =
     {
-        static char const* types = "hbbbbbb";
-        static uint8 const arraySizes[7] = { 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 7, 0xD676FBC0, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1118784,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0xD676FBC0,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrFollowerUICreatureMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[6] =
     {
-        static char const* types = "ifbbbh";
-        static uint8 const arraySizes[6] = { 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 6, 0x7E275E96, types, arraySizes, 5);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1412636,
+        .IndexField         = -1,
+        .ParentIndexField   = 5,
+        .FieldCount         = 6,
+        .FileFieldCount     = 6,
+        .LayoutHash         = 0x7E275E96,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrFollowerXAbilityMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "hbh";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x996447F1, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 968468,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x996447F1,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrItemLevelUpgradeDataMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "iiiii";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(0, 5, 0x069F44E5, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1572314,
+        .IndexField         = 0,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x069F44E5,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrMechanicMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "fbi";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xAB49DA61, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 967963,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xAB49DA61,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrMechanicSetXMechanicMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "bii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(1, 3, 0x59514F7B, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1391531,
+        .IndexField         = 1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x59514F7B,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrMechanicTypeMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "ssibi";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(4, 5, 0x6FEA569F, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 967964,
+        .IndexField         = 4,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x6FEA569F,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrMissionMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[29] =
     {
-        static char const* types = "sssiiffhhhbbbbbbbbbiiiiiiiiii";
-        static uint8 const arraySizes[29] = { 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(19, 29, 0xDDD70490, types, arraySizes, 28);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 967962,
+        .IndexField         = 19,
+        .ParentIndexField   = 28,
+        .FieldCount         = 29,
+        .FileFieldCount     = 29,
+        .LayoutHash         = 0xDDD70490,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrMissionTextureMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "fh";
-        static uint8 const arraySizes[2] = { 2, 1 };
-        static DB2Meta instance(-1, 2, 0x3071301C, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1125220,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x3071301C,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrMissionTypeMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "shh";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xA289655E, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 984174,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xA289655E,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrMissionXEncounterMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "biiii";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(1, 5, 0xBCB016C6, types, arraySizes, 4);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 967960,
+        .IndexField         = 1,
+        .ParentIndexField   = 4,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0xBCB016C6,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrMissionXFollowerMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "iii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x1EBABA29, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1359096,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x1EBABA29,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrMssnBonusAbilityMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "fihbb";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0x35F5AE92, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1138458,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x35F5AE92,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrPlotMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[7] =
     {
-        static char const* types = "siibbbi";
-        static uint8 const arraySizes[7] = { 1, 1, 1, 1, 1, 1, 2 };
-        static DB2Meta instance(-1, 7, 0xE12049E0, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 937634,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0xE12049E0,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrPlotBuildingMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "bb";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x3F77A6FA, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 929743,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x3F77A6FA,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrPlotInstanceMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "Sb";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xB708BB37, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 929742,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xB708BB37,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrPlotUICategoryMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "sb";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xA94645EE, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 937635,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xA94645EE,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrSiteLevelMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[9] =
     {
-        static char const* types = "fhhhhhbbb";
-        static uint8 const arraySizes[9] = { 2, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 9, 0xD3979C38, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 939295,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 9,
+        .FileFieldCount     = 9,
+        .LayoutHash         = 0xD3979C38,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrSiteLevelPlotInstMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "fhbb";
-        static uint8 const arraySizes[4] = { 2, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0xC4E74201, types, arraySizes, 1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 940404,
+        .IndexField         = -1,
+        .ParentIndexField   = 1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0xC4E74201,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrSpecializationMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[7] =
     {
-        static char const* types = "ssifbbb";
-        static uint8 const arraySizes[7] = { 1, 1, 1, 2, 1, 1, 1 };
-        static DB2Meta instance(-1, 7, 0x797A0F2F, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 937647,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0x797A0F2F,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrStringMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "s";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0xE1C08C0C, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1416758,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0xE1C08C0C,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrTalentMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[20] =
     {
-        static char const* types = "ssiibbbiiiiiiiiiiiii";
-        static uint8 const arraySizes[20] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(7, 20, 0x53D5FD16, types, arraySizes, 8);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1361032,
+        .IndexField         = 7,
+        .ParentIndexField   = 8,
+        .FieldCount         = 20,
+        .FileFieldCount     = 20,
+        .LayoutHash         = 0x53D5FD16,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrTalentTreeMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "hbbii";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0x676CBC04, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1361030,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x676CBC04,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrTypeMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "iiiii";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 2 };
-        static DB2Meta instance(-1, 5, 0x7C52F3B7, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1333161,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x7C52F3B7,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrUiAnimClassInfoMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[6] =
     {
-        static char const* types = "fbbiii";
-        static uint8 const arraySizes[6] = { 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 6, 0xDBF4633D, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 976037,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 6,
+        .FileFieldCount     = 6,
+        .LayoutHash         = 0xDBF4633D,
+        .Fields             = Fields
+    };
+
 };
 
 struct GarrUiAnimRaceInfoMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[13] =
     {
-        static char const* types = "ffffffffffffb";
-        static uint8 const arraySizes[13] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 13, 0x44B9C1DE, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 976035,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 13,
+        .FileFieldCount     = 13,
+        .LayoutHash         = 0x44B9C1DE,
+        .Fields             = Fields
+    };
+
 };
 
 struct GemPropertiesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "ihh";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x84558CAB, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1343604,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x84558CAB,
+        .Fields             = Fields
+    };
+
 };
 
 struct GlobalStringsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "ssb";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x2CA3EA1E, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1394440,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x2CA3EA1E,
+        .Fields             = Fields
+    };
+
 };
 
 struct GlyphBindableSpellMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "ih";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xEA228DFA, types, arraySizes, 1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1270147,
+        .IndexField         = -1,
+        .ParentIndexField   = 1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xEA228DFA,
+        .Fields             = Fields
+    };
+
 };
 
 struct GlyphExclusiveCategoryMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "s";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0xFE598FCD, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 948546,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0xFE598FCD,
+        .Fields             = Fields
+    };
+
 };
 
 struct GlyphPropertiesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "ihbb";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0xD0046829, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1345274,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0xD0046829,
+        .Fields             = Fields
+    };
+
 };
 
 struct GlyphRequiredSpecMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "hh";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xDD6481CE, types, arraySizes, 1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 948496,
+        .IndexField         = -1,
+        .ParentIndexField   = 1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xDD6481CE,
+        .Fields             = Fields
+    };
+
 };
 
 struct GroundEffectDoodadMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "ffbi";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x0376B2D6, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1308057,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x0376B2D6,
+        .Fields             = Fields
+    };
+
 };
 
 struct GroundEffectTextureMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "hbbi";
-        static uint8 const arraySizes[4] = { 4, 4, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x84549F0A, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  4, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  4, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1308499,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x84549F0A,
+        .Fields             = Fields
+    };
+
 };
 
 struct GroupFinderActivityMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[14] =
     {
-        static char const* types = "sshhhbbbbbbbbb";
-        static uint8 const arraySizes[14] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 14, 0x3EF2F3BD, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 974813,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 14,
+        .FileFieldCount     = 14,
+        .LayoutHash         = 0x3EF2F3BD,
+        .Fields             = Fields
+    };
+
 };
 
 struct GroupFinderActivityGrpMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "sb";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xC9458196, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 974814,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xC9458196,
+        .Fields             = Fields
+    };
+
 };
 
 struct GroupFinderCategoryMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "sbb";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x9213552F, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 974812,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x9213552F,
+        .Fields             = Fields
+    };
+
 };
 
 struct GuildColorBackgroundMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "bbb";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xCC0CEFF1, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1286526,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xCC0CEFF1,
+        .Fields             = Fields
+    };
+
 };
 
 struct GuildColorBorderMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "bbb";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xCC0CEFF1, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1286527,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xCC0CEFF1,
+        .Fields             = Fields
+    };
+
 };
 
 struct GuildColorEmblemMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "bbb";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xCC0CEFF1, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1286525,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xCC0CEFF1,
+        .Fields             = Fields
+    };
+
 };
 
 struct GuildPerkSpellsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "i";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0xC15D6E9F, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1135238,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0xC15D6E9F,
+        .Fields             = Fields
+    };
+
 };
 
 struct HeirloomMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[10] =
     {
-        static char const* types = "siiiiihbbi";
-        static uint8 const arraySizes[10] = { 1, 1, 1, 1, 1, 3, 3, 1, 1, 1 };
-        static DB2Meta instance(9, 10, 0x36887C6F, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  3, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1097696,
+        .IndexField         = 9,
+        .ParentIndexField   = -1,
+        .FieldCount         = 10,
+        .FileFieldCount     = 10,
+        .LayoutHash         = 0x36887C6F,
+        .Fields             = Fields
+    };
+
 };
 
 struct HelmetAnimScalingMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "fii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xB9EC1058, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1348283,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xB9EC1058,
+        .Fields             = Fields
+    };
+
 };
 
 struct HelmetGeosetVisDataMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "i";
-        static uint8 const arraySizes[1] = { 9 };
-        static DB2Meta instance(-1, 1, 0x3B38D999, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  9, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1294216,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x3B38D999,
+        .Fields             = Fields
+    };
+
 };
 
 struct HighlightColorMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "iiibb";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0x5FADC5D3, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 996358,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x5FADC5D3,
+        .Fields             = Fields
+    };
+
 };
 
 struct HolidayDescriptionsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "s";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x92A95550, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 996360,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x92A95550,
+        .Fields             = Fields
+    };
+
 };
 
 struct HolidayNamesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "s";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x96663ABF, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 996359,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x96663ABF,
+        .Fields             = Fields
+    };
+
 };
 
 struct HolidaysMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[12] =
     {
-        static char const* types = "iihhbbbbbiii";
-        static uint8 const arraySizes[12] = { 1, 16, 10, 1, 1, 10, 1, 1, 1, 1, 1, 3 };
-        static DB2Meta instance(0, 12, 0x7C3E60FC, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize = 16, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize = 10, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize = 10, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  3, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 996357,
+        .IndexField         = 0,
+        .ParentIndexField   = -1,
+        .FieldCount         = 12,
+        .FileFieldCount     = 12,
+        .LayoutHash         = 0x7C3E60FC,
+        .Fields             = Fields
+    };
+
 };
 
 struct HotfixMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "sii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x3747930B, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1590224,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x3747930B,
+        .Fields             = Fields
+    };
+
 };
 
 struct ImportPriceArmorMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "ffff";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x1F7A850F, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1121229,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x1F7A850F,
+        .Fields             = Fields
+    };
+
 };
 
 struct ImportPriceQualityMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "f";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x6F64793D, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1121228,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x6F64793D,
+        .Fields             = Fields
+    };
+
 };
 
 struct ImportPriceShieldMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "f";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x6F64793D, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1121227,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x6F64793D,
+        .Fields             = Fields
+    };
+
 };
 
 struct ImportPriceWeaponMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "f";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x6F64793D, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1121230,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x6F64793D,
+        .Fields             = Fields
+    };
+
 };
 
 struct InvasionClientDataMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[10] =
     {
-        static char const* types = "sfiiiiiiii";
-        static uint8 const arraySizes[10] = { 1, 2, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(2, 10, 0x4C93379F, types, arraySizes, 9);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1336651,
+        .IndexField         = 2,
+        .ParentIndexField   = 9,
+        .FieldCount         = 10,
+        .FileFieldCount     = 10,
+        .LayoutHash         = 0x4C93379F,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[8] =
     {
-        static char const* types = "ibbbbbbb";
-        static uint8 const arraySizes[8] = { 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 8, 0x0DFCC83D, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 841626,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 8,
+        .FileFieldCount     = 8,
+        .LayoutHash         = 0x0DFCC83D,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemAppearanceMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "iiib";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x06D35A59, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 982462,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x06D35A59,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemAppearanceXUiCameraMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "hh";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x67747E15, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1248126,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x67747E15,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemArmorQualityMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "fh";
-        static uint8 const arraySizes[2] = { 7, 1 };
-        static DB2Meta instance(-1, 2, 0x85642CC0, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  7, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1283021,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x85642CC0,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemArmorShieldMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "fh";
-        static uint8 const arraySizes[2] = { 7, 1 };
-        static DB2Meta instance(-1, 2, 0xC2186F95, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  7, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1277741,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xC2186F95,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemArmorTotalMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "ffffh";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0x45C396DD, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1283022,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x45C396DD,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemBagFamilyMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "s";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x96663ABF, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1278179,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x96663ABF,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemBonusMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "ihbb";
-        static uint8 const arraySizes[4] = { 3, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0xE12FB1A0, types, arraySizes, 1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 959070,
+        .IndexField         = -1,
+        .ParentIndexField   = 1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0xE12FB1A0,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemBonusListLevelDeltaMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "hi";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(1, 2, 0xDFBF5AC9, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1320358,
+        .IndexField         = 1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xDFBF5AC9,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemBonusTreeNodeMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "hhhbh";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0x84FE93B7, types, arraySizes, 4);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 987134,
+        .IndexField         = -1,
+        .ParentIndexField   = 4,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x84FE93B7,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemChildEquipmentMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "ibi";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xB6940674, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1247926,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xB6940674,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemClassMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "sfbb";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0xA1E4663C, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1140189,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0xA1E4663C,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemContextPickerEntryMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[6] =
     {
-        static char const* types = "bbiiii";
-        static uint8 const arraySizes[6] = { 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 6, 0x4A6DF90B, types, arraySizes, 5);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1405665,
+        .IndexField         = -1,
+        .ParentIndexField   = 5,
+        .FieldCount         = 6,
+        .FileFieldCount     = 6,
+        .LayoutHash         = 0x4A6DF90B,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemCurrencyCostMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "i";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0xE2FF5688, types, arraySizes, 0);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 801670,
+        .IndexField         = -1,
+        .ParentIndexField   = 0,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0xE2FF5688,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemDamageAmmoMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "fh";
-        static uint8 const arraySizes[2] = { 7, 1 };
-        static DB2Meta instance(-1, 2, 0xC2186F95, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  7, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1277740,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xC2186F95,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemDamageOneHandMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "fh";
-        static uint8 const arraySizes[2] = { 7, 1 };
-        static DB2Meta instance(-1, 2, 0xC2186F95, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  7, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1277743,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xC2186F95,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemDamageOneHandCasterMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "fh";
-        static uint8 const arraySizes[2] = { 7, 1 };
-        static DB2Meta instance(-1, 2, 0xC2186F95, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  7, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1277739,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xC2186F95,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemDamageTwoHandMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "fh";
-        static uint8 const arraySizes[2] = { 7, 1 };
-        static DB2Meta instance(-1, 2, 0xC2186F95, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  7, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1277738,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xC2186F95,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemDamageTwoHandCasterMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "fh";
-        static uint8 const arraySizes[2] = { 7, 1 };
-        static DB2Meta instance(-1, 2, 0xC2186F95, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  7, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1277742,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xC2186F95,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemDisenchantLootMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[7] =
     {
-        static char const* types = "hhhbbbb";
-        static uint8 const arraySizes[7] = { 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 7, 0xC0D926CC, types, arraySizes, 6);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1134087,
+        .IndexField         = -1,
+        .ParentIndexField   = 6,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0xC0D926CC,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemDisplayInfoMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[15] =
     {
-        static char const* types = "iiiiiiiiiiiiiii";
-        static uint8 const arraySizes[15] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 4, 4, 2 };
-        static DB2Meta instance(-1, 15, 0x99606089, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  4, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  4, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1266429,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 15,
+        .FileFieldCount     = 15,
+        .LayoutHash         = 0x99606089,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemDisplayInfoMaterialResMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "ibi";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xDEE4ED7B, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1280614,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xDEE4ED7B,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemDisplayXUiCameraMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "ih";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xE57737B2, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1146690,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xE57737B2,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemEffectMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[9] =
     {
-        static char const* types = "iiihhhbbi";
-        static uint8 const arraySizes[9] = { 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 9, 0xA390FA40, types, arraySizes, 8);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 969941,
+        .IndexField         = -1,
+        .ParentIndexField   = 8,
+        .FieldCount         = 9,
+        .FileFieldCount     = 9,
+        .LayoutHash         = 0xA390FA40,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemExtendedCostMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[10] =
     {
-        static char const* types = "iihhhbbbbb";
-        static uint8 const arraySizes[10] = { 5, 5, 5, 1, 5, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 10, 0xC31F4DEF, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  5, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  5, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  5, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  5, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 801681,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 10,
+        .FileFieldCount     = 10,
+        .LayoutHash         = 0xC31F4DEF,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemGroupSoundsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "i";
-        static uint8 const arraySizes[1] = { 4 };
-        static DB2Meta instance(-1, 1, 0xDC2EE466, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  4, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1283023,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0xDC2EE466,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemLevelSelectorMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "hh";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x8143060E, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1588911,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x8143060E,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemLevelSelectorQualityMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "ibh";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xB7174A51, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1624937,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xB7174A51,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemLevelSelectorQualitySetMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "hh";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x20055BA8, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1624933,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x20055BA8,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemLimitCategoryMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "sbb";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xB6BB188D, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1237440,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xB6BB188D,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemLimitCategoryConditionMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "bii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xDE8EAD49, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1378590,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xDE8EAD49,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemModifiedAppearanceMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[6] =
     {
-        static char const* types = "iibhbb";
-        static uint8 const arraySizes[6] = { 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(1, 6, 0xE64FD18B, types, arraySizes, 0);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 982457,
+        .IndexField         = 1,
+        .ParentIndexField   = 0,
+        .FieldCount         = 6,
+        .FileFieldCount     = 6,
+        .LayoutHash         = 0xE64FD18B,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemModifiedAppearanceExtraMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "iibbb";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0x77212236, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1278399,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x77212236,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemNameDescriptionMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "si";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x16760BD4, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1332559,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x16760BD4,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemPetFoodMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "s";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0xE4923C1F, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1302240,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0xE4923C1F,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemPriceBaseMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "ffh";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x4BD234D7, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1121231,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x4BD234D7,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemRandomPropertiesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "sh";
-        static uint8 const arraySizes[2] = { 1, 5 };
-        static DB2Meta instance(-1, 2, 0xB67375F8, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  5, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1237441,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xB67375F8,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemRandomSuffixMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "shh";
-        static uint8 const arraySizes[3] = { 1, 5, 5 };
-        static DB2Meta instance(-1, 3, 0x95CAB825, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  5, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  5, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1237592,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x95CAB825,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemRangedDisplayInfoMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "iiii";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x687A28D1, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1270315,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x687A28D1,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemSearchNameMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[14] =
     {
-        static char const* types = "lsiihbbbhbihhi";
-        static uint8 const arraySizes[14] = { 1, 1, 1, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(2, 14, 0x2D4B72FA, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_LONG,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1273408,
+        .IndexField         = 2,
+        .ParentIndexField   = -1,
+        .FieldCount         = 14,
+        .FileFieldCount     = 14,
+        .LayoutHash         = 0x2D4B72FA,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemSetMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "sihii";
-        static uint8 const arraySizes[5] = { 1, 17, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0x847FF58A, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize = 17, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1343609,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x847FF58A,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemSetSpellMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "ihbh";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0xF65D0AF8, types, arraySizes, 3);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1314689,
+        .IndexField         = -1,
+        .ParentIndexField   = 3,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0xF65D0AF8,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemSparseMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[64] =
     {
-        static char const* types = "lsssssiffiiiiiiiffififhhhhhhhhhhhhhhhhhhhhhhhbbbbbbbbbbbbbbbbbbb";
-        static uint8 const arraySizes[64] = { 1, 1, 1, 1, 1, 1, 4, 1, 1, 1, 1, 1, 1, 1, 1, 10, 10, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 10, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 10, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 64, 0x4007DE16, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_LONG,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  4, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize = 10, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize = 10, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize = 10, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize = 10, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  3, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1572924,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 64,
+        .FileFieldCount     = 64,
+        .LayoutHash         = 0x4007DE16,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemSpecMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[6] =
     {
-        static char const* types = "hbbbbb";
-        static uint8 const arraySizes[6] = { 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 6, 0xB17B7986, types, arraySizes, 3);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1135120,
+        .IndexField         = -1,
+        .ParentIndexField   = 3,
+        .FieldCount         = 6,
+        .FileFieldCount     = 6,
+        .LayoutHash         = 0xB17B7986,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemSpecOverrideMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "hi";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xE499CD2A, types, arraySizes, 1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1134576,
+        .IndexField         = -1,
+        .ParentIndexField   = 1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xE499CD2A,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemSubClassMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[10] =
     {
-        static char const* types = "sshbbbbbbb";
-        static uint8 const arraySizes[10] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 10, 0xDAD92A67, types, arraySizes, 3);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1261604,
+        .IndexField         = -1,
+        .ParentIndexField   = 3,
+        .FieldCount         = 10,
+        .FileFieldCount     = 10,
+        .LayoutHash         = 0xDAD92A67,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemSubClassMaskMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "sib";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xFC1DA850, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1302852,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xFC1DA850,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemUpgradeMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "ihhbb";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0x8F3A4137, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 801687,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x8F3A4137,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemVisualsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "i";
-        static uint8 const arraySizes[1] = { 5 };
-        static DB2Meta instance(-1, 1, 0x485EA782, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  5, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1343605,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x485EA782,
+        .Fields             = Fields
+    };
+
 };
 
 struct ItemXBonusTreeMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "hi";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x87C4B605, types, arraySizes, 1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 987133,
+        .IndexField         = -1,
+        .ParentIndexField   = 1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x87C4B605,
+        .Fields             = Fields
+    };
+
 };
 
 struct JournalEncounterMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[11] =
     {
-        static char const* types = "ssfhhhhbbii";
-        static uint8 const arraySizes[11] = { 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 11, 0x2935A0FD, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1240336,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 11,
+        .FileFieldCount     = 11,
+        .LayoutHash         = 0x2935A0FD,
+        .Fields             = Fields
+    };
+
 };
 
 struct JournalEncounterCreatureMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[8] =
     {
-        static char const* types = "ssiiihbi";
-        static uint8 const arraySizes[8] = { 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(7, 8, 0x22C79A42, types, arraySizes, 5);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1301155,
+        .IndexField         = 7,
+        .ParentIndexField   = 5,
+        .FieldCount         = 8,
+        .FileFieldCount     = 8,
+        .LayoutHash         = 0x22C79A42,
+        .Fields             = Fields
+    };
+
 };
 
 struct JournalEncounterItemMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[6] =
     {
-        static char const* types = "ihbbbi";
-        static uint8 const arraySizes[6] = { 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(5, 6, 0x39230FF9, types, arraySizes, 1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1344467,
+        .IndexField         = 5,
+        .ParentIndexField   = 1,
+        .FieldCount         = 6,
+        .FileFieldCount     = 6,
+        .LayoutHash         = 0x39230FF9,
+        .Fields             = Fields
+    };
+
 };
 
 struct JournalEncounterSectionMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[15] =
     {
-        static char const* types = "ssiiiihhhhhhbbb";
-        static uint8 const arraySizes[15] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 15, 0x13E56B12, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1134413,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 15,
+        .FileFieldCount     = 15,
+        .LayoutHash         = 0x13E56B12,
+        .Fields             = Fields
+    };
+
 };
 
 struct JournalEncounterXDifficultyMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "bh";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x321FD542, types, arraySizes, 1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1121901,
+        .IndexField         = -1,
+        .ParentIndexField   = 1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x321FD542,
+        .Fields             = Fields
+    };
+
 };
 
 struct JournalEncounterXMapLocMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[6] =
     {
-        static char const* types = "fbiiii";
-        static uint8 const arraySizes[6] = { 2, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 6, 0x430540E4, types, arraySizes, 5);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1722928,
+        .IndexField         = -1,
+        .ParentIndexField   = 5,
+        .FieldCount         = 6,
+        .FileFieldCount     = 6,
+        .LayoutHash         = 0x430540E4,
+        .Fields             = Fields
+    };
+
 };
 
 struct JournalInstanceMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[11] =
     {
-        static char const* types = "ssiiiihhbbi";
-        static uint8 const arraySizes[11] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(10, 11, 0x1691CC3D, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1237438,
+        .IndexField         = 10,
+        .ParentIndexField   = -1,
+        .FieldCount         = 11,
+        .FileFieldCount     = 11,
+        .LayoutHash         = 0x1691CC3D,
+        .Fields             = Fields
+    };
+
 };
 
 struct JournalItemXDifficultyMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "bh";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x60D9CA15, types, arraySizes, 1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1277744,
+        .IndexField         = -1,
+        .ParentIndexField   = 1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x60D9CA15,
+        .Fields             = Fields
+    };
+
 };
 
 struct JournalSectionXDifficultyMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "bh";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x243822A7, types, arraySizes, 1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1121900,
+        .IndexField         = -1,
+        .ParentIndexField   = 1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x243822A7,
+        .Fields             = Fields
+    };
+
 };
 
 struct JournalTierMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "s";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x8046B23F, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1349056,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x8046B23F,
+        .Fields             = Fields
+    };
+
 };
 
 struct JournalTierXInstanceMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "hh";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x9C4F4D2A, types, arraySizes, 0);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1285009,
+        .IndexField         = -1,
+        .ParentIndexField   = 0,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x9C4F4D2A,
+        .Fields             = Fields
+    };
+
 };
 
 struct KeychainMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "b";
-        static uint8 const arraySizes[1] = { 32 };
-        static DB2Meta instance(-1, 1, 0x5B214E82, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize = 32, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 801693,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x5B214E82,
+        .Fields             = Fields
+    };
+
 };
 
 struct KeystoneAffixMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "ssi";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x1BCB46AA, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1344761,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x1BCB46AA,
+        .Fields             = Fields
+    };
+
 };
 
 struct LFGDungeonExpansionMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[7] =
     {
-        static char const* types = "hbbbiih";
-        static uint8 const arraySizes[7] = { 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 7, 0xB41DEA61, types, arraySizes, 6);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1343606,
+        .IndexField         = -1,
+        .ParentIndexField   = 6,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0xB41DEA61,
+        .Fields             = Fields
+    };
+
 };
 
 struct LFGDungeonGroupMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "shbb";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x724D58E7, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1135058,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x724D58E7,
+        .Fields             = Fields
+    };
+
 };
 
 struct LFGDungeonsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[33] =
     {
-        static char const* types = "ssifhhhhhhhhhbbbbbbbbbbbbbbbbbiii";
-        static uint8 const arraySizes[33] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 33, 0xF02081A0, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1361033,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 33,
+        .FileFieldCount     = 33,
+        .LayoutHash         = 0xF02081A0,
+        .Fields             = Fields
+    };
+
 };
 
 struct LFGRoleRequirementMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "bih";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x7EB8A359, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 982805,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x7EB8A359,
+        .Fields             = Fields
+    };
+
 };
 
 struct LanguageWordsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "Sb";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xC15912BD, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 984702,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xC15912BD,
+        .Fields             = Fields
+    };
+
 };
 
 struct LanguagesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "si";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(1, 2, 0x6FA5D0C4, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1135325,
+        .IndexField         = 1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x6FA5D0C4,
+        .Fields             = Fields
+    };
+
 };
 
 struct LfgDungeonsGroupingMapMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "hbh";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x8CB35C50, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1339818,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x8CB35C50,
+        .Fields             = Fields
+    };
+
 };
 
 struct LightMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "fffhh";
-        static uint8 const arraySizes[5] = { 3, 1, 1, 1, 8 };
-        static DB2Meta instance(-1, 5, 0x25025A13, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  8, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1375579,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x25025A13,
+        .Fields             = Fields
+    };
+
 };
 
 struct LightDataMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[35] =
     {
-        static char const* types = "iiiiiiiiiiiiiiiiiifffffffffiiiiiihh";
-        static uint8 const arraySizes[35] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 35, 0x2D2BA7FA, types, arraySizes, 34);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1375580,
+        .IndexField         = -1,
+        .ParentIndexField   = 34,
+        .FieldCount         = 35,
+        .FileFieldCount     = 35,
+        .LayoutHash         = 0x2D2BA7FA,
+        .Fields             = Fields
+    };
+
 };
 
 struct LightParamsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[11] =
     {
-        static char const* types = "ffffffhbbbi";
-        static uint8 const arraySizes[11] = { 1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(10, 11, 0xF67DE2AF, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1334669,
+        .IndexField         = 10,
+        .ParentIndexField   = -1,
+        .FieldCount         = 11,
+        .FileFieldCount     = 11,
+        .LayoutHash         = 0xF67DE2AF,
+        .Fields             = Fields
+    };
+
 };
 
 struct LightSkyboxMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "siib";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x8817C02C, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1308501,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x8817C02C,
+        .Fields             = Fields
+    };
+
 };
 
 struct LiquidMaterialMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "bb";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x62BE0340, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1132538,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x62BE0340,
+        .Fields             = Fields
+    };
+
 };
 
 struct LiquidObjectMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "ffhbb";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0xACC168A6, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1308058,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0xACC168A6,
+        .Fields             = Fields
+    };
+
 };
 
 struct LiquidTypeMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[19] =
     {
-        static char const* types = "SSifffffifihhbbbbbi";
-        static uint8 const arraySizes[19] = { 1, 6, 1, 1, 1, 1, 1, 1, 2, 18, 4, 1, 1, 1, 1, 1, 1, 6, 1 };
-        static DB2Meta instance(-1, 19, 0x3313BBF3, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  6, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize = 18, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  4, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  6, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1371380,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 19,
+        .FileFieldCount     = 19,
+        .LayoutHash         = 0x3313BBF3,
+        .Fields             = Fields
+    };
+
 };
 
 struct LoadingScreenTaxiSplinesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "ffhhb";
-        static uint8 const arraySizes[5] = { 10, 10, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0x4D6292C3, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize = 10, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize = 10, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1302239,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x4D6292C3,
+        .Fields             = Fields
+    };
+
 };
 
 struct LoadingScreensMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "iii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x99C0EB78, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1266541,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x99C0EB78,
+        .Fields             = Fields
+    };
+
 };
 
 struct LocaleMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "ibbb";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x592AE13B, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 801706,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x592AE13B,
+        .Fields             = Fields
+    };
+
 };
 
 struct LocationMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "ff";
-        static uint8 const arraySizes[2] = { 3, 3 };
-        static DB2Meta instance(-1, 2, 0xBBC1BE7A, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 801707,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xBBC1BE7A,
+        .Fields             = Fields
+    };
+
 };
 
 struct LockMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "ihbb";
-        static uint8 const arraySizes[4] = { 8, 8, 8, 8 };
-        static DB2Meta instance(-1, 4, 0xDAC7F42F, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  8, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  8, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  8, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  8, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1343608,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0xDAC7F42F,
+        .Fields             = Fields
+    };
+
 };
 
 struct LockTypeMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "ssssi";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(4, 5, 0xCD5E1D2F, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1284823,
+        .IndexField         = 4,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0xCD5E1D2F,
+        .Fields             = Fields
+    };
+
 };
 
 struct LookAtControllerMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[18] =
     {
-        static char const* types = "ffffhhhhbbbbbiiiii";
-        static uint8 const arraySizes[18] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 18, 0x543C0D56, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1098785,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 18,
+        .FileFieldCount     = 18,
+        .LayoutHash         = 0x543C0D56,
+        .Fields             = Fields
+    };
+
 };
 
 struct MailTemplateMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "s";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x25C8D6CC, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1240344,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x25C8D6CC,
+        .Fields             = Fields
+    };
+
 };
 
 struct ManagedWorldStateMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[10] =
     {
-        static char const* types = "iiiiiiiiii";
-        static uint8 const arraySizes[10] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(9, 10, 0xBA06FC33, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1587159,
+        .IndexField         = 9,
+        .ParentIndexField   = -1,
+        .FieldCount         = 10,
+        .FileFieldCount     = 10,
+        .LayoutHash         = 0xBA06FC33,
+        .Fields             = Fields
+    };
+
 };
 
 struct ManagedWorldStateBuffMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "iiii";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x6D201DC7, types, arraySizes, 3);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1587155,
+        .IndexField         = -1,
+        .ParentIndexField   = 3,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x6D201DC7,
+        .Fields             = Fields
+    };
+
 };
 
 struct ManagedWorldStateInputMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "iii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x0FC1A9B0, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1587151,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x0FC1A9B0,
+        .Fields             = Fields
+    };
+
 };
 
 struct ManifestInterfaceActionIconMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "i";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(0, 1, 0x6A529F37, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1375803,
+        .IndexField         = 0,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x6A529F37,
+        .Fields             = Fields
+    };
+
 };
 
 struct ManifestInterfaceDataMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "ss";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x9E5F4C99, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1375801,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x9E5F4C99,
+        .Fields             = Fields
+    };
+
 };
 
 struct ManifestInterfaceItemIconMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "i";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(0, 1, 0x6A529F37, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1375804,
+        .IndexField         = 0,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x6A529F37,
+        .Fields             = Fields
+    };
+
 };
 
 struct ManifestInterfaceTOCDataMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "s";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x6F7D397D, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1267335,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x6F7D397D,
+        .Fields             = Fields
+    };
+
 };
 
 struct ManifestMP3Meta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "i";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(0, 1, 0x6A529F37, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1375802,
+        .IndexField         = 0,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x6A529F37,
+        .Fields             = Fields
+    };
+
 };
 
 struct MapMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[21] =
     {
-        static char const* types = "Ssssssiffhhhhhhhbbbbb";
-        static uint8 const arraySizes[21] = { 1, 1, 1, 1, 1, 1, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 21, 0xF568DF12, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1349477,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 21,
+        .FileFieldCount     = 21,
+        .LayoutHash         = 0xF568DF12,
+        .Fields             = Fields
+    };
+
 };
 
 struct MapCelestialBodyMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "hih";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xBDE1C11C, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1597466,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xBDE1C11C,
+        .Fields             = Fields
+    };
+
 };
 
 struct MapChallengeModeMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "sihhb";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 3, 1 };
-        static DB2Meta instance(1, 5, 0xC5261662, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 801709,
+        .IndexField         = 1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0xC5261662,
+        .Fields             = Fields
+    };
+
 };
 
 struct MapDifficultyMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[9] =
     {
-        static char const* types = "sbbbbbbih";
-        static uint8 const arraySizes[9] = { 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 9, 0x2B3B759E, types, arraySizes, 8);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1367868,
+        .IndexField         = -1,
+        .ParentIndexField   = 8,
+        .FieldCount         = 9,
+        .FileFieldCount     = 9,
+        .LayoutHash         = 0x2B3B759E,
+        .Fields             = Fields
+    };
+
 };
 
 struct MapDifficultyXConditionMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "siii";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x5F5D7102, types, arraySizes, 3);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1375435,
+        .IndexField         = -1,
+        .ParentIndexField   = 3,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x5F5D7102,
+        .Fields             = Fields
+    };
+
 };
 
 struct MapLoadingScreenMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "ffiii";
-        static uint8 const arraySizes[5] = { 2, 2, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0xBBE57FE4, types, arraySizes, 4);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1719707,
+        .IndexField         = -1,
+        .ParentIndexField   = 4,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0xBBE57FE4,
+        .Fields             = Fields
+    };
+
 };
 
 struct MarketingPromotionsXLocaleMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[7] =
     {
-        static char const* types = "siiiibb";
-        static uint8 const arraySizes[7] = { 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 7, 0x80362F57, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 801710,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0x80362F57,
+        .Fields             = Fields
+    };
+
 };
 
 struct MaterialMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "biii";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x0BC8C134, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1294217,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x0BC8C134,
+        .Fields             = Fields
+    };
+
 };
 
 struct MinorTalentMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "iii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xAAEF0DF8, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1347274,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xAAEF0DF8,
+        .Fields             = Fields
+    };
+
 };
 
 struct MissileTargetingMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[12] =
     {
-        static char const* types = "fffffffffiii";
-        static uint8 const arraySizes[12] = { 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 2 };
-        static DB2Meta instance(-1, 12, 0x2305491E, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1710117,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 12,
+        .FileFieldCount     = 12,
+        .LayoutHash         = 0x2305491E,
+        .Fields             = Fields
+    };
+
 };
 
 struct ModelAnimCloakDampeningMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "iii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x839B4263, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1465904,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x839B4263,
+        .Fields             = Fields
+    };
+
 };
 
 struct ModelFileDataMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "bii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(1, 3, 0xA395EB50, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1337833,
+        .IndexField         = 1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xA395EB50,
+        .Fields             = Fields
+    };
+
 };
 
 struct ModelRibbonQualityMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "bi";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x38F764D9, types, arraySizes, 1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1399953,
+        .IndexField         = -1,
+        .ParentIndexField   = 1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x38F764D9,
+        .Fields             = Fields
+    };
+
 };
 
 struct ModifierTreeMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[7] =
     {
-        static char const* types = "iiibbbb";
-        static uint8 const arraySizes[7] = { 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 7, 0x7718AFC2, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1267645,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0x7718AFC2,
+        .Fields             = Fields
+    };
+
 };
 
 struct MountMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[11] =
     {
-        static char const* types = "sssifhhbiii";
-        static uint8 const arraySizes[11] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(8, 11, 0x4D812F19, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 921760,
+        .IndexField         = 8,
+        .ParentIndexField   = -1,
+        .FieldCount         = 11,
+        .FileFieldCount     = 11,
+        .LayoutHash         = 0x4D812F19,
+        .Fields             = Fields
+    };
+
 };
 
 struct MountCapabilityMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[8] =
     {
-        static char const* types = "iihhhbii";
-        static uint8 const arraySizes[8] = { 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(6, 8, 0xB0D11D52, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1114709,
+        .IndexField         = 6,
+        .ParentIndexField   = -1,
+        .FieldCount         = 8,
+        .FileFieldCount     = 8,
+        .LayoutHash         = 0xB0D11D52,
+        .Fields             = Fields
+    };
+
 };
 
 struct MountTypeXCapabilityMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "hhb";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xA34A8445, types, arraySizes, 0);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1114715,
+        .IndexField         = -1,
+        .ParentIndexField   = 0,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xA34A8445,
+        .Fields             = Fields
+    };
+
 };
 
 struct MountXDisplayMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "iii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xD59B9FE4, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1576117,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xD59B9FE4,
+        .Fields             = Fields
+    };
+
 };
 
 struct MovieMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "iibb";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0xF3E9AE3B, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1332556,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0xF3E9AE3B,
+        .Fields             = Fields
+    };
+
 };
 
 struct MovieFileDataMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "h";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0xAA16D59F, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1301154,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0xAA16D59F,
+        .Fields             = Fields
+    };
+
 };
 
 struct MovieVariationMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "iih";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x3BFD250E, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1339819,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x3BFD250E,
+        .Fields             = Fields
+    };
+
 };
 
 struct NPCModelItemSlotDisplayInfoMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "ibi";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x11D16204, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1340661,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x11D16204,
+        .Fields             = Fields
+    };
+
 };
 
 struct NPCSoundsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "i";
-        static uint8 const arraySizes[1] = { 4 };
-        static DB2Meta instance(-1, 1, 0x672E1A6B, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  4, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1282621,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x672E1A6B,
+        .Fields             = Fields
+    };
+
 };
 
 struct NameGenMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "Sbb";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x2EF936CD, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1122117,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x2EF936CD,
+        .Fields             = Fields
+    };
+
 };
 
 struct NamesProfanityMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "Sb";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xDFB56E0E, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1117086,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xDFB56E0E,
+        .Fields             = Fields
+    };
+
 };
 
 struct NamesReservedMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "S";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0xE4923C1F, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1117085,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0xE4923C1F,
+        .Fields             = Fields
+    };
+
 };
 
 struct NamesReservedLocaleMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "Sb";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xC1403093, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1117087,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xC1403093,
+        .Fields             = Fields
+    };
+
 };
 
 struct ObjectEffectMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[8] =
     {
-        static char const* types = "fhbbbbii";
-        static uint8 const arraySizes[8] = { 3, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 8, 0x6A0CF743, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1090577,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 8,
+        .FileFieldCount     = 8,
+        .LayoutHash         = 0x6A0CF743,
+        .Fields             = Fields
+    };
+
 };
 
 struct ObjectEffectModifierMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "fbbb";
-        static uint8 const arraySizes[4] = { 4, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0xA482B053, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  4, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1090575,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0xA482B053,
+        .Fields             = Fields
+    };
+
 };
 
 struct ObjectEffectPackageElemMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "hhh";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x8CF043E5, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1090578,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x8CF043E5,
+        .Fields             = Fields
+    };
+
 };
 
 struct OutlineEffectMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[6] =
     {
-        static char const* types = "fiiiii";
-        static uint8 const arraySizes[6] = { 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 6, 0x466B2BC4, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1279739,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 6,
+        .FileFieldCount     = 6,
+        .LayoutHash         = 0x466B2BC4,
+        .Fields             = Fields
+    };
+
 };
 
 struct OverrideSpellDataMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "iib";
-        static uint8 const arraySizes[3] = { 10, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x9417628C, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize = 10, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1002186,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x9417628C,
+        .Fields             = Fields
+    };
+
 };
 
 struct PVPBracketTypesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "bi";
-        static uint8 const arraySizes[2] = { 1, 4 };
-        static DB2Meta instance(-1, 2, 0x7C55E5BB, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  4, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1394275,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x7C55E5BB,
+        .Fields             = Fields
+    };
+
 };
 
 struct PVPDifficultyMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "bbbh";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x970B5E15, types, arraySizes, 3);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1339820,
+        .IndexField         = -1,
+        .ParentIndexField   = 3,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x970B5E15,
+        .Fields             = Fields
+    };
+
 };
 
 struct PVPItemMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "ib";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xBD449801, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 972287,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xBD449801,
+        .Fields             = Fields
+    };
+
 };
 
 struct PageTextMaterialMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "s";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x96663ABF, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1271600,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x96663ABF,
+        .Fields             = Fields
+    };
+
 };
 
 struct PaperDollItemFrameMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "sbi";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x66B0597E, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1252503,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x66B0597E,
+        .Fields             = Fields
+    };
+
 };
 
 struct ParagonReputationMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "iii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xD7712F98, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1581183,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xD7712F98,
+        .Fields             = Fields
+    };
+
 };
 
 struct ParticleColorMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "iii";
-        static uint8 const arraySizes[3] = { 3, 3, 3 };
-        static DB2Meta instance(-1, 3, 0x1576D1E1, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  3, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1284820,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x1576D1E1,
+        .Fields             = Fields
+    };
+
 };
 
 struct PathMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[7] =
     {
-        static char const* types = "bbbbbbb";
-        static uint8 const arraySizes[7] = { 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 7, 0x5017579F, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 801732,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0x5017579F,
+        .Fields             = Fields
+    };
+
 };
 
 struct PathNodeMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "iihh";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(0, 4, 0x76615830, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 801733,
+        .IndexField         = 0,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x76615830,
+        .Fields             = Fields
+    };
+
 };
 
 struct PathNodePropertyMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "hhbii";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(3, 5, 0x92C03009, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 801734,
+        .IndexField         = 3,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x92C03009,
+        .Fields             = Fields
+    };
+
 };
 
 struct PathPropertyMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "ihbi";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(3, 4, 0x3D29C266, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 801735,
+        .IndexField         = 3,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x3D29C266,
+        .Fields             = Fields
+    };
+
 };
 
 struct PhaseMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "h";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x0043219C, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1348558,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x0043219C,
+        .Fields             = Fields
+    };
+
 };
 
 struct PhaseShiftZoneSoundsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[13] =
     {
-        static char const* types = "hhhhhbbbbiiii";
-        static uint8 const arraySizes[13] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 13, 0x85ACB830, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1267336,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 13,
+        .FileFieldCount     = 13,
+        .LayoutHash         = 0x85ACB830,
+        .Fields             = Fields
+    };
+
 };
 
 struct PhaseXPhaseGroupMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "hh";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x66517AF6, types, arraySizes, 1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 987581,
+        .IndexField         = -1,
+        .ParentIndexField   = 1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x66517AF6,
+        .Fields             = Fields
+    };
+
 };
 
 struct PlayerConditionMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[81] =
     {
-        static char const* types = "lsibhhibbibbihbibbbbiiiiibihbbbiiiihibbbbbbbhiiihhbbbbbiihhhibhhhiiihiibhbbihiiii";
-        static uint8 const arraySizes[81] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4, 4, 4, 3, 3, 4, 4, 4, 4, 4, 4, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 2 };
-        static DB2Meta instance(2, 81, 0x5B3DA113, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_LONG,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  4, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  4, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  4, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  3, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  3, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  4, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  4, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  4, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  4, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  4, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  4, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  2, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  4, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  4, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  4, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  4, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  4, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  4, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  4, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  4, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  4, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  6, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1045411,
+        .IndexField         = 2,
+        .ParentIndexField   = -1,
+        .FieldCount         = 81,
+        .FileFieldCount     = 81,
+        .LayoutHash         = 0x5B3DA113,
+        .Fields             = Fields
+    };
+
 };
 
 struct PositionerMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "fhbb";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0xE830F1B1, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1251523,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0xE830F1B1,
+        .Fields             = Fields
+    };
+
 };
 
 struct PositionerStateMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[8] =
     {
-        static char const* types = "fbiiiiii";
-        static uint8 const arraySizes[8] = { 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 8, 0x6C975DF4, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1251506,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 8,
+        .FileFieldCount     = 8,
+        .LayoutHash         = 0x6C975DF4,
+        .Fields             = Fields
+    };
+
 };
 
 struct PositionerStateEntryMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[11] =
     {
-        static char const* types = "ffhhhhbbbbi";
-        static uint8 const arraySizes[11] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 11, 0x667ED965, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1251533,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 11,
+        .FileFieldCount     = 11,
+        .LayoutHash         = 0x667ED965,
+        .Fields             = Fields
+    };
+
 };
 
 struct PowerDisplayMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "Sbbbb";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0xFD152E5B, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1332557,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0xFD152E5B,
+        .Fields             = Fields
+    };
+
 };
 
 struct PowerTypeMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[12] =
     {
-        static char const* types = "SSffhhhbbbbb";
-        static uint8 const arraySizes[12] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 12, 0x0C3844E1, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1266022,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 12,
+        .FileFieldCount     = 12,
+        .LayoutHash         = 0x0C3844E1,
+        .Fields             = Fields
+    };
+
 };
 
 struct PrestigeLevelInfoMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "sibb";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0xA7B2D559, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1275869,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0xA7B2D559,
+        .Fields             = Fields
+    };
+
 };
 
 struct PvpRewardMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "iii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x72F4C016, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1307154,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x72F4C016,
+        .Fields             = Fields
+    };
+
 };
 
 struct PvpScalingEffectMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "fii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x52121A41, types, arraySizes, 1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1591100,
+        .IndexField         = -1,
+        .ParentIndexField   = 1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x52121A41,
+        .Fields             = Fields
+    };
+
 };
 
 struct PvpScalingEffectTypeMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "s";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x96663ABF, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1591098,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x96663ABF,
+        .Fields             = Fields
+    };
+
 };
 
 struct PvpTalentMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[10] =
     {
-        static char const* types = "siiiiiiiii";
-        static uint8 const arraySizes[10] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 10, 0x6EB51740, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1302853,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 10,
+        .FileFieldCount     = 10,
+        .LayoutHash         = 0x6EB51740,
+        .Fields             = Fields
+    };
+
 };
 
 struct PvpTalentUnlockMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "iii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x465C83BC, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1302848,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x465C83BC,
+        .Fields             = Fields
+    };
+
 };
 
 struct QuestFactionRewardMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "h";
-        static uint8 const arraySizes[1] = { 10 };
-        static DB2Meta instance(-1, 1, 0xB0E02541, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize = 10, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1282622,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0xB0E02541,
+        .Fields             = Fields
+    };
+
 };
 
 struct QuestFeedbackEffectMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[6] =
     {
-        static char const* types = "ihbbbb";
-        static uint8 const arraySizes[6] = { 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 6, 0x89D55A27, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1343388,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 6,
+        .FileFieldCount     = 6,
+        .LayoutHash         = 0x89D55A27,
+        .Fields             = Fields
+    };
+
 };
 
 struct QuestInfoMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "shbb";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x4F45F445, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1120960,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x4F45F445,
+        .Fields             = Fields
+    };
+
 };
 
 struct QuestLineMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "s";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x8046B23F, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 973430,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x8046B23F,
+        .Fields             = Fields
+    };
+
 };
 
 struct QuestLineXQuestMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "hhb";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x8FA4A9C7, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 973441,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x8FA4A9C7,
+        .Fields             = Fields
+    };
+
 };
 
 struct QuestMoneyRewardMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "i";
-        static uint8 const arraySizes[1] = { 10 };
-        static DB2Meta instance(-1, 1, 0x86397302, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize = 10, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1139047,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x86397302,
+        .Fields             = Fields
+    };
+
 };
 
 struct QuestObjectiveMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[8] =
     {
-        static char const* types = "siibbbbh";
-        static uint8 const arraySizes[8] = { 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 8, 0xDD995180, types, arraySizes, 7);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1251960,
+        .IndexField         = -1,
+        .ParentIndexField   = 7,
+        .FieldCount         = 8,
+        .FileFieldCount     = 8,
+        .LayoutHash         = 0xDD995180,
+        .Fields             = Fields
+    };
+
 };
 
 struct QuestPOIBlobMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[8] =
     {
-        static char const* types = "ihhbbiii";
-        static uint8 const arraySizes[8] = { 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(0, 8, 0xEC15976E, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1251882,
+        .IndexField         = 0,
+        .ParentIndexField   = 2,
+        .FieldCount         = 8,
+        .FileFieldCount     = 8,
+        .LayoutHash         = 0xEC15976E,
+        .Fields             = Fields
+    };
+
 };
 
 struct QuestPOIPointMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "ihhi";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(0, 4, 0x8CF2B119, types, arraySizes, 3);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1251883,
+        .IndexField         = 0,
+        .ParentIndexField   = 3,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x8CF2B119,
+        .Fields             = Fields
+    };
+
 };
 
 struct QuestPackageItemMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "ihbi";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0xCF9401CF, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 801743,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0xCF9401CF,
+        .Fields             = Fields
+    };
+
 };
 
 struct QuestSortMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "sb";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xAD7072C6, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1134585,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xAD7072C6,
+        .Fields             = Fields
+    };
+
 };
 
 struct QuestV2Meta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "h";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x70495C9B, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1139443,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x70495C9B,
+        .Fields             = Fields
+    };
+
 };
 
 struct QuestV2CliTaskMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[24] =
     {
-        static char const* types = "lssihhhhhhbbbbbbbbbbiiii";
-        static uint8 const arraySizes[24] = { 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(20, 24, 0x3F026A14, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_LONG,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1028735,
+        .IndexField         = 20,
+        .ParentIndexField   = -1,
+        .FieldCount         = 24,
+        .FileFieldCount     = 24,
+        .LayoutHash         = 0x3F026A14,
+        .Fields             = Fields
+    };
+
 };
 
 struct QuestXGroupActivityMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "ii";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x06CC45D3, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1573634,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x06CC45D3,
+        .Fields             = Fields
+    };
+
 };
 
 struct QuestXPMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "h";
-        static uint8 const arraySizes[1] = { 10 };
-        static DB2Meta instance(-1, 1, 0xCB76B4C0, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize = 10, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1139378,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0xCB76B4C0,
+        .Fields             = Fields
+    };
+
 };
 
 struct RandPropPointsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "iii";
-        static uint8 const arraySizes[3] = { 5, 5, 5 };
-        static DB2Meta instance(-1, 3, 0x4E2C0BCC, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  5, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  5, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  5, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1310245,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x4E2C0BCC,
+        .Fields             = Fields
+    };
+
 };
 
 struct RelicSlotTierRequirementMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "ibb";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x129FCC09, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1716803,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x129FCC09,
+        .Fields             = Fields
+    };
+
 };
 
 struct RelicTalentMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "hbiii";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0x7A5963FD, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1671256,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x7A5963FD,
+        .Fields             = Fields
+    };
+
 };
 
 struct ResearchBranchMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[6] =
     {
-        static char const* types = "sihbii";
-        static uint8 const arraySizes[6] = { 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 6, 0x58A3876E, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1133729,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 6,
+        .FileFieldCount     = 6,
+        .LayoutHash         = 0x58A3876E,
+        .Fields             = Fields
+    };
+
 };
 
 struct ResearchFieldMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "sbi";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(2, 3, 0x85868B9F, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1133711,
+        .IndexField         = 2,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x85868B9F,
+        .Fields             = Fields
+    };
+
 };
 
 struct ResearchProjectMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[9] =
     {
-        static char const* types = "ssihbbiii";
-        static uint8 const arraySizes[9] = { 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(6, 9, 0xB1CAB80B, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1134090,
+        .IndexField         = 6,
+        .ParentIndexField   = -1,
+        .FieldCount         = 9,
+        .FileFieldCount     = 9,
+        .LayoutHash         = 0xB1CAB80B,
+        .Fields             = Fields
+    };
+
 };
 
 struct ResearchSiteMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "sihi";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x25F7DCC7, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1134091,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x25F7DCC7,
+        .Fields             = Fields
+    };
+
 };
 
 struct ResistancesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "sbi";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xA3EAE5AE, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1135072,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xA3EAE5AE,
+        .Fields             = Fields
+    };
+
 };
 
 struct RewardPackMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[6] =
     {
-        static char const* types = "ifbbii";
-        static uint8 const arraySizes[6] = { 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 6, 0xDB6CC0AB, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1307156,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 6,
+        .FileFieldCount     = 6,
+        .LayoutHash         = 0xDB6CC0AB,
+        .Fields             = Fields
+    };
+
 };
 
 struct RewardPackXCurrencyTypeMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "iii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x217E6712, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1307153,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x217E6712,
+        .Fields             = Fields
+    };
+
 };
 
 struct RewardPackXItemMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "iii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x74F6B9BD, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1307155,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x74F6B9BD,
+        .Fields             = Fields
+    };
+
 };
 
 struct RibbonQualityMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "fffbi";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0xC75DAEA8, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1398908,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0xC75DAEA8,
+        .Fields             = Fields
+    };
+
 };
 
 struct RulesetItemUpgradeMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "ih";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xFB641AE0, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 801749,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xFB641AE0,
+        .Fields             = Fields
+    };
+
 };
 
 struct SDReplacementModelMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "i";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0xE1F906C2, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1712172,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0xE1F906C2,
+        .Fields             = Fields
+    };
+
 };
 
 struct SandboxScalingMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "iii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x5200B7F5, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1776833,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x5200B7F5,
+        .Fields             = Fields
+    };
+
 };
 
 struct ScalingStatDistributionMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "hii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xDED48286, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1141728,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xDED48286,
+        .Fields             = Fields
+    };
+
 };
 
 struct ScenarioMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "shbb";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0xD052232A, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1139062,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0xD052232A,
+        .Fields             = Fields
+    };
+
 };
 
 struct ScenarioEventEntryMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "hb";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x02E80455, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1141065,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x02E80455,
+        .Fields             = Fields
+    };
+
 };
 
 struct ScenarioStepMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[9] =
     {
-        static char const* types = "sshhhbbii";
-        static uint8 const arraySizes[9] = { 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 9, 0x201B0EFC, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1132761,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 9,
+        .FileFieldCount     = 9,
+        .LayoutHash         = 0x201B0EFC,
+        .Fields             = Fields
+    };
+
 };
 
 struct SceneScriptMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "hh";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xC694B81E, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 801754,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xC694B81E,
+        .Fields             = Fields
+    };
+
 };
 
 struct SceneScriptGlobalTextMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "SS";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xB9F8FDF1, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1758036,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xB9F8FDF1,
+        .Fields             = Fields
+    };
+
 };
 
 struct SceneScriptPackageMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "S";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x96663ABF, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 801755,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x96663ABF,
+        .Fields             = Fields
+    };
+
 };
 
 struct SceneScriptPackageMemberMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "hhhb";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x787A715F, types, arraySizes, 0);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 801756,
+        .IndexField         = -1,
+        .ParentIndexField   = 0,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x787A715F,
+        .Fields             = Fields
+    };
+
 };
 
 struct SceneScriptTextMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "SS";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xB9F8FDF1, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1758037,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xB9F8FDF1,
+        .Fields             = Fields
+    };
+
 };
 
 struct ScheduledIntervalMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "iiiii";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0x5DD2FF46, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1327082,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x5DD2FF46,
+        .Fields             = Fields
+    };
+
 };
 
 struct ScheduledWorldStateMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[8] =
     {
-        static char const* types = "iiiiiiii";
-        static uint8 const arraySizes[8] = { 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 8, 0xFCB13A6A, types, arraySizes, 0);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1327083,
+        .IndexField         = -1,
+        .ParentIndexField   = 0,
+        .FieldCount         = 8,
+        .FileFieldCount     = 8,
+        .LayoutHash         = 0xFCB13A6A,
+        .Fields             = Fields
+    };
+
 };
 
 struct ScheduledWorldStateGroupMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "iiiii";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0x21F6EE03, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1327084,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x21F6EE03,
+        .Fields             = Fields
+    };
+
 };
 
 struct ScheduledWorldStateXUniqCatMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "iii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(0, 3, 0x7EFF57FD, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1388724,
+        .IndexField         = 0,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x7EFF57FD,
+        .Fields             = Fields
+    };
+
 };
 
 struct ScreenEffectMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[12] =
     {
-        static char const* types = "sihhhhbbbiii";
-        static uint8 const arraySizes[12] = { 1, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 12, 0x4D5B91C5, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  4, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1302849,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 12,
+        .FileFieldCount     = 12,
+        .LayoutHash         = 0x4D5B91C5,
+        .Fields             = Fields
+    };
+
 };
 
 struct ScreenLocationMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "s";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x96663ABF, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1279416,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x96663ABF,
+        .Fields             = Fields
+    };
+
 };
 
 struct SeamlessSiteMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "i";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0xBFE7B9D3, types, arraySizes, 0);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1328719,
+        .IndexField         = -1,
+        .ParentIndexField   = 0,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0xBFE7B9D3,
+        .Fields             = Fields
+    };
+
 };
 
 struct ServerMessagesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "s";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x1C7A1347, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1301141,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x1C7A1347,
+        .Fields             = Fields
+    };
+
 };
 
 struct ShadowyEffectMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[13] =
     {
-        static char const* types = "iifffffffbbii";
-        static uint8 const arraySizes[13] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 13, 0xE909BB18, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1239844,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 13,
+        .FileFieldCount     = 13,
+        .LayoutHash         = 0xE909BB18,
+        .Fields             = Fields
+    };
+
 };
 
 struct SkillLineMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[8] =
     {
-        static char const* types = "ssshbbii";
-        static uint8 const arraySizes[8] = { 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 8, 0x3F7E88AF, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1240935,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 8,
+        .FileFieldCount     = 8,
+        .LayoutHash         = 0x3F7E88AF,
+        .Fields             = Fields
+    };
+
 };
 
 struct SkillLineAbilityMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[14] =
     {
-        static char const* types = "liiihhhhhbihbb";
-        static uint8 const arraySizes[14] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(1, 14, 0x97B5A653, types, arraySizes, 4);
-        return &instance;
-    }
+        { .Type = FT_LONG,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1266278,
+        .IndexField         = 1,
+        .ParentIndexField   = 4,
+        .FieldCount         = 14,
+        .FileFieldCount     = 14,
+        .LayoutHash         = 0x97B5A653,
+        .Fields             = Fields
+    };
+
 };
 
 struct SkillRaceClassInfoMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[7] =
     {
-        static char const* types = "lhhhbbi";
-        static uint8 const arraySizes[7] = { 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 7, 0x9752C2CE, types, arraySizes, 1);
-        return &instance;
-    }
+        { .Type = FT_LONG,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1240406,
+        .IndexField         = -1,
+        .ParentIndexField   = 1,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0x9752C2CE,
+        .Fields             = Fields
+    };
+
 };
 
 struct SoundAmbienceMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "biii";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 2 };
-        static DB2Meta instance(-1, 4, 0xB073D4B5, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1310628,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0xB073D4B5,
+        .Fields             = Fields
+    };
+
 };
 
 struct SoundAmbienceFlavorMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "iih";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x2C58D929, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1267065,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x2C58D929,
+        .Fields             = Fields
+    };
+
 };
 
 struct SoundBusMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[8] =
     {
-        static char const* types = "fbbbbbih";
-        static uint8 const arraySizes[8] = { 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(6, 8, 0xB2ACDE2A, types, arraySizes, 7);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1310246,
+        .IndexField         = 6,
+        .ParentIndexField   = 7,
+        .FieldCount         = 8,
+        .FileFieldCount     = 8,
+        .LayoutHash         = 0xB2ACDE2A,
+        .Fields             = Fields
+    };
+
 };
 
 struct SoundBusOverrideMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[7] =
     {
-        static char const* types = "ifbbbii";
-        static uint8 const arraySizes[7] = { 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(0, 7, 0x6D887F48, types, arraySizes, 5);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1598732,
+        .IndexField         = 0,
+        .ParentIndexField   = 5,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0x6D887F48,
+        .Fields             = Fields
+    };
+
 };
 
 struct SoundEmitterPillPointsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "fh";
-        static uint8 const arraySizes[2] = { 3, 1 };
-        static DB2Meta instance(-1, 2, 0x41FCF15B, types, arraySizes, 1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1092317,
+        .IndexField         = -1,
+        .ParentIndexField   = 1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x41FCF15B,
+        .Fields             = Fields
+    };
+
 };
 
 struct SoundEmittersMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[12] =
     {
-        static char const* types = "sffhhbbbiiih";
-        static uint8 const arraySizes[12] = { 1, 3, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(8, 12, 0x55A3B17E, types, arraySizes, 11);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1092316,
+        .IndexField         = 8,
+        .ParentIndexField   = 11,
+        .FieldCount         = 12,
+        .FileFieldCount     = 12,
+        .LayoutHash         = 0x55A3B17E,
+        .Fields             = Fields
+    };
+
 };
 
 struct SoundEnvelopeMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[7] =
     {
-        static char const* types = "iihhhbi";
-        static uint8 const arraySizes[7] = { 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 7, 0x5B78031C, types, arraySizes, 0);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1693131,
+        .IndexField         = -1,
+        .ParentIndexField   = 0,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0x5B78031C,
+        .Fields             = Fields
+    };
+
 };
 
 struct SoundFilterMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "s";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x96663ABF, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1271601,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x96663ABF,
+        .Fields             = Fields
+    };
+
 };
 
 struct SoundFilterElemMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "fbb";
-        static uint8 const arraySizes[3] = { 9, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xE17AC589, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  9, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1267066,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xE17AC589,
+        .Fields             = Fields
+    };
+
 };
 
 struct SoundKitMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[16] =
     {
-        static char const* types = "ifffhhbbbfffffhb";
-        static uint8 const arraySizes[16] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(0, 16, 0x0E9CB7AE, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1237434,
+        .IndexField         = 0,
+        .ParentIndexField   = -1,
+        .FieldCount         = 16,
+        .FileFieldCount     = 16,
+        .LayoutHash         = 0x0E9CB7AE,
+        .Fields             = Fields
+    };
+
 };
 
 struct SoundKitAdvancedMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[40] =
     {
-        static char const* types = "ifffffiifbiiiiiiiiiibffffbhffiiibbiiiiii";
-        static uint8 const arraySizes[40] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(0, 40, 0x73F6F023, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1237436,
+        .IndexField         = 0,
+        .ParentIndexField   = -1,
+        .FieldCount         = 40,
+        .FileFieldCount     = 40,
+        .LayoutHash         = 0x73F6F023,
+        .Fields             = Fields
+    };
+
 };
 
 struct SoundKitChildMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "ii";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x2827A3B5, types, arraySizes, 0);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1307289,
+        .IndexField         = -1,
+        .ParentIndexField   = 0,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x2827A3B5,
+        .Fields             = Fields
+    };
+
 };
 
 struct SoundKitEntryMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "iibf";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x6ED6E26F, types, arraySizes, 0);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1237435,
+        .IndexField         = -1,
+        .ParentIndexField   = 0,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x6ED6E26F,
+        .Fields             = Fields
+    };
+
 };
 
 struct SoundKitFallbackMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "ii";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xB1A5106F, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1307288,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xB1A5106F,
+        .Fields             = Fields
+    };
+
 };
 
 struct SoundKitNameMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "s";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x96663ABF, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1665033,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x96663ABF,
+        .Fields             = Fields
+    };
+
 };
 
 struct SoundOverrideMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "hhhb";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0xFB7643F6, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1266542,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0xFB7643F6,
+        .Fields             = Fields
+    };
+
 };
 
 struct SoundProviderPreferencesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[23] =
     {
-        static char const* types = "sfffffffffffffffhhhhhbb";
-        static uint8 const arraySizes[23] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 23, 0x85F218A4, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1279417,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 23,
+        .FileFieldCount     = 23,
+        .LayoutHash         = 0x85F218A4,
+        .Fields             = Fields
+    };
+
 };
 
 struct SourceInfoMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "sbbi";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x7C214135, types, arraySizes, 3);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1313612,
+        .IndexField         = -1,
+        .ParentIndexField   = 3,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x7C214135,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpamMessagesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "s";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x0D4BA7E7, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1117088,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x0D4BA7E7,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpecializationSpellsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[6] =
     {
-        static char const* types = "siihbi";
-        static uint8 const arraySizes[6] = { 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(5, 6, 0xAE3436F3, types, arraySizes, 3);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1240335,
+        .IndexField         = 5,
+        .ParentIndexField   = 3,
+        .FieldCount         = 6,
+        .FileFieldCount     = 6,
+        .LayoutHash         = 0xAE3436F3,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "ssss";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x2273DFFF, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1140089,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x2273DFFF,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellActionBarPrefMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "ih";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x1EF80B2B, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1019373,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x1EF80B2B,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellActivationOverlayMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[8] =
     {
-        static char const* types = "iiifibbi";
-        static uint8 const arraySizes[8] = { 1, 1, 1, 1, 4, 1, 1, 1 };
-        static DB2Meta instance(-1, 8, 0x23568FC7, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  4, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1261603,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 8,
+        .FileFieldCount     = 8,
+        .LayoutHash         = 0x23568FC7,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellAuraOptionsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[8] =
     {
-        static char const* types = "iiihhbbi";
-        static uint8 const arraySizes[8] = { 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 8, 0xE05BE94F, types, arraySizes, 7);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1139952,
+        .IndexField         = -1,
+        .ParentIndexField   = 7,
+        .FieldCount         = 8,
+        .FileFieldCount     = 8,
+        .LayoutHash         = 0xE05BE94F,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellAuraRestrictionsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[10] =
     {
-        static char const* types = "iiiibbbbbi";
-        static uint8 const arraySizes[10] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 10, 0x7CDF3311, types, arraySizes, 9);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 981566,
+        .IndexField         = -1,
+        .ParentIndexField   = 9,
+        .FieldCount         = 10,
+        .FileFieldCount     = 10,
+        .LayoutHash         = 0x7CDF3311,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellAuraVisXChrSpecMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "hh";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xA65B6A4A, types, arraySizes, 1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1280615,
+        .IndexField         = -1,
+        .ParentIndexField   = 1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xA65B6A4A,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellAuraVisibilityMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "bbii";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(2, 4, 0xA549F79C, types, arraySizes, 3);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1280616,
+        .IndexField         = 2,
+        .ParentIndexField   = 3,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0xA549F79C,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellCastTimesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "iih";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x4129C6A4, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1134089,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x4129C6A4,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellCastingRequirementsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[7] =
     {
-        static char const* types = "ihhhbbb";
-        static uint8 const arraySizes[7] = { 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 7, 0xD8B56E5D, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1002166,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0xD8B56E5D,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellCategoriesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[9] =
     {
-        static char const* types = "hhhbbbbbi";
-        static uint8 const arraySizes[9] = { 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 9, 0x14E916CC, types, arraySizes, 8);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1139939,
+        .IndexField         = -1,
+        .ParentIndexField   = 8,
+        .FieldCount         = 9,
+        .FileFieldCount     = 9,
+        .LayoutHash         = 0x14E916CC,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellCategoryMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[6] =
     {
-        static char const* types = "sibbbi";
-        static uint8 const arraySizes[6] = { 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 6, 0xEA60E384, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1280619,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 6,
+        .FileFieldCount     = 6,
+        .LayoutHash         = 0xEA60E384,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellChainEffectsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[60] =
     {
-        static char const* types = "fffiiffffffffffffffffffffffffffffffffffiffffhhhhbbbbbbbbbbii";
-        static uint8 const arraySizes[60] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 3, 1, 1, 1, 1, 1, 1, 1, 11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3 };
-        static DB2Meta instance(-1, 60, 0x4E8FF369, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize = 11, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  3, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1343310,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 60,
+        .FileFieldCount     = 60,
+        .LayoutHash         = 0x4E8FF369,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellClassOptionsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "iibi";
-        static uint8 const arraySizes[4] = { 1, 4, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x80FBD67A, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  4, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 979663,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x80FBD67A,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellCooldownsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "iiibi";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0xCA8D8B3C, types, arraySizes, 4);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1139924,
+        .IndexField         = -1,
+        .ParentIndexField   = 4,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0xCA8D8B3C,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellDescriptionVariablesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "s";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0xA8EDE75B, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1140004,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0xA8EDE75B,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellDispelTypeMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "ssbb";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0xE9DDA799, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1137829,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0xE9DDA799,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellDurationMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "iii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x0D6C9082, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1137828,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x0D6C9082,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellEffectMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[30] =
     {
-        static char const* types = "iiiiiififfiiiiffififfffffiiiii";
-        static uint8 const arraySizes[30] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4, 2, 2, 2, 1 };
-        static DB2Meta instance(0, 30, 0x3244098B, types, arraySizes, 29);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  4, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1140088,
+        .IndexField         = 0,
+        .ParentIndexField   = 29,
+        .FieldCount         = 30,
+        .FileFieldCount     = 30,
+        .LayoutHash         = 0x3244098B,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellEffectEmissionMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "ffhb";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0xC6E61A9B, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1310248,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0xC6E61A9B,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellEquippedItemsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "iiib";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0xCE628176, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1140011,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0xCE628176,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellFlyoutMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[6] =
     {
-        static char const* types = "lssbii";
-        static uint8 const arraySizes[6] = { 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 6, 0x437671BD, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_LONG,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1146819,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 6,
+        .FileFieldCount     = 6,
+        .LayoutHash         = 0x437671BD,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellFlyoutItemMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "ibb";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xF86ADE09, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1134085,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xF86ADE09,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellFocusObjectMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "s";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x96663ABF, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1280620,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x96663ABF,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellInterruptsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "bhiii";
-        static uint8 const arraySizes[5] = { 1, 1, 2, 2, 1 };
-        static DB2Meta instance(-1, 5, 0x2FA8EA94, types, arraySizes, 4);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1139906,
+        .IndexField         = -1,
+        .ParentIndexField   = 4,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x2FA8EA94,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellItemEnchantmentMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[19] =
     {
-        static char const* types = "sifiihhhhhhbbbbbbbi";
-        static uint8 const arraySizes[19] = { 1, 3, 3, 1, 1, 3, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 19, 0x80DEA734, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  3, .IsSigned = false },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  3, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1362771,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 19,
+        .FileFieldCount     = 19,
+        .LayoutHash         = 0x80DEA734,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellItemEnchantmentConditionMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[6] =
     {
-        static char const* types = "ibbbbb";
-        static uint8 const arraySizes[6] = { 5, 5, 5, 5, 5, 5 };
-        static DB2Meta instance(-1, 6, 0xB9C16961, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  5, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  5, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  5, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  5, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  5, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  5, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1121834,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 6,
+        .FileFieldCount     = 6,
+        .LayoutHash         = 0xB9C16961,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellKeyboundOverrideMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "sib";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x6ECA16FC, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1127327,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x6ECA16FC,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellLabelMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "ii";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x68E44736, types, arraySizes, 1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1347275,
+        .IndexField         = -1,
+        .ParentIndexField   = 1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x68E44736,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellLearnSpellMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "iii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x153EBA26, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1001907,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x153EBA26,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellLevelsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[6] =
     {
-        static char const* types = "hhhbbi";
-        static uint8 const arraySizes[6] = { 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 6, 0x9E7D1CCD, types, arraySizes, 5);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1140079,
+        .IndexField         = -1,
+        .ParentIndexField   = 5,
+        .FieldCount         = 6,
+        .FileFieldCount     = 6,
+        .LayoutHash         = 0x9E7D1CCD,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellMechanicMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "s";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0xF2075D8C, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1014438,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0xF2075D8C,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellMiscMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[11] =
     {
-        static char const* types = "hhhbififbii";
-        static uint8 const arraySizes[11] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 14, 1 };
-        static DB2Meta instance(-1, 11, 0xCDC114D5, types, arraySizes, 10);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize = 14, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1003144,
+        .IndexField         = -1,
+        .ParentIndexField   = 10,
+        .FieldCount         = 11,
+        .FileFieldCount     = 11,
+        .LayoutHash         = 0xCDC114D5,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellMissileMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[15] =
     {
-        static char const* types = "ifffffffffffffb";
-        static uint8 const arraySizes[15] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 15, 0x1D35645E, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 897956,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 15,
+        .FileFieldCount     = 15,
+        .LayoutHash         = 0x1D35645E,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellMissileMotionMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "ssbb";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x6B78A45B, types, arraySizes, -1);
-        return &instance;
-    }
-};
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
 
-struct SpellNameMeta
-{
-    static DB2Meta const* Instance()
+    static constexpr DB2Meta Instance =
     {
-        static char const* types = "s";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 2, 0x6B78A45B, types, arraySizes, -1);
-        return &instance;
-    }
+        .FileDataId         = 897955,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x6B78A45B,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellPowerMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[14] =
     {
-        static char const* types = "iffifbbiiiiiii";
-        static uint8 const arraySizes[14] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(7, 14, 0x8E5E46EC, types, arraySizes, 13);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 982806,
+        .IndexField         = 7,
+        .ParentIndexField   = 13,
+        .FieldCount         = 14,
+        .FileFieldCount     = 14,
+        .LayoutHash         = 0x8E5E46EC,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellPowerDifficultyMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "bbi";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(2, 3, 0x74714FF7, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 982804,
+        .IndexField         = 2,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x74714FF7,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellProceduralEffectMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "fbi";
-        static uint8 const arraySizes[3] = { 4, 1, 1 };
-        static DB2Meta instance(2, 3, 0x3E47F4EF, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  4, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1140477,
+        .IndexField         = 2,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x3E47F4EF,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellProcsPerMinuteMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "fb";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x4BC1931B, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1133526,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x4BC1931B,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellProcsPerMinuteModMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "fhbh";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x2503C18B, types, arraySizes, 3);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1133525,
+        .IndexField         = -1,
+        .ParentIndexField   = 3,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x2503C18B,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellRadiusMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "ffff";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0xC12E5C90, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1134584,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0xC12E5C90,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellRangeMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "ssffb";
-        static uint8 const arraySizes[5] = { 1, 1, 2, 2, 1 };
-        static DB2Meta instance(-1, 5, 0xDE2E3F8E, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1146820,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0xDE2E3F8E,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellReagentsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "iih";
-        static uint8 const arraySizes[3] = { 1, 8, 8 };
-        static DB2Meta instance(-1, 3, 0x0463C688, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  8, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  8, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 841946,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x0463C688,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellReagentsCurrencyMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "ihh";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x90A5E5D2, types, arraySizes, 0);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1135239,
+        .IndexField         = -1,
+        .ParentIndexField   = 0,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x90A5E5D2,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellScalingMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "ihiii";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0xF67A5719, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1139940,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0xF67A5719,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellShapeshiftMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "iiib";
-        static uint8 const arraySizes[4] = { 1, 2, 2, 1 };
-        static DB2Meta instance(-1, 4, 0xA461C24D, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1139929,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0xA461C24D,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellShapeshiftFormMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[10] =
     {
-        static char const* types = "sfihhbbiii";
-        static uint8 const arraySizes[10] = { 1, 1, 1, 1, 1, 1, 1, 1, 4, 8 };
-        static DB2Meta instance(-1, 10, 0x130819AF, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  4, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  8, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1280618,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 10,
+        .FileFieldCount     = 10,
+        .LayoutHash         = 0x130819AF,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellSpecialUnitEffectMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "hi";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x76989615, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1268903,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x76989615,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellTargetRestrictionsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[8] =
     {
-        static char const* types = "ffihbbii";
-        static uint8 const arraySizes[8] = { 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 8, 0x7B330026, types, arraySizes, 7);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1139993,
+        .IndexField         = -1,
+        .ParentIndexField   = 7,
+        .FieldCount         = 8,
+        .FileFieldCount     = 8,
+        .LayoutHash         = 0x7B330026,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellTotemsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "iih";
-        static uint8 const arraySizes[3] = { 1, 2, 2 };
-        static DB2Meta instance(-1, 3, 0xEC0C4866, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  2, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1002162,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xEC0C4866,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellVisualMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[14] =
     {
-        static char const* types = "ffihbbiiiihiii";
-        static uint8 const arraySizes[14] = { 3, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 14, 0x1C1301D2, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 897952,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 14,
+        .FileFieldCount     = 14,
+        .LayoutHash         = 0x1C1301D2,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellVisualAnimMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "hhh";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x0ABD7A19, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1140479,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x0ABD7A19,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellVisualColorEffectMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[11] =
     {
-        static char const* types = "fifhhhhhbbi";
-        static uint8 const arraySizes[11] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 11, 0x7E5B2E66, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1094006,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 11,
+        .FileFieldCount     = 11,
+        .LayoutHash         = 0x7E5B2E66,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellVisualEffectNameMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[13] =
     {
-        static char const* types = "ffffffiiibiii";
-        static uint8 const arraySizes[13] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 13, 0xB930A934, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 897948,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 13,
+        .FileFieldCount     = 13,
+        .LayoutHash         = 0xB930A934,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellVisualEventMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[9] =
     {
-        static char const* types = "iiiiiiiii";
-        static uint8 const arraySizes[9] = { 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 9, 0xAE75BC3C, types, arraySizes, 8);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1685317,
+        .IndexField         = -1,
+        .ParentIndexField   = 8,
+        .FieldCount         = 9,
+        .FileFieldCount     = 9,
+        .LayoutHash         = 0xAE75BC3C,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellVisualKitMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "ibihh";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0xDC04F488, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 897949,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0xDC04F488,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellVisualKitAreaModelMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[6] =
     {
-        static char const* types = "ifffhb";
-        static uint8 const arraySizes[6] = { 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 6, 0xBE76E593, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 897951,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 6,
+        .FileFieldCount     = 6,
+        .LayoutHash         = 0xBE76E593,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellVisualKitEffectMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "iii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xB78084B7, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1140480,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xB78084B7,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellVisualKitModelAttachMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[22] =
     {
-        static char const* types = "ffihbbhffffffffhhhhifi";
-        static uint8 const arraySizes[22] = { 3, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(2, 22, 0xBCE18649, types, arraySizes, 21);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 897953,
+        .IndexField         = 2,
+        .ParentIndexField   = 21,
+        .FieldCount         = 22,
+        .FileFieldCount     = 22,
+        .LayoutHash         = 0xBCE18649,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellVisualMissileMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[16] =
     {
-        static char const* types = "iiiffhhhhhbbiiih";
-        static uint8 const arraySizes[16] = { 1, 1, 1, 3, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(12, 16, 0x00BA67A5, types, arraySizes, 15);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 897954,
+        .IndexField         = 12,
+        .ParentIndexField   = 15,
+        .FieldCount         = 16,
+        .FileFieldCount     = 16,
+        .LayoutHash         = 0x00BA67A5,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellXDescriptionVariablesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "ii";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xB08E6876, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1724949,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xB08E6876,
+        .Fields             = Fields
+    };
+
 };
 
 struct SpellXSpellVisualMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[13] =
     {
-        static char const* types = "iifhhhhiibbbi";
-        static uint8 const arraySizes[13] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(1, 13, 0x4F4B8A2A, types, arraySizes, 12);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1101657,
+        .IndexField         = 1,
+        .ParentIndexField   = 12,
+        .FieldCount         = 13,
+        .FileFieldCount     = 13,
+        .LayoutHash         = 0x4F4B8A2A,
+        .Fields             = Fields
+    };
+
 };
 
 struct StartupFilesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "iii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x51FEBBB5, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1604265,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x51FEBBB5,
+        .Fields             = Fields
+    };
+
 };
 
 struct Startup_StringsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "ss";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xF8CDDEE7, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1375805,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xF8CDDEE7,
+        .Fields             = Fields
+    };
+
 };
 
 struct StationeryMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "bii";
-        static uint8 const arraySizes[3] = { 1, 1, 2 };
-        static DB2Meta instance(-1, 3, 0x20F6BABD, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1140758,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x20F6BABD,
+        .Fields             = Fields
+    };
+
 };
 
 struct SummonPropertiesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "iiiii";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0xFB8338FC, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1345276,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0xFB8338FC,
+        .Fields             = Fields
+    };
+
 };
 
 struct TactKeyMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "b";
-        static uint8 const arraySizes[1] = { 16 };
-        static DB2Meta instance(-1, 1, 0xF0F98B62, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize = 16, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1302850,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0xF0F98B62,
+        .Fields             = Fields
+    };
+
 };
 
 struct TactKeyLookupMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "b";
-        static uint8 const arraySizes[1] = { 8 };
-        static DB2Meta instance(-1, 1, 0x3C1AC92A, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  8, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1302851,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x3C1AC92A,
+        .Fields             = Fields
+    };
+
 };
 
 struct TalentMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[9] =
     {
-        static char const* types = "siihbbbbb";
-        static uint8 const arraySizes[9] = { 1, 1, 1, 1, 1, 1, 1, 2, 1 };
-        static DB2Meta instance(-1, 9, 0xE8850B48, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  2, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1369062,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 9,
+        .FileFieldCount     = 9,
+        .LayoutHash         = 0xE8850B48,
+        .Fields             = Fields
+    };
+
 };
 
 struct TaxiNodesMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[12] =
     {
-        static char const* types = "sfifffhhhbii";
-        static uint8 const arraySizes[12] = { 1, 3, 2, 2, 1, 2, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 12, 0xB46C6A8B, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1068100,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 12,
+        .FileFieldCount     = 12,
+        .LayoutHash         = 0xB46C6A8B,
+        .Fields             = Fields
+    };
+
 };
 
 struct TaxiPathMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "hhii";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(2, 4, 0xF44E2BF5, types, arraySizes, 0);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1067802,
+        .IndexField         = 2,
+        .ParentIndexField   = 0,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0xF44E2BF5,
+        .Fields             = Fields
+    };
+
 };
 
 struct TaxiPathNodeMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[9] =
     {
-        static char const* types = "fhhbibihh";
-        static uint8 const arraySizes[9] = { 3, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(4, 9, 0xD38E8C01, types, arraySizes, 1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1000437,
+        .IndexField         = 4,
+        .ParentIndexField   = 1,
+        .FieldCount         = 9,
+        .FileFieldCount     = 9,
+        .LayoutHash         = 0xD38E8C01,
+        .Fields             = Fields
+    };
+
 };
 
 struct TerrainMaterialMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "bii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x19D9496F, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1307290,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x19D9496F,
+        .Fields             = Fields
+    };
+
 };
 
 struct TerrainTypeMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "shhbb";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0x4FE20345, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1310249,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x4FE20345,
+        .Fields             = Fields
+    };
+
 };
 
 struct TerrainTypeSoundsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "s";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0xE4923C1F, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1284822,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0xE4923C1F,
+        .Fields             = Fields
+    };
+
 };
 
 struct TextureBlendSetMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[10] =
     {
-        static char const* types = "ifffffbbbb";
-        static uint8 const arraySizes[10] = { 3, 3, 3, 3, 3, 4, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 10, 0xA2323E0C, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  4, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1328721,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 10,
+        .FileFieldCount     = 10,
+        .LayoutHash         = 0xA2323E0C,
+        .Fields             = Fields
+    };
+
 };
 
 struct TextureFileDataMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "iib";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(0, 3, 0xE0790D00, types, arraySizes, 1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 982459,
+        .IndexField         = 0,
+        .ParentIndexField   = 1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xE0790D00,
+        .Fields             = Fields
+    };
+
 };
 
 struct TotemCategoryMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "sib";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x20B9177A, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1134586,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x20B9177A,
+        .Fields             = Fields
+    };
+
 };
 
 struct ToyMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "sibbi";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(4, 5, 0x5409C5EA, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 988200,
+        .IndexField         = 4,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x5409C5EA,
+        .Fields             = Fields
+    };
+
 };
 
 struct TradeSkillCategoryMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "shhhb";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0x5D3ADD4D, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1301101,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x5D3ADD4D,
+        .Fields             = Fields
+    };
+
 };
 
 struct TradeSkillItemMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "hb";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xFDE283DA, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1329070,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xFDE283DA,
+        .Fields             = Fields
+    };
+
 };
 
 struct TransformMatrixMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "fffff";
-        static uint8 const arraySizes[5] = { 3, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0xB6A2C431, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1338702,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0xB6A2C431,
+        .Fields             = Fields
+    };
+
 };
 
 struct TransmogHolidayMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "ii";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(0, 2, 0xB420EB18, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1589454,
+        .IndexField         = 0,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xB420EB18,
+        .Fields             = Fields
+    };
+
 };
 
 struct TransmogSetMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[10] =
     {
-        static char const* types = "shhbiiiiii";
-        static uint8 const arraySizes[10] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(4, 10, 0xBEDFD7D1, types, arraySizes, 1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1376213,
+        .IndexField         = 4,
+        .ParentIndexField   = 1,
+        .FieldCount         = 10,
+        .FileFieldCount     = 10,
+        .LayoutHash         = 0xBEDFD7D1,
+        .Fields             = Fields
+    };
+
 };
 
 struct TransmogSetGroupMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "si";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(1, 2, 0xCD072FE5, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1576116,
+        .IndexField         = 1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xCD072FE5,
+        .Fields             = Fields
+    };
+
 };
 
 struct TransmogSetItemMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "iiii";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(0, 4, 0x0E96B3A2, types, arraySizes, 1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1376212,
+        .IndexField         = 0,
+        .ParentIndexField   = 1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x0E96B3A2,
+        .Fields             = Fields
+    };
+
 };
 
 struct TransportAnimationMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "ifbi";
-        static uint8 const arraySizes[4] = { 1, 3, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x099987ED, types, arraySizes, 3);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1140686,
+        .IndexField         = -1,
+        .ParentIndexField   = 3,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x099987ED,
+        .Fields             = Fields
+    };
+
 };
 
 struct TransportPhysicsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[10] =
     {
-        static char const* types = "ffffffffff";
-        static uint8 const arraySizes[10] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 10, 0x2C1FB208, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1121973,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 10,
+        .FileFieldCount     = 10,
+        .LayoutHash         = 0x2C1FB208,
+        .Fields             = Fields
+    };
+
 };
 
 struct TransportRotationMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "ifi";
-        static uint8 const arraySizes[3] = { 1, 4, 1 };
-        static DB2Meta instance(-1, 3, 0x72035AA9, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_FLOAT,               .ArraySize =  4, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1140687,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x72035AA9,
+        .Fields             = Fields
+    };
+
 };
 
 struct TrophyMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "shbi";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0xE16151C5, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 975024,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0xE16151C5,
+        .Fields             = Fields
+    };
+
 };
 
 struct UIExpansionDisplayInfoMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "iii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x73DFDEC5, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1729547,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x73DFDEC5,
+        .Fields             = Fields
+    };
+
 };
 
 struct UIExpansionDisplayInfoIconMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "sii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x331022F2, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1729546,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x331022F2,
+        .Fields             = Fields
+    };
+
 };
 
 struct UiCamFbackTransmogChrRaceMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "hbbbb";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0x9FB4CC78, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1261406,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x9FB4CC78,
+        .Fields             = Fields
+    };
+
 };
 
 struct UiCamFbackTransmogWeaponMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "hbbb";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x020890B7, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1261407,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x020890B7,
+        .Fields             = Fields
+    };
+
 };
 
 struct UiCameraMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[9] =
     {
-        static char const* types = "sfffhbbbi";
-        static uint8 const arraySizes[9] = { 1, 3, 3, 3, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 9, 0xCA6C98D4, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1120287,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 9,
+        .FileFieldCount     = 9,
+        .LayoutHash         = 0xCA6C98D4,
+        .Fields             = Fields
+    };
+
 };
 
 struct UiCameraTypeMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "sii";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x644732AE, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1120288,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x644732AE,
+        .Fields             = Fields
+    };
+
 };
 
 struct UiMapPOIMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[7] =
     {
-        static char const* types = "ifiihhi";
-        static uint8 const arraySizes[7] = { 1, 3, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(6, 7, 0x559E1F11, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1445708,
+        .IndexField         = 6,
+        .ParentIndexField   = -1,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0x559E1F11,
+        .Fields             = Fields
+    };
+
 };
 
 struct UiModelSceneMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "bb";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xA7D62B8A, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1548215,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xA7D62B8A,
+        .Fields             = Fields
+    };
+
 };
 
 struct UiModelSceneActorMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[10] =
     {
-        static char const* types = "sfffffbiii";
-        static uint8 const arraySizes[10] = { 1, 3, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(7, 10, 0x679AC95F, types, arraySizes, 9);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1548214,
+        .IndexField         = 7,
+        .ParentIndexField   = 9,
+        .FieldCount         = 10,
+        .FileFieldCount     = 10,
+        .LayoutHash         = 0x679AC95F,
+        .Fields             = Fields
+    };
+
 };
 
 struct UiModelSceneActorDisplayMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "fffii";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0x6137F4BE, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1548216,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x6137F4BE,
+        .Fields             = Fields
+    };
+
 };
 
 struct UiModelSceneCameraMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[16] =
     {
-        static char const* types = "sfffffffffffbbii";
-        static uint8 const arraySizes[16] = { 1, 3, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(14, 16, 0xC58AA5EC, types, arraySizes, 15);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1548213,
+        .IndexField         = 14,
+        .ParentIndexField   = 15,
+        .FieldCount         = 16,
+        .FileFieldCount     = 16,
+        .LayoutHash         = 0xC58AA5EC,
+        .Fields             = Fields
+    };
+
 };
 
 struct UiTextureAtlasMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "ihh";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x9879592A, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 897470,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x9879592A,
+        .Fields             = Fields
+    };
+
 };
 
 struct UiTextureAtlasMemberMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[8] =
     {
-        static char const* types = "sihhhhhb";
-        static uint8 const arraySizes[8] = { 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(1, 8, 0x81E2055F, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 897532,
+        .IndexField         = 1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 8,
+        .FileFieldCount     = 8,
+        .LayoutHash         = 0x81E2055F,
+        .Fields             = Fields
+    };
+
 };
 
 struct UiTextureKitMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "s";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x2C7E0372, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 939159,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x2C7E0372,
+        .Fields             = Fields
+    };
+
 };
 
 struct UnitBloodMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[6] =
     {
-        static char const* types = "iiiiii";
-        static uint8 const arraySizes[6] = { 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 6, 0x4689A9A0, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1284821,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 6,
+        .FileFieldCount     = 6,
+        .LayoutHash         = 0x4689A9A0,
+        .Fields             = Fields
+    };
+
 };
 
 struct UnitBloodLevelsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "b";
-        static uint8 const arraySizes[1] = { 3 };
-        static DB2Meta instance(-1, 1, 0x31A6BD58, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  3, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1268904,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x31A6BD58,
+        .Fields             = Fields
+    };
+
 };
 
 struct UnitConditionMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "ibbb";
-        static uint8 const arraySizes[4] = { 8, 1, 8, 8 };
-        static DB2Meta instance(-1, 4, 0x62802D9C, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  8, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  8, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  8, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1120959,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x62802D9C,
+        .Fields             = Fields
+    };
+
 };
 
 struct UnitPowerBarMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[16] =
     {
-        static char const* types = "ssssffiiffhhbbii";
-        static uint8 const arraySizes[16] = { 1, 1, 1, 1, 1, 1, 6, 6, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 16, 0x626C94CD, types, arraySizes, -1);
-        return &instance;
-    }
-};
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  6, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  6, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
 
-struct UnitTestMeta
-{
-    static DB2Meta const* Instance()
+    static constexpr DB2Meta Instance =
     {
-        static char const* types = "ssiii";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(2, 5, 0x63B4527B, types, arraySizes, -1);
-        return &instance;
-    }
+        .FileDataId         = 1237753,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 16,
+        .FileFieldCount     = 16,
+        .LayoutHash         = 0x626C94CD,
+        .Fields             = Fields
+    };
+
 };
 
 struct VehicleMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[18] =
     {
-        static char const* types = "ifffffffffffhhhbbi";
-        static uint8 const arraySizes[18] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 3, 1, 1, 1 };
-        static DB2Meta instance(-1, 18, 0x1606C582, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  8, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  3, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1368621,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 18,
+        .FileFieldCount     = 18,
+        .LayoutHash         = 0x1606C582,
+        .Fields             = Fields
+    };
+
 };
 
 struct VehicleSeatMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[61] =
     {
-        static char const* types = "iiiffffffffffffffffffffffffffffffihhhhhhhhhhhhhhhhhhhbbbbbbii";
-        static uint8 const arraySizes[61] = { 1, 1, 1, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 61, 0x242E0ECD, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1345447,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 61,
+        .FileFieldCount     = 61,
+        .LayoutHash         = 0x242E0ECD,
+        .Fields             = Fields
+    };
+
 };
 
 struct VehicleUIIndSeatMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "ffbh";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x5F688502, types, arraySizes, 3);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1279741,
+        .IndexField         = -1,
+        .ParentIndexField   = 3,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x5F688502,
+        .Fields             = Fields
+    };
+
 };
 
 struct VehicleUIIndicatorMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "i";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0x68486100, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1279740,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0x68486100,
+        .Fields             = Fields
+    };
+
 };
 
 struct VignetteMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[7] =
     {
-        static char const* types = "sffiiii";
-        static uint8 const arraySizes[7] = { 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 7, 0x52E3B381, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 892861,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0x52E3B381,
+        .Fields             = Fields
+    };
+
 };
 
 struct VirtualAttachmentMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "sh";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0xEC767C57, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1634482,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0xEC767C57,
+        .Fields             = Fields
+    };
+
 };
 
 struct VirtualAttachmentCustomizationMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "ihh";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xC354C931, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1634480,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xC354C931,
+        .Fields             = Fields
+    };
+
 };
 
 struct VocalUISoundsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "bbbi";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 2 };
-        static DB2Meta instance(-1, 4, 0xED48CFA9, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1267067,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0xED48CFA9,
+        .Fields             = Fields
+    };
+
 };
 
 struct WMOAreaTableMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[15] =
     {
-        static char const* types = "sihhhhhhbbbbiih";
-        static uint8 const arraySizes[15] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(12, 15, 0x4616C893, types, arraySizes, 14);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1355528,
+        .IndexField         = 12,
+        .ParentIndexField   = 14,
+        .FieldCount         = 15,
+        .FileFieldCount     = 15,
+        .LayoutHash         = 0x4616C893,
+        .Fields             = Fields
+    };
+
 };
 
 struct WMOMinimapTextureMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "ihbbh";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0x8F4AE3C0, types, arraySizes, 4);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1323241,
+        .IndexField         = -1,
+        .ParentIndexField   = 4,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0x8F4AE3C0,
+        .Fields             = Fields
+    };
+
 };
 
 struct WbAccessControlListMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[5] =
     {
-        static char const* types = "shbbb";
-        static uint8 const arraySizes[5] = { 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 5, 0xBE044710, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 879634,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 5,
+        .FileFieldCount     = 5,
+        .LayoutHash         = 0xBE044710,
+        .Fields             = Fields
+    };
+
 };
 
 struct WbCertWhitelistMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "sbbb";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x01D13030, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 879591,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x01D13030,
+        .Fields             = Fields
+    };
+
 };
 
 struct WeaponImpactSoundsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[7] =
     {
-        static char const* types = "bbbiiii";
-        static uint8 const arraySizes[7] = { 1, 1, 1, 11, 11, 11, 11 };
-        static DB2Meta instance(-1, 7, 0x774C043A, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize = 11, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize = 11, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize = 11, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize = 11, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1267648,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0x774C043A,
+        .Fields             = Fields
+    };
+
 };
 
 struct WeaponSwingSounds2Meta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "bbi";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xD45347C3, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1267068,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xD45347C3,
+        .Fields             = Fields
+    };
+
 };
 
 struct WeaponTrailMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[9] =
     {
-        static char const* types = "ifffiffff";
-        static uint8 const arraySizes[9] = { 1, 1, 1, 1, 3, 3, 3, 3, 3 };
-        static DB2Meta instance(-1, 9, 0x49754C60, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 982461,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 9,
+        .FileFieldCount     = 9,
+        .LayoutHash         = 0x49754C60,
+        .Fields             = Fields
+    };
+
 };
 
 struct WeaponTrailModelDefMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "ihh";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x7DE7C508, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1239843,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x7DE7C508,
+        .Fields             = Fields
+    };
+
 };
 
 struct WeaponTrailParamMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[10] =
     {
-        static char const* types = "fffffbbbbh";
-        static uint8 const arraySizes[10] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 10, 0x9B0F7200, types, arraySizes, 9);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1239842,
+        .IndexField         = -1,
+        .ParentIndexField   = 9,
+        .FieldCount         = 10,
+        .FileFieldCount     = 10,
+        .LayoutHash         = 0x9B0F7200,
+        .Fields             = Fields
+    };
+
 };
 
 struct WeatherMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[14] =
     {
-        static char const* types = "ffffffffhbbbii";
-        static uint8 const arraySizes[14] = { 2, 1, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 14, 0x7C160B07, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1343311,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 14,
+        .FileFieldCount     = 14,
+        .LayoutHash         = 0x7C160B07,
+        .Fields             = Fields
+    };
+
 };
 
 struct WindSettingsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[10] =
     {
-        static char const* types = "fffffffffb";
-        static uint8 const arraySizes[10] = { 1, 3, 1, 1, 3, 1, 3, 1, 1, 1 };
-        static DB2Meta instance(-1, 10, 0x5308550C, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 943871,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 10,
+        .FileFieldCount     = 10,
+        .LayoutHash         = 0x5308550C,
+        .Fields             = Fields
+    };
+
 };
 
 struct WorldBossLockoutMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[2] =
     {
-        static char const* types = "sh";
-        static uint8 const arraySizes[2] = { 1, 1 };
-        static DB2Meta instance(-1, 2, 0x4D7103A0, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 975279,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 2,
+        .FileFieldCount     = 2,
+        .LayoutHash         = 0x4D7103A0,
+        .Fields             = Fields
+    };
+
 };
 
 struct WorldChunkSoundsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[6] =
     {
-        static char const* types = "hbbbbb";
-        static uint8 const arraySizes[6] = { 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 6, 0xD06AA126, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1267069,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 6,
+        .FileFieldCount     = 6,
+        .LayoutHash         = 0xD06AA126,
+        .Fields             = Fields
+    };
+
 };
 
 struct WorldEffectMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[6] =
     {
-        static char const* types = "ihbbii";
-        static uint8 const arraySizes[6] = { 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 6, 0x2E9B9BFD, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1343312,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 6,
+        .FileFieldCount     = 6,
+        .LayoutHash         = 0x2E9B9BFD,
+        .Fields             = Fields
+    };
+
 };
 
 struct WorldElapsedTimerMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "sbb";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x6C026FDE, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1135240,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x6C026FDE,
+        .Fields             = Fields
+    };
+
 };
 
 struct WorldMapAreaMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[17] =
     {
-        static char const* types = "Sffffihhhhhbbbbii";
-        static uint8 const arraySizes[17] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(15, 17, 0xC7E90019, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1374382,
+        .IndexField         = 15,
+        .ParentIndexField   = -1,
+        .FieldCount         = 17,
+        .FileFieldCount     = 17,
+        .LayoutHash         = 0xC7E90019,
+        .Fields             = Fields
+    };
+
 };
 
 struct WorldMapContinentMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[11] =
     {
-        static char const* types = "ffffhhbbbbb";
-        static uint8 const arraySizes[11] = { 2, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 11, 0x8F75E077, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1343594,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 11,
+        .FileFieldCount     = 11,
+        .LayoutHash         = 0x8F75E077,
+        .Fields             = Fields
+    };
+
 };
 
 struct WorldMapOverlayMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[14] =
     {
-        static char const* types = "Sihhiiiiiiiiii";
-        static uint8 const arraySizes[14] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4 };
-        static DB2Meta instance(1, 14, 0xDC4B6AF3, types, arraySizes, 4);
-        return &instance;
-    }
+        { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  4, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1134579,
+        .IndexField         = 1,
+        .ParentIndexField   = 4,
+        .FieldCount         = 14,
+        .FileFieldCount     = 14,
+        .LayoutHash         = 0xDC4B6AF3,
+        .Fields             = Fields
+    };
+
 };
 
 struct WorldMapTransformsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[10] =
     {
-        static char const* types = "fffhhhhhbi";
-        static uint8 const arraySizes[10] = { 6, 2, 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 10, 0x99FB4B71, types, arraySizes, 3);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  6, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned = false },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1310630,
+        .IndexField         = -1,
+        .ParentIndexField   = 3,
+        .FieldCount         = 10,
+        .FileFieldCount     = 10,
+        .LayoutHash         = 0x99FB4B71,
+        .Fields             = Fields
+    };
+
 };
 
 struct WorldSafeLocsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "sffh";
-        static uint8 const arraySizes[4] = { 1, 3, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x605EA8A6, types, arraySizes, 3);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_FLOAT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned = false },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1369425,
+        .IndexField         = -1,
+        .ParentIndexField   = 3,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x605EA8A6,
+        .Fields             = Fields
+    };
+
 };
 
 struct WorldStateExpressionMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[1] =
     {
-        static char const* types = "S";
-        static uint8 const arraySizes[1] = { 1 };
-        static DB2Meta instance(-1, 1, 0xA69C9812, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING_NOT_LOCALIZED, .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1332558,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 1,
+        .FileFieldCount     = 1,
+        .LayoutHash         = 0xA69C9812,
+        .Fields             = Fields
+    };
+
 };
 
 struct WorldStateUIMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[17] =
     {
-        static char const* types = "ssssshhhhhhbbbiii";
-        static uint8 const arraySizes[17] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(14, 17, 0x70808977, types, arraySizes, 5);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  3, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1343596,
+        .IndexField         = 14,
+        .ParentIndexField   = 5,
+        .FieldCount         = 17,
+        .FileFieldCount     = 17,
+        .LayoutHash         = 0x70808977,
+        .Fields             = Fields
+    };
+
 };
 
 struct WorldStateZoneSoundsMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[8] =
     {
-        static char const* types = "ihhhhhhb";
-        static uint8 const arraySizes[8] = { 1, 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 8, 0xB9572D3D, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1266941,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 8,
+        .FileFieldCount     = 8,
+        .LayoutHash         = 0xB9572D3D,
+        .Fields             = Fields
+    };
+
 };
 
 struct World_PVP_AreaMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[7] =
     {
-        static char const* types = "hhhhhbb";
-        static uint8 const arraySizes[7] = { 1, 1, 1, 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 7, 0x6FBBF76B, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1310255,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 7,
+        .FileFieldCount     = 7,
+        .LayoutHash         = 0x6FBBF76B,
+        .Fields             = Fields
+    };
+
 };
 
 struct ZoneIntroMusicTableMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "shbi";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0x1F8417ED, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1310251,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x1F8417ED,
+        .Fields             = Fields
+    };
+
 };
 
 struct ZoneLightMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "shh";
-        static uint8 const arraySizes[3] = { 1, 1, 1 };
-        static DB2Meta instance(-1, 3, 0x3C11F38B, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1310253,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0x3C11F38B,
+        .Fields             = Fields
+    };
+
 };
 
 struct ZoneLightPointMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[3] =
     {
-        static char const* types = "fbh";
-        static uint8 const arraySizes[3] = { 2, 1, 1 };
-        static DB2Meta instance(-1, 3, 0xEF93DC50, types, arraySizes, 2);
-        return &instance;
-    }
+        { .Type = FT_FLOAT,               .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_SHORT,               .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1310256,
+        .IndexField         = -1,
+        .ParentIndexField   = 2,
+        .FieldCount         = 3,
+        .FileFieldCount     = 3,
+        .LayoutHash         = 0xEF93DC50,
+        .Fields             = Fields
+    };
+
 };
 
 struct ZoneMusicMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "siii";
-        static uint8 const arraySizes[4] = { 1, 2, 2, 2 };
-        static DB2Meta instance(-1, 4, 0x9E2B332D, types, arraySizes, -1);
-        return &instance;
-    }
+        { .Type = FT_STRING,              .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  2, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1310254,
+        .IndexField         = -1,
+        .ParentIndexField   = -1,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0x9E2B332D,
+        .Fields             = Fields
+    };
+
 };
 
 struct ZoneStoryMeta
 {
-    static DB2Meta const* Instance()
+    static constexpr DB2MetaField Fields[4] =
     {
-        static char const* types = "iibi";
-        static uint8 const arraySizes[4] = { 1, 1, 1, 1 };
-        static DB2Meta instance(-1, 4, 0xEE16D6F3, types, arraySizes, 3);
-        return &instance;
-    }
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_BYTE,                .ArraySize =  1, .IsSigned =  true },
+        { .Type = FT_INT,                 .ArraySize =  1, .IsSigned =  true },
+    };
+
+    static constexpr DB2Meta Instance =
+    {
+        .FileDataId         = 1797864,
+        .IndexField         = -1,
+        .ParentIndexField   = 3,
+        .FieldCount         = 4,
+        .FileFieldCount     = 4,
+        .LayoutHash         = 0xEE16D6F3,
+        .Fields             = Fields
+    };
+
 };
 
-#endif // DB2Metadata_h__
+#endif // TRINITYCORE_DB2_METADATA_H

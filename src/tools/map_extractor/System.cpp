@@ -53,7 +53,6 @@ std::shared_ptr<CASC::Storage> CascStorage;
 struct MapEntry
 {
     uint32 Id = 0;
-    int32 WdtFileDataId = 0;
     std::string Name;
     std::string Directory;
 };
@@ -290,7 +289,6 @@ void ReadMapDBC()
 
         MapEntry map;
         map.Id = record.GetId();
-        map.WdtFileDataId = record.GetInt32("WdtFileDataID");
         map.Name = record.GetString("MapName");
         map.Directory = record.GetString("Directory");
         idToIndex[map.Id] = map_ids.size();
@@ -305,14 +303,11 @@ void ReadMapDBC()
         {
             MapEntry map;
             map.Id = copy.NewRowId;
-            map.WdtFileDataId = map_ids[itr->second].WdtFileDataId;
             map.Name = map_ids[itr->second].Name;
             map.Directory = map_ids[itr->second].Directory;
             map_ids.push_back(map);
         }
     }
-
-    std::erase_if(map_ids, [](MapEntry const& map) { return !map.WdtFileDataId; });
 
     printf("Done! (" SZFMTD " maps loaded)\n", map_ids.size());
 }
@@ -1101,7 +1096,8 @@ void ExtractMaps(uint32 build)
         // Loadup map grid data
         ChunkedFile wdt;
         std::bitset<(WDT_MAP_SIZE) * (WDT_MAP_SIZE)> existingTiles;
-        if (wdt.loadFile(CascStorage, map_ids[z].WdtFileDataId, Trinity::StringFormat("WDT for map {}", map_ids[z].Id), false))
+        std::string fileName = Trinity::StringFormat("World\\Maps\\{}\\{}.wdt", map_ids[z].Directory.c_str(), map_ids[z].Directory.c_str());
+        if (wdt.loadFile(CascStorage, fileName, false))
         {
             FileChunk const* mphd = wdt.GetChunk("MPHD");
             FileChunk const* main = wdt.GetChunk("MAIN");
@@ -1203,16 +1199,6 @@ bool ExtractDB2File(uint32 fileDataId, char const* cascFileName, int locale, boo
         return false;
     }
 
-    DB2FileLoader db2;
-    try
-    {
-        db2.LoadHeaders(&source, nullptr);
-    }
-    catch (std::exception const& e)
-    {
-        printf("Can't read DB2 headers of '%s': %s\n", cascFileName, e.what());
-        return false;
-    }
 
     std::string outputFileName = outputPath.string();
     auto output = Trinity::make_unique_ptr_with_deleter<&::fclose>(fopen(outputFileName.c_str(), "wb"));
@@ -1222,26 +1208,10 @@ bool ExtractDB2File(uint32 fileDataId, char const* cascFileName, int locale, boo
         return false;
     }
 
-    DB2Header header = db2.GetHeader();
-
-    int64 posAfterHeaders = 0;
-    posAfterHeaders += fwrite(&header, 1, sizeof(header), output.get());
-
-    // erase TactId from header if key is known
-    for (uint32 i = 0; i < header.SectionCount; ++i)
-    {
-        DB2SectionHeader sectionHeader = db2.GetSectionHeader(i);
-        if (sectionHeader.TactId && CascStorage->HasTactKey(sectionHeader.TactId))
-            sectionHeader.TactId = DUMMY_KNOWN_TACT_ID;
-
-        posAfterHeaders += fwrite(&sectionHeader, 1, sizeof(sectionHeader), output.get());
-    }
 
     char buffer[0x10000];
     uint32 readBatchSize = 0x10000;
     uint32 readBytes;
-    source.SetPosition(posAfterHeaders);
-
     do
     {
         readBytes = 0;
@@ -1345,25 +1315,37 @@ void ExtractGameTables()
 
     static constexpr DB2FileInfo GameTables[] =
     {
+        { .FileDataId = 1385707, .Name = "ArmorMitigationByLvl.txt" },
         { .FileDataId = 1582086, .Name = "ArtifactKnowledgeMultiplier.txt" },
         { .FileDataId = 1391662, .Name = "ArtifactLevelXP.txt" },
         { .FileDataId = 1391663, .Name = "BarberShopCostBase.txt" },
         { .FileDataId = 1391664, .Name = "BaseMp.txt" },
-        { .FileDataId = 4494528, .Name = "BaseProfessionRatings.txt" },
         { .FileDataId = 1391665, .Name = "BattlePetTypeDamageMod.txt" },
         { .FileDataId = 1391666, .Name = "BattlePetXP.txt" },
+        { .FileDataId = 1391667, .Name = "ChallengeModeDamage.txt" },
+        { .FileDataId = 1391668, .Name = "ChallengeModeHealth.txt" },
         { .FileDataId = 1391669, .Name = "CombatRatings.txt" },
         { .FileDataId = 1391670, .Name = "CombatRatingsMultByILvl.txt" },
         { .FileDataId = 1391671, .Name = "HonorLevel.txt" },
         { .FileDataId = 1391642, .Name = "HpPerSta.txt" },
-        { .FileDataId = 2012881, .Name = "ItemLevelByLevel.txt" },
-        { .FileDataId = 1726830, .Name = "ItemLevelSquish.txt" },
         { .FileDataId = 1391643, .Name = "ItemSocketCostPerLevel.txt" },
+        { .FileDataId = 1391644, .Name = "NpcDamageByClass.txt" },
+        { .FileDataId = 1391645, .Name = "NpcDamageByClassExp1.txt" },
+        { .FileDataId = 1391646, .Name = "NpcDamageByClassExp2.txt" },
+        { .FileDataId = 1391647, .Name = "NpcDamageByClassExp3.txt" },
+        { .FileDataId = 1391648, .Name = "NpcDamageByClassExp4.txt" },
+        { .FileDataId = 1391659, .Name = "NpcDamageByClassExp5.txt" },
+        { .FileDataId = 1391650, .Name = "NpcDamageByClassExp6.txt" },
         { .FileDataId = 1391651, .Name = "NPCManaCostScaler.txt" },
-        { .FileDataId = 4492239, .Name = "ProfessionRatings.txt" },
+        { .FileDataId = 1391652, .Name = "NpcTotalHp.txt" },
+        { .FileDataId = 1391653, .Name = "NpcTotalHpExp1.txt" },
+        { .FileDataId = 1391654, .Name = "NpcTotalHpExp2.txt" },
+        { .FileDataId = 1391655, .Name = "NpcTotalHpExp3.txt" },
+        { .FileDataId = 1391656, .Name = "NpcTotalHpExp4.txt" },
+        { .FileDataId = 1391657, .Name = "NpcTotalHpExp5.txt" },
+        { .FileDataId = 1391658, .Name = "NpcTotalHpExp6.txt" },
         { .FileDataId = 1391659, .Name = "SandboxScaling.txt" },
         { .FileDataId = 1391660, .Name = "SpellScaling.txt" },
-        { .FileDataId = 1980632, .Name = "StaminaMultByILvl.txt" },
         { .FileDataId = 1391661, .Name = "xp.txt" }
     };
 
@@ -1460,7 +1442,7 @@ static bool RetardCheck()
             if (itr->path().extension() == ".MPQ")
             {
                 printf("MPQ files found in Data directory!\n");
-                printf("This tool works only with World of Warcraft: Battle for Azeroth\n");
+                printf("This tool works only with World of Warcraft: Legion\n");
                 printf("\n");
                 printf("To extract maps for Wrath of the Lich King, rebuild tools using 3.3.5 branch!\n");
                 printf("\n");
@@ -1576,7 +1558,7 @@ int main(int argc, char * arg[])
     return 0;
 }
 
-#if TRINITY_COMPILER_IS_MICROSOFT
+#if TRINITY_PLATFORM == TRINITY_PLATFORM_WINDOWS
 #include "WheatyExceptionReport.h"
 // must be at end of file because of init_seg pragma
 INIT_CRASH_HANDLER();

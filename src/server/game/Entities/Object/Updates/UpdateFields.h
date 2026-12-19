@@ -1,6 +1,5 @@
 /*
- * Copyright (C) 2008-2018 TrinityCore <https://www.trinitycore.org/>
- * Copyright (C) 2005-2009 MaNGOS <http://getmangos.com/>
+ * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -16,8 +15,8 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef _UPDATEFIELDS_H
-#define _UPDATEFIELDS_H
+#ifndef TRINITYCORE_UPDATE_FIELDS_H
+#define TRINITYCORE_UPDATE_FIELDS_H
 
 // Auto generated for version 7, 3, 5, 25928
 
@@ -42,7 +41,7 @@ enum ItemFields : uint16
     ITEM_FIELD_OWNER                                       = OBJECT_END + 0x000, // Size: 4, Flags: PUBLIC
     ITEM_FIELD_CONTAINED                                   = OBJECT_END + 0x004, // Size: 4, Flags: PUBLIC
     ITEM_FIELD_CREATOR                                     = OBJECT_END + 0x008, // Size: 4, Flags: PUBLIC
-    ITEM_FIELD_GIFTCREATOR                                 = OBJECT_END + 0x00C, // Size: 4, Flags: PUBLIC
+    ITEM_FIELD_GIFT_CREATOR                                = OBJECT_END + 0x00C, // Size: 4, Flags: PUBLIC
     ITEM_FIELD_STACK_COUNT                                 = OBJECT_END + 0x010, // Size: 1, Flags: OWNER
     ITEM_FIELD_DURATION                                    = OBJECT_END + 0x011, // Size: 1, Flags: OWNER
     ITEM_FIELD_SPELL_CHARGES                               = OBJECT_END + 0x012, // Size: 5, Flags: OWNER
@@ -51,7 +50,7 @@ enum ItemFields : uint16
     ITEM_FIELD_PROPERTY_SEED                               = OBJECT_END + 0x03F, // Size: 1, Flags: PUBLIC
     ITEM_FIELD_RANDOM_PROPERTIES_ID                        = OBJECT_END + 0x040, // Size: 1, Flags: PUBLIC
     ITEM_FIELD_DURABILITY                                  = OBJECT_END + 0x041, // Size: 1, Flags: OWNER
-    ITEM_FIELD_MAXDURABILITY                               = OBJECT_END + 0x042, // Size: 1, Flags: OWNER
+    ITEM_FIELD_MAX_DURABILITY                              = OBJECT_END + 0x042, // Size: 1, Flags: OWNER
     ITEM_FIELD_CREATE_PLAYED_TIME                          = OBJECT_END + 0x043, // Size: 1, Flags: PUBLIC
     ITEM_FIELD_MODIFIERS_MASK                              = OBJECT_END + 0x044, // Size: 1, Flags: OWNER
     ITEM_FIELD_CONTEXT                                     = OBJECT_END + 0x045, // Size: 1, Flags: PUBLIC
@@ -63,7 +62,7 @@ enum ItemFields : uint16
 enum ItemDynamicFields : uint16
 {
     ITEM_DYNAMIC_FIELD_MODIFIERS                           = OBJECT_DYNAMIC_END + 0x000, // Flags: OWNER
-    ITEM_DYNAMIC_FIELD_BONUSLIST_IDS                       = OBJECT_DYNAMIC_END + 0x001, // Flags: OWNER, 0x100
+    ITEM_DYNAMIC_FIELD_BONUS_LIST_IDS                      = OBJECT_DYNAMIC_END + 0x001, // Flags: OWNER, 0x100
     ITEM_DYNAMIC_FIELD_ARTIFACT_POWERS                     = OBJECT_DYNAMIC_END + 0x002, // Flags: OWNER
     ITEM_DYNAMIC_FIELD_GEMS                                = OBJECT_DYNAMIC_END + 0x003, // Flags: OWNER
     ITEM_DYNAMIC_FIELD_RELIC_TALENT_DATA                   = OBJECT_DYNAMIC_END + 0x004, // Flags: OWNER
@@ -87,22 +86,23 @@ enum UnitFields : uint16
     UNIT_FIELD_CHARM                                       = OBJECT_END + 0x000, // Size: 4, Flags: PUBLIC
     UNIT_FIELD_SUMMON                                      = OBJECT_END + 0x004, // Size: 4, Flags: PUBLIC
     UNIT_FIELD_CRITTER                                     = OBJECT_END + 0x008, // Size: 4, Flags: PRIVATE
-    UNIT_FIELD_CHARMEDBY                                   = OBJECT_END + 0x00C, // Size: 4, Flags: PUBLIC
-    UNIT_FIELD_SUMMONEDBY                                  = OBJECT_END + 0x010, // Size: 4, Flags: PUBLIC
-    UNIT_FIELD_CREATEDBY                                   = OBJECT_END + 0x014, // Size: 4, Flags: PUBLIC
+    UNIT_FIELD_CHARMED_BY                                  = OBJECT_END + 0x00C, // Size: 4, Flags: PUBLIC
+    UNIT_FIELD_SUMMONED_BY                                 = OBJECT_END + 0x010, // Size: 4, Flags: PUBLIC
+    UNIT_FIELD_CREATED_BY                                  = OBJECT_END + 0x014, // Size: 4, Flags: PUBLIC
     UNIT_FIELD_DEMON_CREATOR                               = OBJECT_END + 0x018, // Size: 4, Flags: PUBLIC
     UNIT_FIELD_TARGET                                      = OBJECT_END + 0x01C, // Size: 4, Flags: PUBLIC
     UNIT_FIELD_BATTLE_PET_COMPANION_GUID                   = OBJECT_END + 0x020, // Size: 4, Flags: PUBLIC
     UNIT_FIELD_BATTLE_PET_DB_ID                            = OBJECT_END + 0x024, // Size: 2, Flags: PUBLIC
-    UNIT_FIELD_CHANNEL_DATA                                = OBJECT_END + 0x026, // Size: 2, Flags: PUBLIC, URGENT
+    UNIT_FIELD_CHANNEL_SPELL                               = OBJECT_END + 0x026, // Size: 1 Flags: PUBLIC, URGENT
+    UNIT_FIELD_CHANNEL_SPELL_XSPELL_VISUAL                 = OBJECT_END + 0x027, // Size: 1 Flags: PUBLIC, URGENT
     UNIT_FIELD_SUMMONED_BY_HOME_REALM                      = OBJECT_END + 0x028, // Size: 1, Flags: PUBLIC
-    UNIT_FIELD_BYTES_0                                     = OBJECT_END + 0x029, // Size: 1, Flags: PUBLIC
+    UNIT_FIELD_SEX                                         = OBJECT_END + 0x029, // Size: 1, Flags: PUBLIC
     UNIT_FIELD_DISPLAY_POWER                               = OBJECT_END + 0x02A, // Size: 1, Flags: PUBLIC
     UNIT_FIELD_OVERRIDE_DISPLAY_POWER_ID                   = OBJECT_END + 0x02B, // Size: 1, Flags: PUBLIC
     UNIT_FIELD_HEALTH                                      = OBJECT_END + 0x02C, // Size: 2, Flags: PUBLIC
     UNIT_FIELD_POWER                                       = OBJECT_END + 0x02E, // Size: 6, Flags: PUBLIC, URGENT_SELF_ONLY
-    UNIT_FIELD_MAXHEALTH                                   = OBJECT_END + 0x034, // Size: 2, Flags: PUBLIC
-    UNIT_FIELD_MAXPOWER                                    = OBJECT_END + 0x036, // Size: 6, Flags: PUBLIC
+    UNIT_FIELD_MAX_HEALTH                                  = OBJECT_END + 0x034, // Size: 2, Flags: PUBLIC
+    UNIT_FIELD_MAX_POWER                                   = OBJECT_END + 0x036, // Size: 6, Flags: PUBLIC
     UNIT_FIELD_POWER_REGEN_FLAT_MODIFIER                   = OBJECT_END + 0x03C, // Size: 6, Flags: PRIVATE, OWNER, UNIT_ALL
     UNIT_FIELD_POWER_REGEN_INTERRUPTED_FLAT_MODIFIER       = OBJECT_END + 0x042, // Size: 6, Flags: PRIVATE, OWNER, UNIT_ALL
     UNIT_FIELD_LEVEL                                       = OBJECT_END + 0x048, // Size: 1, Flags: PUBLIC
@@ -111,47 +111,48 @@ enum UnitFields : uint16
     UNIT_FIELD_SCALING_LEVEL_MIN                           = OBJECT_END + 0x04B, // Size: 1, Flags: PUBLIC
     UNIT_FIELD_SCALING_LEVEL_MAX                           = OBJECT_END + 0x04C, // Size: 1, Flags: PUBLIC
     UNIT_FIELD_SCALING_LEVEL_DELTA                         = OBJECT_END + 0x04D, // Size: 1, Flags: PUBLIC
-    UNIT_FIELD_FACTIONTEMPLATE                             = OBJECT_END + 0x04E, // Size: 1, Flags: PUBLIC
+    UNIT_FIELD_FACTION_TEMPLATE                            = OBJECT_END + 0x04E, // Size: 1, Flags: PUBLIC
     UNIT_VIRTUAL_ITEM_SLOT_ID                              = OBJECT_END + 0x04F, // Size: 6, Flags: PUBLIC
     UNIT_FIELD_FLAGS                                       = OBJECT_END + 0x055, // Size: 1, Flags: PUBLIC, URGENT
     UNIT_FIELD_FLAGS_2                                     = OBJECT_END + 0x056, // Size: 1, Flags: PUBLIC, URGENT
     UNIT_FIELD_FLAGS_3                                     = OBJECT_END + 0x057, // Size: 1, Flags: PUBLIC, URGENT
-    UNIT_FIELD_AURASTATE                                   = OBJECT_END + 0x058, // Size: 1, Flags: PUBLIC
-    UNIT_FIELD_BASEATTACKTIME                              = OBJECT_END + 0x059, // Size: 2, Flags: PUBLIC
-    UNIT_FIELD_RANGEDATTACKTIME                            = OBJECT_END + 0x05B, // Size: 1, Flags: PRIVATE
-    UNIT_FIELD_BOUNDINGRADIUS                              = OBJECT_END + 0x05C, // Size: 1, Flags: PUBLIC
-    UNIT_FIELD_COMBATREACH                                 = OBJECT_END + 0x05D, // Size: 1, Flags: PUBLIC
-    UNIT_FIELD_DISPLAYID                                   = OBJECT_END + 0x05E, // Size: 1, Flags: DYNAMIC, URGENT
-    UNIT_FIELD_NATIVEDISPLAYID                             = OBJECT_END + 0x05F, // Size: 1, Flags: PUBLIC, URGENT
-    UNIT_FIELD_MOUNTDISPLAYID                              = OBJECT_END + 0x060, // Size: 1, Flags: PUBLIC, URGENT
-    UNIT_FIELD_MINDAMAGE                                   = OBJECT_END + 0x061, // Size: 1, Flags: PRIVATE, OWNER, SPECIAL_INFO
-    UNIT_FIELD_MAXDAMAGE                                   = OBJECT_END + 0x062, // Size: 1, Flags: PRIVATE, OWNER, SPECIAL_INFO
-    UNIT_FIELD_MINOFFHANDDAMAGE                            = OBJECT_END + 0x063, // Size: 1, Flags: PRIVATE, OWNER, SPECIAL_INFO
-    UNIT_FIELD_MAXOFFHANDDAMAGE                            = OBJECT_END + 0x064, // Size: 1, Flags: PRIVATE, OWNER, SPECIAL_INFO
-    UNIT_FIELD_BYTES_1                                     = OBJECT_END + 0x065, // Size: 1, Flags: PUBLIC
-    UNIT_FIELD_PETNUMBER                                   = OBJECT_END + 0x066, // Size: 1, Flags: PUBLIC
+    UNIT_FIELD_AURA_STATE                                  = OBJECT_END + 0x058, // Size: 1, Flags: PUBLIC
+    UNIT_FIELD_BASE_ATTACK_TIME                            = OBJECT_END + 0x059, // Size: 2, Flags: PUBLIC
+    UNIT_FIELD_RANGED_ATTACK_TIME                          = OBJECT_END + 0x05B, // Size: 1, Flags: PRIVATE
+    UNIT_FIELD_BOUNDING_RADIUS                             = OBJECT_END + 0x05C, // Size: 1, Flags: PUBLIC
+    UNIT_FIELD_COMBAT_REACH                                = OBJECT_END + 0x05D, // Size: 1, Flags: PUBLIC
+    UNIT_FIELD_DISPLAY_ID                                  = OBJECT_END + 0x05E, // Size: 1, Flags: DYNAMIC, URGENT
+    UNIT_FIELD_NATIVE_DISPLAY_ID                           = OBJECT_END + 0x05F, // Size: 1, Flags: PUBLIC, URGENT
+    UNIT_FIELD_MOUNT_DISPLAY_ID                            = OBJECT_END + 0x060, // Size: 1, Flags: PUBLIC, URGENT
+    UNIT_FIELD_MIN_DAMAGE                                  = OBJECT_END + 0x061, // Size: 1, Flags: PRIVATE, OWNER, SPECIAL_INFO
+    UNIT_FIELD_MAX_DAMAGE                                  = OBJECT_END + 0x062, // Size: 1, Flags: PRIVATE, OWNER, SPECIAL_INFO
+    UNIT_FIELD_MIN_OFF_HAND_DAMAGE                         = OBJECT_END + 0x063, // Size: 1, Flags: PRIVATE, OWNER, SPECIAL_INFO
+    UNIT_FIELD_MAX_OFF_HAND_DAMAGE                         = OBJECT_END + 0x064, // Size: 1, Flags: PRIVATE, OWNER, SPECIAL_INFO
+    UNIT_FIELD_ANIM_TIER                                   = OBJECT_END + 0x065, // Size: 1, Flags: PUBLIC
+    UNIT_FIELD_PET_NUMBER                                  = OBJECT_END + 0x066, // Size: 1, Flags: PUBLIC
     UNIT_FIELD_PET_NAME_TIMESTAMP                          = OBJECT_END + 0x067, // Size: 1, Flags: PUBLIC
-    UNIT_FIELD_PETEXPERIENCE                               = OBJECT_END + 0x068, // Size: 1, Flags: OWNER
-    UNIT_FIELD_PETNEXTLEVELEXP                             = OBJECT_END + 0x069, // Size: 1, Flags: OWNER
-    UNIT_MOD_CAST_SPEED                                    = OBJECT_END + 0x06A, // Size: 1, Flags: PUBLIC
-    UNIT_MOD_CAST_HASTE                                    = OBJECT_END + 0x06B, // Size: 1, Flags: PUBLIC
+    UNIT_FIELD_PET_EXPERIENCE                              = OBJECT_END + 0x068, // Size: 1, Flags: OWNER
+    UNIT_FIELD_PET_NEXT_LEVEL_EXPERIENCE                   = OBJECT_END + 0x069, // Size: 1, Flags: OWNER
+    UNIT_FIELD_MOD_CASTING_SPEED                           = OBJECT_END + 0x06A, // Size: 1, Flags: PUBLIC
+    UNIT_FIELD_MOD_SPELL_HASTE                             = OBJECT_END + 0x06B, // Size: 1, Flags: PUBLIC
     UNIT_FIELD_MOD_HASTE                                   = OBJECT_END + 0x06C, // Size: 1, Flags: PUBLIC
     UNIT_FIELD_MOD_RANGED_HASTE                            = OBJECT_END + 0x06D, // Size: 1, Flags: PUBLIC
     UNIT_FIELD_MOD_HASTE_REGEN                             = OBJECT_END + 0x06E, // Size: 1, Flags: PUBLIC
     UNIT_FIELD_MOD_TIME_RATE                               = OBJECT_END + 0x06F, // Size: 1, Flags: PUBLIC
-    UNIT_CREATED_BY_SPELL                                  = OBJECT_END + 0x070, // Size: 1, Flags: PUBLIC
-    UNIT_NPC_FLAGS                                         = OBJECT_END + 0x071, // Size: 2, Flags: PUBLIC, DYNAMIC
-    UNIT_NPC_EMOTESTATE                                    = OBJECT_END + 0x073, // Size: 1, Flags: PUBLIC
-    UNIT_FIELD_STAT                                        = OBJECT_END + 0x074, // Size: 4, Flags: PRIVATE, OWNER
-    UNIT_FIELD_POSSTAT                                     = OBJECT_END + 0x078, // Size: 4, Flags: PRIVATE, OWNER
-    UNIT_FIELD_NEGSTAT                                     = OBJECT_END + 0x07C, // Size: 4, Flags: PRIVATE, OWNER
+    UNIT_FIELD_CREATED_BY_SPELL                            = OBJECT_END + 0x070, // Size: 1, Flags: PUBLIC
+    UNIT_FIELD_NPC_FLAGS                                   = OBJECT_END + 0x071, // Size: 2, Flags: PUBLIC, DYNAMIC
+    UNIT_FIELD_NPC_FLAGS2                                  = OBJECT_END + 0x072, // Size: 2, Flags: PUBLIC, DYNAMIC
+    UNIT_FIELD_EMOTE_STATE                                 = OBJECT_END + 0x073, // Size: 1, Flags: PUBLIC
+    UNIT_FIELD_STATS                                       = OBJECT_END + 0x074, // Size: 4, Flags: PRIVATE, OWNER
+    UNIT_FIELD_STAT_POS_BUFF                               = OBJECT_END + 0x078, // Size: 4, Flags: PRIVATE, OWNER
+    UNIT_FIELD_STAT_NEG_BUFF                               = OBJECT_END + 0x07C, // Size: 4, Flags: PRIVATE, OWNER
     UNIT_FIELD_RESISTANCES                                 = OBJECT_END + 0x080, // Size: 7, Flags: PRIVATE, OWNER, SPECIAL_INFO
-    UNIT_FIELD_RESISTANCEBUFFMODSPOSITIVE                  = OBJECT_END + 0x087, // Size: 7, Flags: PRIVATE, OWNER
-    UNIT_FIELD_RESISTANCEBUFFMODSNEGATIVE                  = OBJECT_END + 0x08E, // Size: 7, Flags: PRIVATE, OWNER
+    UNIT_FIELD_RESISTANCE_BUFF_MODS_POSITIVE               = OBJECT_END + 0x087, // Size: 7, Flags: PRIVATE, OWNER
+    UNIT_FIELD_RESISTANCE_BUFF_MODS_NEGATIVE               = OBJECT_END + 0x08E, // Size: 7, Flags: PRIVATE, OWNER
     UNIT_FIELD_MOD_BONUS_ARMOR                             = OBJECT_END + 0x095, // Size: 1, Flags: PRIVATE, OWNER
     UNIT_FIELD_BASE_MANA                                   = OBJECT_END + 0x096, // Size: 1, Flags: PUBLIC
     UNIT_FIELD_BASE_HEALTH                                 = OBJECT_END + 0x097, // Size: 1, Flags: PRIVATE, OWNER
-    UNIT_FIELD_BYTES_2                                     = OBJECT_END + 0x098, // Size: 1, Flags: PUBLIC
+    UNIT_FIELD_SHAPESHIFT_FORM                             = OBJECT_END + 0x098, // Size: 1, Flags: PUBLIC
     UNIT_FIELD_ATTACK_POWER                                = OBJECT_END + 0x099, // Size: 1, Flags: PRIVATE, OWNER
     UNIT_FIELD_ATTACK_POWER_MOD_POS                        = OBJECT_END + 0x09A, // Size: 1, Flags: PRIVATE, OWNER
     UNIT_FIELD_ATTACK_POWER_MOD_NEG                        = OBJECT_END + 0x09B, // Size: 1, Flags: PRIVATE, OWNER
@@ -161,18 +162,18 @@ enum UnitFields : uint16
     UNIT_FIELD_RANGED_ATTACK_POWER_MOD_NEG                 = OBJECT_END + 0x09F, // Size: 1, Flags: PRIVATE, OWNER
     UNIT_FIELD_RANGED_ATTACK_POWER_MULTIPLIER              = OBJECT_END + 0x0A0, // Size: 1, Flags: PRIVATE, OWNER
     UNIT_FIELD_ATTACK_SPEED_AURA                           = OBJECT_END + 0x0A1, // Size: 1, Flags: PRIVATE, OWNER
-    UNIT_FIELD_MINRANGEDDAMAGE                             = OBJECT_END + 0x0A2, // Size: 1, Flags: PRIVATE, OWNER
-    UNIT_FIELD_MAXRANGEDDAMAGE                             = OBJECT_END + 0x0A3, // Size: 1, Flags: PRIVATE, OWNER
+    UNIT_FIELD_MIN_RANGED_DAMAGE                           = OBJECT_END + 0x0A2, // Size: 1, Flags: PRIVATE, OWNER
+    UNIT_FIELD_MAX_RANGED_DAMAGE                           = OBJECT_END + 0x0A3, // Size: 1, Flags: PRIVATE, OWNER
     UNIT_FIELD_POWER_COST_MODIFIER                         = OBJECT_END + 0x0A4, // Size: 7, Flags: PRIVATE, OWNER
     UNIT_FIELD_POWER_COST_MULTIPLIER                       = OBJECT_END + 0x0AB, // Size: 7, Flags: PRIVATE, OWNER
-    UNIT_FIELD_MAXHEALTHMODIFIER                           = OBJECT_END + 0x0B2, // Size: 1, Flags: PRIVATE, OWNER
-    UNIT_FIELD_HOVERHEIGHT                                 = OBJECT_END + 0x0B3, // Size: 1, Flags: PUBLIC
+    UNIT_FIELD_MAX_HEALTH_MODIFIER                         = OBJECT_END + 0x0B2, // Size: 1, Flags: PRIVATE, OWNER
+    UNIT_FIELD_HOVER_HEIGHT                                = OBJECT_END + 0x0B3, // Size: 1, Flags: PUBLIC
     UNIT_FIELD_MIN_ITEM_LEVEL_CUTOFF                       = OBJECT_END + 0x0B4, // Size: 1, Flags: PUBLIC
     UNIT_FIELD_MIN_ITEM_LEVEL                              = OBJECT_END + 0x0B5, // Size: 1, Flags: PUBLIC
-    UNIT_FIELD_MAXITEMLEVEL                                = OBJECT_END + 0x0B6, // Size: 1, Flags: PUBLIC
-    UNIT_FIELD_WILD_BATTLEPET_LEVEL                        = OBJECT_END + 0x0B7, // Size: 1, Flags: PUBLIC
-    UNIT_FIELD_BATTLEPET_COMPANION_NAME_TIMESTAMP          = OBJECT_END + 0x0B8, // Size: 1, Flags: PUBLIC
-    UNIT_FIELD_INTERACT_SPELLID                            = OBJECT_END + 0x0B9, // Size: 1, Flags: PUBLIC
+    UNIT_FIELD_MAX_ITEM_LEVEL                              = OBJECT_END + 0x0B6, // Size: 1, Flags: PUBLIC
+    UNIT_FIELD_WILD_BATTLE_PET_LEVEL                       = OBJECT_END + 0x0B7, // Size: 1, Flags: PUBLIC
+    UNIT_FIELD_BATTLE_PET_COMPANION_NAME_TIMESTAMP         = OBJECT_END + 0x0B8, // Size: 1, Flags: PUBLIC
+    UNIT_FIELD_INTERACT_SPELL_ID                           = OBJECT_END + 0x0B9, // Size: 1, Flags: PUBLIC
     UNIT_FIELD_STATE_SPELL_VISUAL_ID                       = OBJECT_END + 0x0BA, // Size: 1, Flags: DYNAMIC, URGENT
     UNIT_FIELD_STATE_ANIM_ID                               = OBJECT_END + 0x0BB, // Size: 1, Flags: DYNAMIC, URGENT
     UNIT_FIELD_STATE_ANIM_KIT_ID                           = OBJECT_END + 0x0BC, // Size: 1, Flags: DYNAMIC, URGENT
@@ -224,7 +225,7 @@ enum PlayerFields : uint16
     PLAYER_FIELD_END_NOT_SELF                              = UNIT_END + 0x369,
     PLAYER_FARSIGHT                                        = UNIT_END + 0x675, // Size: 4, Flags: PRIVATE
     PLAYER_FIELD_SUMMONED_BATTLE_PET_ID                    = UNIT_END + 0x679, // Size: 4, Flags: PRIVATE
-    PLAYER__FIELD_KNOWN_TITLES                             = UNIT_END + 0x67D, // Size: 12, Flags: PRIVATE
+    PLAYER_FIELD_KNOWN_TITLES                              = UNIT_END + 0x67D, // Size: 12, Flags: PRIVATE
     PLAYER_FIELD_COINAGE                                   = UNIT_END + 0x689, // Size: 2, Flags: PRIVATE
     PLAYER_XP                                              = UNIT_END + 0x68B, // Size: 1, Flags: PRIVATE
     PLAYER_NEXT_LEVEL_XP                                   = UNIT_END + 0x68C, // Size: 1, Flags: PRIVATE
@@ -312,7 +313,7 @@ enum PlayerFields : uint16
 
 enum PlayerDynamicFields : uint16
 {
-    PLAYER_DYNAMIC_FIELD_RESERACH_SITE                     = UNIT_DYNAMIC_END + 0x000, // Flags: PRIVATE
+    PLAYER_DYNAMIC_FIELD_RESEARCH_SITES                    = UNIT_DYNAMIC_END + 0x000, // Flags: PRIVATE
     PLAYER_DYNAMIC_FIELD_RESEARCH_SITE_PROGRESS            = UNIT_DYNAMIC_END + 0x001, // Flags: PRIVATE
     PLAYER_DYNAMIC_FIELD_DAILY_QUESTS                      = UNIT_DYNAMIC_END + 0x002, // Flags: PRIVATE
     PLAYER_DYNAMIC_FIELD_AVAILABLE_QUEST_LINE_X_QUEST_ID   = UNIT_DYNAMIC_END + 0x003, // Flags: PRIVATE
@@ -378,7 +379,7 @@ enum CorpseFields : uint16
     CORPSE_FIELD_BYTES_2                                   = OBJECT_END + 0x01D, // Size: 1, Flags: PUBLIC
     CORPSE_FIELD_FLAGS                                     = OBJECT_END + 0x01E, // Size: 1, Flags: PUBLIC
     CORPSE_FIELD_DYNAMIC_FLAGS                             = OBJECT_END + 0x01F, // Size: 1, Flags: DYNAMIC
-    CORPSE_FIELD_FACTIONTEMPLATE                           = OBJECT_END + 0x020, // Size: 1, Flags: PUBLIC
+    CORPSE_FIELD_FACTION_TEMPLATE                          = OBJECT_END + 0x020, // Size: 1, Flags: PUBLIC
     CORPSE_FIELD_CUSTOM_DISPLAY_OPTION                     = OBJECT_END + 0x021, // Size: 1, Flags: PUBLIC
     CORPSE_END                                             = OBJECT_END + 0x022,
 };
@@ -397,7 +398,7 @@ enum AreaTriggerFields : uint16
     AREATRIGGER_TIME_TO_TARGET                             = OBJECT_END + 0x013, // Size: 1, Flags: PUBLIC, URGENT
     AREATRIGGER_TIME_TO_TARGET_SCALE                       = OBJECT_END + 0x014, // Size: 1, Flags: PUBLIC, URGENT
     AREATRIGGER_TIME_TO_TARGET_EXTRA_SCALE                 = OBJECT_END + 0x015, // Size: 1, Flags: PUBLIC, URGENT
-    AREATRIGGER_SPELLID                                    = OBJECT_END + 0x016, // Size: 1, Flags: PUBLIC
+    AREATRIGGER_SPELL_ID                                   = OBJECT_END + 0x016, // Size: 1, Flags: PUBLIC
     AREATRIGGER_SPELL_FOR_VISUALS                          = OBJECT_END + 0x017, // Size: 1, Flags: PUBLIC
     AREATRIGGER_SPELL_X_SPELL_VISUAL_ID                    = OBJECT_END + 0x018, // Size: 1, Flags: PUBLIC
     AREATRIGGER_BOUNDS_RADIUS_2D                           = OBJECT_END + 0x019, // Size: 1, Flags: DYNAMIC, URGENT
@@ -438,4 +439,4 @@ enum ConversationDynamicFields : uint16
     CONVERSATION_DYNAMIC_END                               = OBJECT_DYNAMIC_END + 0x002,
 };
 
-#endif // _UPDATEFIELDS_H
+#endif // TRINITYCORE_UPDATE_FIELDS_H

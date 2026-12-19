@@ -97,7 +97,7 @@ uint32 ItemUpdateFieldFlags[CONTAINER_END] =
     UF_FLAG_PUBLIC,                                         // ITEM_FIELD_PROPERTY_SEED
     UF_FLAG_PUBLIC,                                         // ITEM_FIELD_RANDOM_PROPERTIES_ID
     UF_FLAG_OWNER,                                          // ITEM_FIELD_DURABILITY
-    UF_FLAG_OWNER,                                          // ITEM_FIELD_MAXDURABILITY
+    UF_FLAG_OWNER,                                          // ITEM_FIELD_MAX_DURABILITY
     UF_FLAG_PUBLIC,                                         // ITEM_FIELD_CREATE_PLAYED_TIME
     UF_FLAG_OWNER,                                          // ITEM_FIELD_MODIFIERS_MASK
     UF_FLAG_PUBLIC,                                         // ITEM_FIELD_CONTEXT
@@ -254,7 +254,7 @@ uint32 ItemUpdateFieldFlags[CONTAINER_END] =
 uint32 ItemDynamicUpdateFieldFlags[CONTAINER_DYNAMIC_END] =
 {
     UF_FLAG_OWNER,                                          // ITEM_DYNAMIC_FIELD_MODIFIERS
-    UF_FLAG_OWNER | UF_FLAG_0x100,                          // ITEM_DYNAMIC_FIELD_BONUSLIST_IDS
+    UF_FLAG_OWNER | UF_FLAG_0x100,                          // ITEM_DYNAMIC_FIELD_BONUS_LIST_IDS
     UF_FLAG_OWNER,                                          // ITEM_DYNAMIC_FIELD_ARTIFACT_POWERS
     UF_FLAG_OWNER,                                          // ITEM_DYNAMIC_FIELD_GEMS
     UF_FLAG_OWNER,                                          // ITEM_DYNAMIC_FIELD_RELIC_TALENT_DATA
@@ -286,18 +286,18 @@ uint32 UnitUpdateFieldFlags[PLAYER_END] =
     UF_FLAG_PRIVATE,                                        // UNIT_FIELD_CRITTER+1
     UF_FLAG_PRIVATE,                                        // UNIT_FIELD_CRITTER+2
     UF_FLAG_PRIVATE,                                        // UNIT_FIELD_CRITTER+3
-    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_CHARMEDBY
-    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_CHARMEDBY+1
-    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_CHARMEDBY+2
-    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_CHARMEDBY+3
-    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_SUMMONEDBY
-    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_SUMMONEDBY+1
-    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_SUMMONEDBY+2
-    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_SUMMONEDBY+3
-    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_CREATEDBY
-    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_CREATEDBY+1
-    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_CREATEDBY+2
-    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_CREATEDBY+3
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_CHARMED_BY
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_CHARMED_BY+1
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_CHARMED_BY+2
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_CHARMED_BY+3
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_SUMMONED_BY
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_SUMMONED_BY+1
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_SUMMONED_BY+2
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_SUMMONED_BY+3
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_CREATED_BY
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_CREATED_BY+1
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_CREATED_BY+2
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_CREATED_BY+3
     UF_FLAG_PUBLIC,                                         // UNIT_FIELD_DEMON_CREATOR
     UF_FLAG_PUBLIC,                                         // UNIT_FIELD_DEMON_CREATOR+1
     UF_FLAG_PUBLIC,                                         // UNIT_FIELD_DEMON_CREATOR+2
@@ -315,7 +315,7 @@ uint32 UnitUpdateFieldFlags[PLAYER_END] =
     UF_FLAG_PUBLIC | UF_FLAG_URGENT,                        // UNIT_FIELD_CHANNEL_DATA
     UF_FLAG_PUBLIC | UF_FLAG_URGENT,                        // UNIT_FIELD_CHANNEL_DATA+1
     UF_FLAG_PUBLIC,                                         // UNIT_FIELD_SUMMONED_BY_HOME_REALM
-    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_BYTES_0
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_SEX
     UF_FLAG_PUBLIC,                                         // UNIT_FIELD_DISPLAY_POWER
     UF_FLAG_PUBLIC,                                         // UNIT_FIELD_OVERRIDE_DISPLAY_POWER_ID
     UF_FLAG_PUBLIC,                                         // UNIT_FIELD_HEALTH
@@ -352,7 +352,7 @@ uint32 UnitUpdateFieldFlags[PLAYER_END] =
     UF_FLAG_PUBLIC,                                         // UNIT_FIELD_SCALING_LEVEL_MIN
     UF_FLAG_PUBLIC,                                         // UNIT_FIELD_SCALING_LEVEL_MAX
     UF_FLAG_PUBLIC,                                         // UNIT_FIELD_SCALING_LEVEL_DELTA
-    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_FACTIONTEMPLATE
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_FACTION_TEMPLATE
     UF_FLAG_PUBLIC,                                         // UNIT_VIRTUAL_ITEM_SLOT_ID
     UF_FLAG_PUBLIC,                                         // UNIT_VIRTUAL_ITEM_SLOT_ID+1
     UF_FLAG_PUBLIC,                                         // UNIT_VIRTUAL_ITEM_SLOT_ID+2
@@ -362,46 +362,46 @@ uint32 UnitUpdateFieldFlags[PLAYER_END] =
     UF_FLAG_PUBLIC | UF_FLAG_URGENT,                        // UNIT_FIELD_FLAGS
     UF_FLAG_PUBLIC | UF_FLAG_URGENT,                        // UNIT_FIELD_FLAGS_2
     UF_FLAG_PUBLIC | UF_FLAG_URGENT,                        // UNIT_FIELD_FLAGS_3
-    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_AURASTATE
-    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_BASEATTACKTIME
-    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_BASEATTACKTIME+1
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_AURA_STATE
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_ATTACK_ROUND_BASE_TIME
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_ATTACK_ROUND_BASE_TIME+1
     UF_FLAG_PRIVATE,                                        // UNIT_FIELD_RANGEDATTACKTIME
-    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_BOUNDINGRADIUS
-    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_COMBATREACH
-    UF_FLAG_DYNAMIC | UF_FLAG_URGENT,                       // UNIT_FIELD_DISPLAYID
-    UF_FLAG_PUBLIC | UF_FLAG_URGENT,                        // UNIT_FIELD_NATIVEDISPLAYID
-    UF_FLAG_PUBLIC | UF_FLAG_URGENT,                        // UNIT_FIELD_MOUNTDISPLAYID
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER | UF_FLAG_SPECIAL_INFO, // UNIT_FIELD_MINDAMAGE
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER | UF_FLAG_SPECIAL_INFO, // UNIT_FIELD_MAXDAMAGE
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER | UF_FLAG_SPECIAL_INFO, // UNIT_FIELD_MINOFFHANDDAMAGE
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER | UF_FLAG_SPECIAL_INFO, // UNIT_FIELD_MAXOFFHANDDAMAGE
-    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_BYTES_1
-    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_PETNUMBER
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_BOUNDING_RADIUS
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_COMBAT_REACH
+    UF_FLAG_DYNAMIC | UF_FLAG_URGENT,                       // UNIT_FIELD_DISPLAY_ID
+    UF_FLAG_PUBLIC | UF_FLAG_URGENT,                        // UNIT_FIELD_NATIVE_DISPLAY_ID
+    UF_FLAG_PUBLIC | UF_FLAG_URGENT,                        // UNIT_FIELD_MOUNT_DISPLAY_ID
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER | UF_FLAG_SPECIAL_INFO, // UNIT_FIELD_MIN_DAMAGE
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER | UF_FLAG_SPECIAL_INFO, // UNIT_FIELD_MAX_DAMAGE
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER | UF_FLAG_SPECIAL_INFO, // UNIT_FIELD_MIN_OFF_HAND_DAMAGE
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER | UF_FLAG_SPECIAL_INFO, // UNIT_FIELD_MAX_OFF_HAND_DAMAGE
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_ANIM_TIER
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_PET_NUMBER
     UF_FLAG_PUBLIC,                                         // UNIT_FIELD_PET_NAME_TIMESTAMP
-    UF_FLAG_OWNER,                                          // UNIT_FIELD_PETEXPERIENCE
-    UF_FLAG_OWNER,                                          // UNIT_FIELD_PETNEXTLEVELEXP
-    UF_FLAG_PUBLIC,                                         // UNIT_MOD_CAST_SPEED
-    UF_FLAG_PUBLIC,                                         // UNIT_MOD_CAST_HASTE
+    UF_FLAG_OWNER,                                          // UNIT_FIELD_PET_EXPERIENCE
+    UF_FLAG_OWNER,                                          // UNIT_FIELD_PET_NEXT_LEVEL_EXPERIENCE
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_MOD_CASTING_SPEED
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_MOD_SPELL_HASTE
     UF_FLAG_PUBLIC,                                         // UNIT_FIELD_MOD_HASTE
     UF_FLAG_PUBLIC,                                         // UNIT_FIELD_MOD_RANGED_HASTE
     UF_FLAG_PUBLIC,                                         // UNIT_FIELD_MOD_HASTE_REGEN
     UF_FLAG_PUBLIC,                                         // UNIT_FIELD_MOD_TIME_RATE
-    UF_FLAG_PUBLIC,                                         // UNIT_CREATED_BY_SPELL
-    UF_FLAG_PUBLIC | UF_FLAG_DYNAMIC,                       // UNIT_NPC_FLAGS
-    UF_FLAG_PUBLIC | UF_FLAG_DYNAMIC,                       // UNIT_NPC_FLAGS+1
-    UF_FLAG_PUBLIC,                                         // UNIT_NPC_EMOTESTATE
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_STAT
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_STAT+1
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_STAT+2
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_STAT+3
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_POSSTAT
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_POSSTAT+1
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_POSSTAT+2
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_POSSTAT+3
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_NEGSTAT
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_NEGSTAT+1
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_NEGSTAT+2
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_NEGSTAT+3
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_CREATED_BY_SPELL
+    UF_FLAG_PUBLIC | UF_FLAG_DYNAMIC,                       // UNIT_FIELD_NPC_FLAGS
+    UF_FLAG_PUBLIC | UF_FLAG_DYNAMIC,                       // UNIT_FIELD_NPC_FLAGS+1
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_EMOTE_STATE
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_STATS
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_STATS+1
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_STATS+2
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_STATS+3
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_STAT_POS_BUFF
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_STAT_POS_BUFF+1
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_STAT_POS_BUFF+2
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_STAT_POS_BUFF+3
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_STAT_NEG_BUFF
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_STAT_NEG_BUFF+1
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_STAT_NEG_BUFF+2
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_STAT_NEG_BUFF+3
     UF_FLAG_PRIVATE | UF_FLAG_OWNER | UF_FLAG_SPECIAL_INFO, // UNIT_FIELD_RESISTANCES
     UF_FLAG_PRIVATE | UF_FLAG_OWNER | UF_FLAG_SPECIAL_INFO, // UNIT_FIELD_RESISTANCES+1
     UF_FLAG_PRIVATE | UF_FLAG_OWNER | UF_FLAG_SPECIAL_INFO, // UNIT_FIELD_RESISTANCES+2
@@ -409,24 +409,24 @@ uint32 UnitUpdateFieldFlags[PLAYER_END] =
     UF_FLAG_PRIVATE | UF_FLAG_OWNER | UF_FLAG_SPECIAL_INFO, // UNIT_FIELD_RESISTANCES+4
     UF_FLAG_PRIVATE | UF_FLAG_OWNER | UF_FLAG_SPECIAL_INFO, // UNIT_FIELD_RESISTANCES+5
     UF_FLAG_PRIVATE | UF_FLAG_OWNER | UF_FLAG_SPECIAL_INFO, // UNIT_FIELD_RESISTANCES+6
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_RESISTANCEBUFFMODSPOSITIVE
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_RESISTANCEBUFFMODSPOSITIVE+1
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_RESISTANCEBUFFMODSPOSITIVE+2
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_RESISTANCEBUFFMODSPOSITIVE+3
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_RESISTANCEBUFFMODSPOSITIVE+4
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_RESISTANCEBUFFMODSPOSITIVE+5
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_RESISTANCEBUFFMODSPOSITIVE+6
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_RESISTANCEBUFFMODSNEGATIVE
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_RESISTANCEBUFFMODSNEGATIVE+1
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_RESISTANCEBUFFMODSNEGATIVE+2
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_RESISTANCEBUFFMODSNEGATIVE+3
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_RESISTANCEBUFFMODSNEGATIVE+4
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_RESISTANCEBUFFMODSNEGATIVE+5
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_RESISTANCEBUFFMODSNEGATIVE+6
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_RESISTANCE_BUFF_MODS_POSITIVE
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_RESISTANCE_BUFF_MODS_POSITIVE+1
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_RESISTANCE_BUFF_MODS_POSITIVE+2
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_RESISTANCE_BUFF_MODS_POSITIVE+3
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_RESISTANCE_BUFF_MODS_POSITIVE+4
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_RESISTANCE_BUFF_MODS_POSITIVE+5
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_RESISTANCE_BUFF_MODS_POSITIVE+6
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_RESISTANCE_BUFF_MODS_NEGATIVE
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_RESISTANCE_BUFF_MODS_NEGATIVE+1
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_RESISTANCE_BUFF_MODS_NEGATIVE+2
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_RESISTANCE_BUFF_MODS_NEGATIVE+3
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_RESISTANCE_BUFF_MODS_NEGATIVE+4
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_RESISTANCE_BUFF_MODS_NEGATIVE+5
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_RESISTANCE_BUFF_MODS_NEGATIVE+6
     UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_MOD_BONUS_ARMOR
     UF_FLAG_PUBLIC,                                         // UNIT_FIELD_BASE_MANA
     UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_BASE_HEALTH
-    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_BYTES_2
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_SHAPESHIFT_FORM
     UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_ATTACK_POWER
     UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_ATTACK_POWER_MOD_POS
     UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_ATTACK_POWER_MOD_NEG
@@ -436,8 +436,8 @@ uint32 UnitUpdateFieldFlags[PLAYER_END] =
     UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_RANGED_ATTACK_POWER_MOD_NEG
     UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_RANGED_ATTACK_POWER_MULTIPLIER
     UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_ATTACK_SPEED_AURA
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_MINRANGEDDAMAGE
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_MAXRANGEDDAMAGE
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_MIN_RANGED_DAMAGE
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_MAX_RANGED_DAMAGE
     UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_POWER_COST_MODIFIER
     UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_POWER_COST_MODIFIER+1
     UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_POWER_COST_MODIFIER+2
@@ -452,14 +452,14 @@ uint32 UnitUpdateFieldFlags[PLAYER_END] =
     UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_POWER_COST_MULTIPLIER+4
     UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_POWER_COST_MULTIPLIER+5
     UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_POWER_COST_MULTIPLIER+6
-    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_MAXHEALTHMODIFIER
-    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_HOVERHEIGHT
+    UF_FLAG_PRIVATE | UF_FLAG_OWNER,                        // UNIT_FIELD_MAX_HEALTH_MODIFIER
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_HOVER_HEIGHT
     UF_FLAG_PUBLIC,                                         // UNIT_FIELD_MIN_ITEM_LEVEL_CUTOFF
     UF_FLAG_PUBLIC,                                         // UNIT_FIELD_MIN_ITEM_LEVEL
-    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_MAXITEMLEVEL
-    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_WILD_BATTLEPET_LEVEL
-    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_BATTLEPET_COMPANION_NAME_TIMESTAMP
-    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_INTERACT_SPELLID
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_MAX_ITEM_LEVEL
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_WILD_BATTLE_PET_LEVEL
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_BATTLE_PET_COMPANION_NAME_TIMESTAMP
+    UF_FLAG_PUBLIC,                                         // UNIT_FIELD_INTERACT_SPELL_ID
     UF_FLAG_DYNAMIC | UF_FLAG_URGENT,                       // UNIT_FIELD_STATE_SPELL_VISUAL_ID
     UF_FLAG_DYNAMIC | UF_FLAG_URGENT,                       // UNIT_FIELD_STATE_ANIM_ID
     UF_FLAG_DYNAMIC | UF_FLAG_URGENT,                       // UNIT_FIELD_STATE_ANIM_KIT_ID

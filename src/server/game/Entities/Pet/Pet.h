@@ -59,7 +59,7 @@ class TC_GAME_API Pet : public Guardian
         bool isControlled() const { return getPetType() == SUMMON_PET || getPetType() == HUNTER_PET; }
         bool isTemporarySummoned() const { return m_duration > 0; }
 
-        bool IsPermanentPetFor(Player* owner) const;        // pet have tab in character windows and set UNIT_FIELD_PETNUMBER
+        bool IsPermanentPetFor(Player* owner) const;        // pet have tab in character windows and set UNIT_FIELD_PET_NUMBER
 
         bool Create(ObjectGuid::LowType guidlow, Map* map, uint32 Entry, uint32 pet_number);
         bool CreateBaseAtCreature(Creature* creature);
@@ -87,8 +87,8 @@ class TC_GAME_API Pet : public Guardian
 
         void GivePetXP(uint32 xp);
         void GivePetLevel(uint8 level);
-        void SetPetExperience(uint32 xp) { SetUInt32Value(UNIT_FIELD_PETEXPERIENCE, xp); }
-        void SetPetNextLevelExperience(uint32 xp) { SetUInt32Value(UNIT_FIELD_PETNEXTLEVELEXP, xp); }
+        void SetPetExperience(uint32 xp) { SetUInt32Value(UNIT_FIELD_PET_EXPERIENCE, xp); }
+        void SetPetNextLevelExperience(uint32 xp) { SetUInt32Value(UNIT_FIELD_PET_NEXT_LEVEL_EXPERIENCE, xp); }
         void SynchronizeLevelWithOwner();
         bool HaveInDiet(ItemTemplate const* item) const;
         void SetDuration(int32 dur) { m_duration = dur; }

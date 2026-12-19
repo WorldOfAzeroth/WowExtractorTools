@@ -16,6 +16,7 @@
  */
 
 #include "GossipDef.h"
+#include "Containers.h"
 #include "Creature.h"
 #include "DB2Stores.h"
 #include "Log.h"
@@ -37,12 +38,11 @@ GossipMenu::GossipMenu()
     _locale = DEFAULT_LOCALE;
 }
 
-GossipMenu::~GossipMenu()
-{
-    ClearMenu();
-}
+GossipMenu::~GossipMenu() = default;
 
-uint32 GossipMenu::AddMenuItem(int32 menuItemId, GossipOptionNpc optionNpc, std::string const& message, uint32 sender, uint32 action, std::string const& boxMessage, uint32 boxMoney, bool coded /*= false*/)
+uint32 GossipMenu::AddMenuItem(int32 menuItemId, GossipOptionNpc optionNpc, std::string optionText,
+    uint32 actionMenuId, uint32 actionPoiId, bool boxCoded, uint64 boxMoney,
+    std::string boxText, Optional<int32> spellId, uint32 sender, uint32 action)
 {
     ASSERT(_menuItems.size() <= GOSSIP_MAX_MENU_ITEMS);
 
@@ -52,37 +52,38 @@ uint32 GossipMenu::AddMenuItem(int32 menuItemId, GossipOptionNpc optionNpc, std:
         menuItemId = 0;
         if (_menuId)
         {
-            // set baseline menuItemId as higher than whatever exists in db
+            // set baseline orderIndex as higher than whatever exists in db
             Trinity::IteratorPair bounds = sObjectMgr->GetGossipMenuItemsMapBounds(_menuId);
-            auto itr = std::max_element(bounds.begin(), bounds.end(), [](GossipMenuItemsContainer::value_type const& a, GossipMenuItemsContainer::value_type const& b)
-            {
-                return a.second.OptionID < b.second.OptionID;
-            });
+            auto itr = std::ranges::max_element(bounds, std::ranges::less(),
+                [](GossipMenuItemsContainer::value_type const& a) { return a.second.menuItemId; });
+
             if (itr != bounds.end())
-                menuItemId = itr->second.OptionID + 1;
+                menuItemId = itr->second.menuItemId + 1;
         }
 
-        if (!_menuItems.empty())
+        for (GossipMenuItem const& _menuItem : _menuItems)
         {
-            for (GossipMenuItemContainer::const_iterator itr = _menuItems.begin(); itr != _menuItems.end(); ++itr)
-            {
-                if (int32(itr->first) > menuItemId)
-                    break;
+            if (int32(_menuItem.GossipOptionID) > menuItemId)
+                break;
 
-                menuItemId = itr->first + 1;
-            }
+            menuItemId = _menuItem.GossipOptionID + 1;
         }
     }
 
-    GossipMenuItem& menuItem = _menuItems[menuItemId];
+    auto where = std::ranges::lower_bound(_menuItems, uint32(menuItemId), std::ranges::less(), &GossipMenuItem::GossipOptionID);
 
-    menuItem.OptionNpc       = optionNpc;
-    menuItem.Message         = message;
-    menuItem.IsCoded         = coded;
-    menuItem.Sender          = sender;
-    menuItem.Action          = action;
-    menuItem.BoxMessage      = boxMessage;
-    menuItem.BoxMoney        = boxMoney;
+    GossipMenuItem& menuItem = *_menuItems.emplace(where);
+    menuItem.GossipOptionID = menuItemId;
+    menuItem.OptionNpc = optionNpc;
+    menuItem.OptionText = std::move(optionText);
+    menuItem.BoxCoded = boxCoded;
+    menuItem.BoxMoney = boxMoney;
+    menuItem.BoxText = std::move(boxText);
+    menuItem.SpellID = spellId;
+    menuItem.ActionMenuID = actionMenuId;
+    menuItem.ActionPoiID = actionPoiId;
+    menuItem.Sender = sender;
+    menuItem.Action = action;
     return menuItemId;
 }
 
@@ -100,82 +101,89 @@ void GossipMenu::AddMenuItem(uint32 menuId, uint32 menuItemId, uint32 sender, ui
     Trinity::IteratorPair bounds = sObjectMgr->GetGossipMenuItemsMapBounds(menuId);
 
     /// Find the one with the given menu item id.
-    auto itr = std::find_if(bounds.begin(), bounds.end(), [menuItemId](std::pair<uint32 const, GossipMenuItems> const& itemPair)
-    {
-        return itemPair.second.OptionID == menuItemId;
-    });
+    auto itr = std::ranges::find(bounds, menuItemId,
+        [](std::pair<uint32 const, GossipMenuItems> const& itemPair) { return itemPair.second.menuItemId; });
 
     if (itr == bounds.end())
         return;
 
+    AddMenuItem(itr->second, sender, action);
+}
+
+void GossipMenu::AddMenuItem(GossipMenuItems const& menuItem, uint32 sender, uint32 action)
+{
     /// Store texts for localization.
     std::string strOptionText, strBoxText;
-    BroadcastTextEntry const* optionBroadcastText = sBroadcastTextStore.LookupEntry(itr->second.OptionBroadcastTextID);
-    BroadcastTextEntry const* boxBroadcastText = sBroadcastTextStore.LookupEntry(itr->second.BoxBroadcastTextID);
+    BroadcastTextEntry const* optionBroadcastText = sBroadcastTextStore.LookupEntry(menuItem.OptionBroadcastTextID);
+    BroadcastTextEntry const* boxBroadcastText = sBroadcastTextStore.LookupEntry(menuItem.BoxBroadcastTextID);
 
     /// OptionText
     if (optionBroadcastText)
         strOptionText = DB2Manager::GetBroadcastTextValue(optionBroadcastText, GetLocale());
     else
-        strOptionText = itr->second.OptionText;
+    {
+        strOptionText = menuItem.OptionText;
+
+        /// Find localizations from database.
+        if (GetLocale() != LOCALE_enUS)
+            if (GossipMenuItemsLocale const* gossipMenuLocale = sObjectMgr->GetGossipMenuItemsLocale(menuItem.MenuID, menuItem.menuItemId))
+                ObjectMgr::GetLocaleString(gossipMenuLocale->OptionText, GetLocale(), strOptionText);
+    }
 
     /// BoxText
     if (boxBroadcastText)
         strBoxText = DB2Manager::GetBroadcastTextValue(boxBroadcastText, GetLocale());
     else
-        strBoxText = itr->second.BoxText;
-
-    if (!boxBroadcastText)
     {
+        strBoxText = menuItem.BoxText;
+
         /// Find localizations from database.
-        if (GossipMenuItemsLocale const* gossipMenuLocale = sObjectMgr->GetGossipMenuItemsLocale(menuId, menuItemId))
-            ObjectMgr::GetLocaleString(gossipMenuLocale->BoxText, GetLocale(), strBoxText);
+        if (GetLocale() != LOCALE_enUS)
+            if (GossipMenuItemsLocale const* gossipMenuLocale = sObjectMgr->GetGossipMenuItemsLocale(menuItem.MenuID, menuItem.menuItemId))
+                ObjectMgr::GetLocaleString(gossipMenuLocale->BoxText, GetLocale(), strBoxText);
     }
 
-    /// Add menu item with existing method. Menu item id -1 is also used in ADD_GOSSIP_ITEM macro.
-    AddMenuItem(itr->second.OptionID, itr->second.OptionNpc, strOptionText, sender, action, strBoxText, itr->second.BoxMoney, itr->second.BoxCoded);
-    AddGossipMenuItemData(itr->second.OptionID, itr->second.ActionMenuID, itr->second.ActionPoiID);
+    AddMenuItem(menuItem.menuItemId, menuItem.OptionNpc, std::move(strOptionText), menuItem.ActionMenuID,
+                menuItem.ActionPoiID, menuItem.BoxCoded, menuItem.BoxMoney, std::move(strBoxText),
+                menuItem.SpellID, sender, action);
 }
 
-void GossipMenu::AddGossipMenuItemData(uint32 menuItemId, uint32 gossipActionMenuId, uint32 gossipActionPoi)
+GossipMenuItem const* GossipMenu::GetItem(int32 gossipOptionId) const
 {
-    GossipMenuItemData& itemData = _menuItemData[menuItemId];
+    auto itr = std::ranges::find(_menuItems, gossipOptionId, &GossipMenuItem::GossipOptionID);
+    if (itr != _menuItems.end())
+        return &*itr;
 
-    itemData.GossipActionMenuId  = gossipActionMenuId;
-    itemData.GossipActionPoi     = gossipActionPoi;
+    return nullptr;
 }
 
-uint32 GossipMenu::GetMenuItemSender(uint32 menuItemId) const
+uint32 GossipMenu::GetMenuItemSender(uint32 gossipOptionId) const
 {
-    GossipMenuItemContainer::const_iterator itr = _menuItems.find(menuItemId);
-    if (itr == _menuItems.end())
-        return 0;
+    if (GossipMenuItem const* item = GetItem(gossipOptionId))
+        return item->Sender;
 
-    return itr->second.Sender;
+    return 0;
 }
 
-uint32 GossipMenu::GetMenuItemAction(uint32 menuItemId) const
+uint32 GossipMenu::GetMenuItemAction(uint32 gossipOptionId) const
 {
-    GossipMenuItemContainer::const_iterator itr = _menuItems.find(menuItemId);
-    if (itr == _menuItems.end())
-        return 0;
+    if (GossipMenuItem const* item = GetItem(gossipOptionId))
+        return item->Action;
 
-    return itr->second.Action;
+    return 0;
 }
 
-bool GossipMenu::IsMenuItemCoded(uint32 menuItemId) const
+bool GossipMenu::IsMenuItemCoded(uint32 gossipOptionId) const
 {
-    GossipMenuItemContainer::const_iterator itr = _menuItems.find(menuItemId);
-    if (itr == _menuItems.end())
-        return false;
+    if (GossipMenuItem const* item = GetItem(gossipOptionId))
+        return item->BoxCoded;
 
-    return itr->second.IsCoded;
+    return false;
 }
 
 void GossipMenu::ClearMenu()
 {
     _menuItems.clear();
-    _menuItemData.clear();
 }
 
 PlayerMenu::PlayerMenu(WorldSession* session) : _session(session)
@@ -184,10 +192,7 @@ PlayerMenu::PlayerMenu(WorldSession* session) : _session(session)
         _gossipMenu.SetLocale(_session->GetSessionDbLocaleIndex());
 }
 
-PlayerMenu::~PlayerMenu()
-{
-    ClearMenus();
-}
+PlayerMenu::~PlayerMenu() = default;
 
 void PlayerMenu::ClearMenus()
 {
@@ -197,8 +202,7 @@ void PlayerMenu::ClearMenus()
 
 void PlayerMenu::SendGossipMenu(uint32 titleTextId, ObjectGuid objectGUID)
 {
-    _interactionData.Reset();
-    _interactionData.SourceGuid = objectGUID;
+    _interactionData.StartInteraction(objectGUID, PlayerInteractionType::Gossip);
 
     WorldPackets::NPC::GossipMessage packet;
     packet.GossipGUID = objectGUID;
@@ -206,25 +210,23 @@ void PlayerMenu::SendGossipMenu(uint32 titleTextId, ObjectGuid objectGUID)
     if (GossipMenuAddon const* addon = sObjectMgr->GetGossipMenuAddon(packet.GossipID))
         packet.FriendshipFactionID = addon->FriendshipFactionID;
 
-    packet.TextID = titleTextId;
+    if (NpcText const* text = sObjectMgr->GetNpcText(titleTextId))
+        packet.BroadcastTextID = Trinity::Containers::SelectRandomWeightedContainerElement(text->Data, [](NpcTextData const& data) { return data.Probability; })->BroadcastTextID;
 
-    packet.GossipOptions.resize(_gossipMenu.GetMenuItems().size());
-    uint32 count = 0;
-    for (GossipMenuItemContainer::const_iterator itr = _gossipMenu.GetMenuItems().begin(); itr != _gossipMenu.GetMenuItems().end(); ++itr)
+    packet.GossipOptions.reserve(_gossipMenu.GetMenuItems().size());
+    for (GossipMenuItem const& item : _gossipMenu.GetMenuItems())
     {
-        WorldPackets::NPC::ClientGossipOptions& opt = packet.GossipOptions[count];
-        GossipMenuItem const& item = itr->second;
-        opt.ClientOption = itr->first;
+        WorldPackets::NPC::ClientGossipOptions& opt = packet.GossipOptions.emplace_back();
+        opt.GossipOptionID = item.GossipOptionID;
         opt.OptionNPC = item.OptionNpc;
-        opt.OptionFlags = item.IsCoded;     // makes pop up box password
+        opt.OptionFlags = item.BoxCoded;    // makes pop up box password
         opt.OptionCost = item.BoxMoney;     // money required to open menu, 2.0.3
-        opt.Text = item.Message;            // text for gossip item
-        opt.Confirm = item.BoxMessage;      // accept text (related to money) pop up box, 2.0.3
-        ++count;
+        opt.Text = item.OptionText;         // text for gossip item
+        opt.Confirm = item.BoxText;         // accept text (related to money) pop up box, 2.0.3
     }
 
     packet.GossipText.resize(_questMenu.GetMenuItemCount());
-    count = 0;
+    uint32 count = 0;
     for (uint8 i = 0; i < _questMenu.GetMenuItemCount(); ++i)
     {
         QuestMenuItem const& item = _questMenu.GetItem(i);
@@ -242,8 +244,8 @@ void PlayerMenu::SendGossipMenu(uint32 titleTextId, ObjectGuid objectGUID)
             text.QuestTitle = quest->GetLogTitle();
             LocaleConstant localeConstant = _session->GetSessionDbLocaleIndex();
             if (localeConstant != LOCALE_enUS)
-                if (QuestTemplateLocale const* localeData = sObjectMgr->GetQuestLocale(questID))
-                    ObjectMgr::GetLocaleString(localeData->LogTitle, localeConstant, text.QuestTitle);
+                if (QuestTemplateLocale const* questTemplateLocale = sObjectMgr->GetQuestLocale(questID))
+                    ObjectMgr::GetLocaleString(questTemplateLocale->LogTitle, localeConstant, text.QuestTitle);
 
             ++count;
         }
@@ -306,21 +308,59 @@ void QuestMenu::AddMenuItem(uint32 QuestId, uint8 Icon)
 
     ASSERT(_questMenuItems.size() <= GOSSIP_MAX_MENU_ITEMS);
 
-    QuestMenuItem questMenuItem;
+    QuestMenuItem& questMenuItem = _questMenuItems.emplace_back();
 
     questMenuItem.QuestId        = QuestId;
     questMenuItem.QuestIcon      = Icon;
-
-    _questMenuItems.push_back(questMenuItem);
 }
 
 bool QuestMenu::HasItem(uint32 questId) const
 {
-    for (QuestMenuItemList::const_iterator i = _questMenuItems.begin(); i != _questMenuItems.end(); ++i)
-        if (i->QuestId == questId)
-            return true;
+    return advstd::ranges::contains(_questMenuItems, questId, &QuestMenuItem::QuestId);
+}
 
-    return false;
+Optional<uint32> PlayerChoiceData::FindIdByClientIdentifier(uint16 clientIdentifier) const
+{
+    auto itr = std::ranges::find(_responses, clientIdentifier, &Response::ClientIdentifier);
+    return itr != _responses.end() ? itr->Id : Optional<uint32>();
+}
+
+void PlayerChoiceData::AddResponse(uint32 id, uint16 clientIdentifier)
+{
+    _responses.push_back({ .Id = id, .ClientIdentifier = clientIdentifier });
+}
+
+InteractionData::InteractionData() = default;
+InteractionData::InteractionData(InteractionData const& other) = default;
+InteractionData::InteractionData(InteractionData&& other) noexcept = default;
+InteractionData& InteractionData::operator=(InteractionData const& other) = default;
+InteractionData& InteractionData::operator=(InteractionData&& other) noexcept = default;
+InteractionData::~InteractionData() = default;
+
+void InteractionData::StartInteraction(ObjectGuid target, PlayerInteractionType type)
+{
+    SourceGuid = target;
+    Type = type;
+    IsLaunchedByQuest = false;
+    switch (type)
+    {
+        case PlayerInteractionType::Trainer:
+            _data.emplace<TrainerData>();
+            break;
+        case PlayerInteractionType::PlayerChoice:
+            _data.emplace<PlayerChoiceData>();
+            break;
+        default:
+            break;
+    }
+}
+
+void InteractionData::Reset()
+{
+    SourceGuid.Clear();
+    Type = PlayerInteractionType::None;
+    IsLaunchedByQuest = false;
+    _data.emplace<std::monostate>();
 }
 
 void QuestMenu::ClearMenu()
@@ -331,6 +371,9 @@ void QuestMenu::ClearMenu()
 void PlayerMenu::SendQuestGiverQuestListMessage(Object* questgiver)
 {
     ObjectGuid guid = questgiver->GetGUID();
+
+    GetInteractionData().StartInteraction(guid, PlayerInteractionType::QuestGiver);
+
     LocaleConstant localeConstant = _session->GetSessionDbLocaleIndex();
 
     WorldPackets::Quest::QuestGiverQuestListMessage questList;
@@ -355,8 +398,7 @@ void PlayerMenu::SendQuestGiverQuestListMessage(Object* questgiver)
 
         if (Quest const* quest = sObjectMgr->GetQuestTemplate(questID))
         {
-            questList.QuestDataText.emplace_back();
-            WorldPackets::NPC::ClientGossipText& text = questList.QuestDataText.back();
+            WorldPackets::NPC::ClientGossipText& text = questList.QuestDataText.emplace_back();
             text.QuestID = questID;
             text.QuestMaxScalingLevel = quest->GetQuestMaxScalingLevel();
             text.QuestType = questMenuItem.QuestIcon;
@@ -365,10 +407,9 @@ void PlayerMenu::SendQuestGiverQuestListMessage(Object* questgiver)
             text.Repeatable = quest->IsTurnIn() && quest->IsRepeatable() && !quest->IsDailyOrWeekly() && !quest->IsMonthly();
 
             text.QuestTitle = quest->GetLogTitle();
-            LocaleConstant localeConstant = _session->GetSessionDbLocaleIndex();
             if (localeConstant != LOCALE_enUS)
-                if (QuestTemplateLocale const* localeData = sObjectMgr->GetQuestLocale(questID))
-                    ObjectMgr::GetLocaleString(localeData->LogTitle, localeConstant, text.QuestTitle);
+                if (QuestTemplateLocale const* questTemplateLocale = sObjectMgr->GetQuestLocale(questID))
+                    ObjectMgr::GetLocaleString(questTemplateLocale->LogTitle, localeConstant, text.QuestTitle);
         }
     }
 
@@ -386,8 +427,10 @@ void PlayerMenu::SendQuestGiverStatus(QuestGiverStatus questStatus, ObjectGuid n
     TC_LOG_DEBUG("network", "WORLD: Sent SMSG_QUESTGIVER_STATUS NPC={}, status={}", npcGUID.ToString(), AsUnderlyingType(questStatus));
 }
 
-void PlayerMenu::SendQuestGiverQuestDetails(Quest const* quest, ObjectGuid npcGUID, bool autoLaunched, bool displayPopup) const
+void PlayerMenu::SendQuestGiverQuestDetails(Quest const* quest, ObjectGuid npcGUID, bool autoLaunched, bool displayPopup)
 {
+    GetInteractionData().StartInteraction(npcGUID, PlayerInteractionType::QuestGiver);
+
     WorldPackets::Quest::QuestGiverQuestDetails packet;
 
     packet.QuestTitle = quest->GetLogTitle();
@@ -445,9 +488,9 @@ void PlayerMenu::SendQuestGiverQuestDetails(Quest const* quest, ObjectGuid npcGU
     for (uint32 i = 0; i < objs.size(); ++i)
     {
         packet.Objectives[i].ID = objs[i].ID;
+        packet.Objectives[i].Type = objs[i].Type;
         packet.Objectives[i].ObjectID = objs[i].ObjectID;
         packet.Objectives[i].Amount = objs[i].Amount;
-        packet.Objectives[i].Type = objs[i].Type;
     }
 
     _session->SendPacket(packet.Write());
@@ -457,7 +500,7 @@ void PlayerMenu::SendQuestGiverQuestDetails(Quest const* quest, ObjectGuid npcGU
 
 void PlayerMenu::SendQuestQueryResponse(Quest const* quest) const
 {
-    if (sWorld->getBoolConfig(CONFIG_CACHE_DATA_QUERIES))
+    if (quest->QueryData)
         _session->SendPacket(&quest->QueryData[static_cast<uint32>(_session->GetSessionDbLocaleIndex())]);
     else
     {
@@ -468,8 +511,10 @@ void PlayerMenu::SendQuestQueryResponse(Quest const* quest) const
     TC_LOG_DEBUG("network", "WORLD: Sent SMSG_QUEST_QUERY_RESPONSE questid={}", quest->GetQuestId());
 }
 
-void PlayerMenu::SendQuestGiverOfferReward(Quest const* quest, ObjectGuid npcGUID, bool autoLaunched) const
+void PlayerMenu::SendQuestGiverOfferReward(Quest const* quest, ObjectGuid npcGUID, bool autoLaunched)
 {
+    GetInteractionData().StartInteraction(npcGUID, PlayerInteractionType::QuestGiver);
+
     WorldPackets::Quest::QuestGiverOfferRewardMessage packet;
 
     packet.QuestTitle = quest->GetLogTitle();
@@ -524,7 +569,7 @@ void PlayerMenu::SendQuestGiverOfferReward(Quest const* quest, ObjectGuid npcGUI
     TC_LOG_DEBUG("network", "WORLD: Sent SMSG_QUESTGIVER_OFFER_REWARD NPC={}, questid={}", npcGUID.ToString(), quest->GetQuestId());
 }
 
-void PlayerMenu::SendQuestGiverRequestItems(Quest const* quest, ObjectGuid npcGUID, bool canComplete, bool autoLaunched) const
+void PlayerMenu::SendQuestGiverRequestItems(Quest const* quest, ObjectGuid npcGUID, bool canComplete, bool autoLaunched)
 {
     // We can always call to RequestItems, but this packet only goes out if there are actually
     // items.  Otherwise, we'll skip straight to the OfferReward
@@ -534,6 +579,8 @@ void PlayerMenu::SendQuestGiverRequestItems(Quest const* quest, ObjectGuid npcGU
         SendQuestGiverOfferReward(quest, npcGUID, true);
         return;
     }
+
+    GetInteractionData().StartInteraction(npcGUID, PlayerInteractionType::QuestGiver);
 
     WorldPackets::Quest::QuestGiverRequestItems packet;
 

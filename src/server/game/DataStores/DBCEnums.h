@@ -163,7 +163,7 @@ enum class AreaFlags2 : uint32
 
 DEFINE_ENUM_FLAG(AreaFlags2);
 
-inline constexpr size_t PLAYER_EXPLORED_ZONES_SIZE = 240;
+inline constexpr size_t PLAYER_EXPLORED_ZONES_SIZE = 320;
 
 enum class AreaMountFlags : uint8
 {
@@ -271,6 +271,25 @@ enum class BattlemasterListFlags : uint32
 
 DEFINE_ENUM_FLAG(BattlemasterListFlags);
 
+enum class ChatChannelFlags : int32
+{
+    None                = 0x00000000,
+    AutoJoin            = 0x00000001,
+    ZoneBased           = 0x00000002,
+    ReadOnly            = 0x00000004,
+    AllowItemLinks      = 0x00000008,
+    OnlyInCities        = 0x00000010,
+    LinkedChannel       = 0x00000020,
+    ZoneAttackAlerts    = 0x00010000,
+    GuildRecruitment    = 0x00020000,
+    LookingForGroup     = 0x00040000,
+    GlobalForTournament = 0x00080000,
+    DisableRaidIcons    = 0x00100000,
+    Regional            = 0x00200000
+};
+
+DEFINE_ENUM_FLAG(ChatChannelFlags);
+
 enum class ChrRacesFlag : int32
 {
     NPCOnly                                     = 0x000001,
@@ -365,32 +384,15 @@ enum class ChrSpecialization : uint32
     EvokerAugmentation          = 1473
 };
 
-enum class ContentTuningCalcType : int32
-{
-    Base                        = 0,
-    PlusOne                     = 1,
-    PlusMaxLevelForExpansion    = 2
-};
-
-enum class ContentTuningFlag : int32
+enum class SandboxScalingFlag : int32
 {
     DisabledForItem = 0x04,
-    Horde           = 0x8,
+    Horde           = 0x08,
     Alliance        = 0x10
 };
 
-DEFINE_ENUM_FLAG(ContentTuningFlag);
+DEFINE_ENUM_FLAG(SandboxScalingFlag);
 
-enum class CorruptionEffectsFlag
-{
-    CHR_SPECIALIZATION_FLAG_CASTER                  = 0x01,
-    CHR_SPECIALIZATION_FLAG_RANGED                  = 0x02,
-    CHR_SPECIALIZATION_FLAG_MELEE                   = 0x04,
-    CHR_SPECIALIZATION_FLAG_UNKNOWN                 = 0x08,
-    CHR_SPECIALIZATION_FLAG_DUAL_WIELD_TWO_HANDED   = 0x10,     // used for CUnitDisplay::SetSheatheInvertedForDualWield
-    CHR_SPECIALIZATION_FLAG_PET_OVERRIDE_SPEC       = 0x20,
-    CHR_SPECIALIZATION_FLAG_RECOMMENDED             = 0x40,
-};
 
 enum class CreatureModelDataFlags : uint32
 {
@@ -505,7 +507,7 @@ enum class CriteriaType : uint8
     TrackedWorldStateUIModified                    = 30,  // Tracked WorldStateUI value "{WorldStateUI}" is modified
     PVPKillInArea                                  = 31,  // Kill someone in PVP in "{AreaTable}"
     WinArena                                       = 32,  // Win arena "{Map}"
-    ParticipateInArena                             = 33,  /*NYI*/ // Participate in arena "{Map}"
+    ParticipateInArena                             = 33,  // Participate in arena "{Map}"
     LearnOrKnowSpell                               = 34,  // Learn or Know spell "{Spell}"
     EarnHonorableKill                              = 35,  // Earn an honorable kill
     AcquireItem                                    = 36,  // Acquire item "{Item}"
@@ -545,7 +547,7 @@ enum class CriteriaType : uint8
     KillPlayer                                     = 70,  // Kill a player (no honor check)
     CompleteChallengeMode                          = 71,  /*NYI*/ // Complete a challenge mode on map "{Map}"
     CatchFishInFishingHole                         = 72,  // Catch fish in the "{GameObjects}" fishing hole
-    PlayerTriggerGameEvent                         = 73,  /*NYI*/ // Player will Trigger game event "{GameEvents}"
+    PlayerTriggerGameEvent                         = 73,  // Player will Trigger game event "{GameEvents}"
     Login                                          = 74,  // Login (USE SPARINGLY!)
     LearnSpellFromSkillLine                        = 75,  // Learn spell from the "{SkillLine}" skill line
     WinDuel                                        = 76,  // Win a duel
@@ -564,7 +566,7 @@ enum class CriteriaType : uint8
     TotalFactionsEncountered                       = 89,  // Total factions encountered
     LootAnyItem                                    = 90,  // Loot any item
     ObtainAnyItem                                  = 91,  // Obtain any item
-    AnyoneTriggerGameEventScenario                 = 92,  /*NYI*/ // Anyone will Trigger game event "{GameEvents}" (Scenario Only)
+    AnyoneTriggerGameEventScenario                 = 92,  // Anyone will Trigger game event "{GameEvents}" (Scenario Only)
     RollAnyNeed                                    = 93,  // Roll any number on need
     RollAnyGreed                                   = 94,  // Roll any number on greed
     ReleasedSpirit                                 = 95,  /*NYI*/ // Released Spirit
@@ -590,7 +592,7 @@ enum class CriteriaType : uint8
     EarnAchievementPoints                          = 115, // Earn achievement points
     RollDisenchant                                 = 116, /*NYI*/ // Roll disenchant and get {#Disenchant Roll}
     RollAnyDisenchant                              = 117, /*NYI*/ // Roll any number on disenchant
-    CompletedLFGDungeon                            = 118, /*NYI*/ // Completed an LFG dungeon
+    CompletedLFGDungeon                            = 118, // Completed an LFG dungeon
     CompletedLFGDungeonWithStrangers               = 119, // Completed an LFG dungeon with strangers
     KickInitiatorInLFGDungeon                      = 120, /*NYI*/ // Kicked in an LFG dungeon (initiator)
     KickVoterInLFGDungeon                          = 121, /*NYI*/ // Kicked in an LFG dungeon (voter)
@@ -635,8 +637,8 @@ enum class CriteriaType : uint8
     BattlePetReachLevel                            = 160, // (Account Only) Battle pet has reached level {#Level}
     PlayerObtainPetThroughBattle                   = 161, /*NYI*/ // (Player) Obtain a pet through battle
     ActivelyEarnPetLevel                           = 162, // (Player) Actively earn level {#Level} with a pet by a player
-    EnterArea                                      = 163, /*NYI*/ // Enter Map Area "{AreaTable}"
-    LeaveArea                                      = 164, /*NYI*/ // Leave Map Area "{AreaTable}"
+    EnterArea                                      = 163, // Enter Map Area "{AreaTable}"
+    LeaveArea                                      = 164, // Leave Map Area "{AreaTable}"
     DefeatDungeonEncounter                         = 165, // Defeat Encounter "{DungeonEncounter}"
     PlaceAnyGarrisonBuilding                       = 166, /*NYI*/ // Garrison Building: Place any
     PlaceGarrisonBuilding                          = 167, // Garrison Building: Place "{GarrBuilding}"
@@ -657,15 +659,15 @@ enum class CriteriaType : uint8
     CollectGarrisonShipment                        = 182, /*NYI*/ // Garrison Shipment of type "{CharShipmentContainer}" collected
     ItemLevelChangedForGarrisonFollower            = 183, /*NYI*/ // Garrison Follower: Item Level Changed
     LevelChangedForGarrisonFollower                = 184, /*NYI*/ // Garrison Follower: Level Changed
-    LearnToy                                       = 185, /*NYI*/ // Learn Toy "{Item}"
-    LearnAnyToy                                    = 186, /*NYI*/ // Learn Any Toy
+    LearnToy                                       = 185, // Learn Toy "{Item}"
+    LearnAnyToy                                    = 186, // Learn Any Toy
     QualityUpgradedForGarrisonFollower             = 187, /*NYI*/ // Garrison Follower: Quality Upgraded
-    LearnHeirloom                                  = 188, /*NYI*/ // Learn Heirloom "{Item}"
-    LearnAnyHeirloom                               = 189, /*NYI*/ // Learn Any Heirloom
-    EarnArtifactXP                                 = 190, /*NYI*/ // Earn Artifact XP
-    AnyArtifactPowerRankPurchased                  = 191, /*NYI*/ // Artifact Power Ranks Purchased
-    LearnTransmog                                  = 192, /*NYI*/ // Learn Transmog "{ItemModifiedAppearance}"
-    LearnAnyTransmog                               = 193, /*NYI*/ // Learn Any Transmog
+    LearnHeirloom                                  = 188, // Learn Heirloom "{Item}"
+    LearnAnyHeirloom                               = 189, // Learn Any Heirloom
+    EarnArtifactXP                                 = 190, // Earn Artifact XP
+    AnyArtifactPowerRankPurchased                  = 191, // Artifact Power Ranks Purchased
+    LearnTransmog                                  = 192, // Learn Transmog "{ItemModifiedAppearance}"
+    LearnAnyTransmog                               = 193, // Learn Any Transmog
     HonorLevelIncrease                             = 194, // (Player) honor level increase
     PrestigeLevelIncrease                          = 195, /*NYI*/ // (Player) prestige level increase
     ActivelyReachLevel                             = 196, // Actively level to level {#Level}
@@ -685,7 +687,26 @@ enum class CriteriaType : uint8
     ChooseAnyRelicTalent                           = 210, /*NYI*/ // Choose any Relic Talent
     ChooseRelicTalent                              = 211, /*NYI*/ // Choose Relic Talent "{ArtifactPower}"
     EarnExpansionLevel                             = 212, /*NYI*/ // Earn Expansion Level "{$Expansion Level}"
-    Count
+    AccountHonorLevelReached                       = 213, /*NYI*/ // (Account Only) honor level {#Level} reached
+    EarnArtifactXPForAzeriteItem                   = 214, // Earn Artifact experience for Azerite Item
+    AzeriteLevelReached                            = 215, // Azerite Level {#Azerite Level} reached
+    MythicPlusCompleted                            = 216, /*NYI*/ // Mythic Plus Completed
+    ScenarioGroupCompleted                         = 217, /*NYI*/ // Scenario Group Completed
+    CompleteAnyReplayQuest                         = 218, // Complete Any Replay Quest
+    BuyItemsFromVendors                            = 219, // Buy items from vendors
+    SellItemsToVendors                             = 220, // Sell items to vendors
+    ReachMaxLevel                                  = 221, // Reach Max Level
+    MemorizeSpell                                  = 222, /*NYI*/ // Memorize Spell "{Spell}"
+    LearnTransmogIllusion                          = 223, /*NYI*/ // Learn Transmog Illusion
+    LearnAnyTransmogIllusion                       = 224, /*NYI*/ // Learn Any Transmog Illusion
+    EnterTopLevelArea                              = 225, // Enter Top Level Map Area "{AreaTable}"
+    LeaveTopLevelArea                              = 226, // Leave Top Level Map Area "{AreaTable}"
+    SocketGarrisonTalent                           = 227, /*NYI*/ // Socket Garrison Talent {GarrTalent}
+    SocketAnySoulbindConduit                       = 228, /*NYI*/ // Socket Any Soulbind Conduit
+    ObtainAnyItemWithCurrencyValue                 = 229, /*NYI*/ // Obtain Any Item With Currency Value "{CurrencyTypes}"
+    MythicPlusRatingAttained                       = 230, /*NYI*/ // (Player) Mythic+ Rating "{#DungeonScore}" attained
+    SpentTalentPoint                               = 231, /*NYI*/ // (Player) spent talent point
+    Count                                          = 232
 };
 
 enum class CriteriaTreeFlags : uint16
@@ -761,6 +782,52 @@ enum CharSectionType
 
     SECTION_TYPE_MAX
 };
+
+enum CurrencyConsts
+{
+    CURRENCY_TYPE_ANCIENT_MANA    = 1155,
+    CURRENCY_TYPE_AZERITE         = 1553,
+
+    CURRENCY_MAX_CAP_ANCIENT_MANA = 2000
+};
+
+enum class CurrencyTypesFlags : uint32
+{
+    Tradable                            = 0x00000001, // NYI
+    AppearsInLootWindow                 = 0x00000002, // NYI
+    ComputedWeeklyMaximum               = 0x00000004, // NYI
+    _100_Scaler                         = 0x00000008,
+    NoLowLevelDrop                      = 0x00000010, // NYI
+    IgnoreMaxQtyOnLoad                  = 0x00000020,
+    LogOnWorldChange                    = 0x00000040, // NYI
+    TrackQuantity                       = 0x00000080,
+    ResetTrackedQuantity                = 0x00000100, // NYI
+    UpdateVersionIgnoreMax              = 0x00000200,
+    SuppressChatMessageOnVersionChange  = 0x00000400,
+    SingleDropInLoot                    = 0x00000800, // NYI
+    HasWeeklyCatchup                    = 0x00001000, // NYI
+    DoNotCompressChat                   = 0x00002000, // NYI
+    DoNotLogAcquisitionToBi             = 0x00004000, // NYI
+    NoRaidDrop                          = 0x00008000, // NYI
+    NotPersistent                       = 0x00010000, // NYI
+    Deprecated                          = 0x00020000, // NYI
+    DynamicMaximum                      = 0x00040000,
+    SuppressChatMessages                = 0x00080000,
+    DoNotToast                          = 0x00100000, // NYI
+    DestroyExtraOnLoot                  = 0x00200000, // NYI
+    DontShowTotalInTooltip              = 0x00400000, // NYI
+    DontCoalesceInLootWindow            = 0x00800000, // NYI
+    AccountWide                         = 0x01000000, // NYI
+    AllowOverflowMailer                 = 0x02000000, // NYI
+    HideAsReward                        = 0x04000000, // NYI
+    HasWarmodeBonus                     = 0x08000000, // NYI
+    IsAllianceOnly                      = 0x10000000,
+    IsHordeOnly                         = 0x20000000,
+    LimitWarmodeBonusOncePerTooltip     = 0x40000000, // NYI
+    DeprecatedCurrencyFlag              = 0x80000000  // this flag itself is deprecated, not currency that has it
+};
+
+DEFINE_ENUM_FLAG(CurrencyTypesFlags);
 
 enum Curves
 {
@@ -873,26 +940,6 @@ enum FactionMasks
     FACTION_MASK_HORDE    = 4,                              // player or creature from horde team
     FACTION_MASK_MONSTER  = 8                               // aggressive creature from monster team
     // if none flags set then non-aggressive creature
-};
-
-enum class GlobalCurve : int32
-{
-    CritDiminishing = 0,
-    MasteryDiminishing = 1,
-    HasteDiminishing = 2,
-    SpeedDiminishing = 3,
-    AvoidanceDiminishing = 4,
-    VersatilityDoneDiminishing = 5,
-    LifestealDiminishing = 6,
-    DodgeDiminishing = 7,
-    BlockDiminishing = 8,
-    ParryDiminishing = 9,
-
-    VersatilityTakenDiminishing = 11,
-
-    ContentTuningPvpItemLevelHealthScaling = 13,
-    ContentTuningPvpLevelDamageScaling = 14,
-    ContentTuningPvpItemLevelDamageScaling = 15,
 };
 
 #define MAX_ITEM_PROTO_FLAGS 4
@@ -1407,13 +1454,40 @@ enum MountCapabilityFlags
     MOUNT_CAPABIILTY_FLAG_IGNORE_RESTRICTIONS   = 0x20,
 };
 
-enum MountFlags
+enum class MountFlags : int32
 {
-    MOUNT_FLAG_SELF_MOUNT               = 0x02,                   // Player becomes the mount himself
-    MOUNT_FLAG_FACTION_SPECIFIC         = 0x04,
-    MOUNT_FLAG_PREFERRED_SWIMMING       = 0x10,
-    MOUNT_FLAG_PREFERRED_WATER_WALKING  = 0x20,
-    MOUNT_FLAG_HIDE_IF_UNKNOWN          = 0x40
+    ServerOnly                              = 0x00000001,
+    IsSelfMount                             = 0x00000002,
+    ExcludeFromJournalIfFactionDoesntMatch  = 0x00000004,
+    AllowMountedCombat                      = 0x00000008,
+    SummonRandomFavorWhileUnderwater        = 0x00000010,
+    SummonRandomFavorWhileAtWaterSurface    = 0x00000020,
+    ExcludeFromJournalIfNotLearned          = 0x00000040,
+    SummonRandomDoNotFavorWhenGrounded      = 0x00000080,
+    ShowInSpellbook                         = 0x00000100,
+    AddToActionBarOnLearn                   = 0x00000200,
+    NotForUseAsATaxi                        = 0x00000400,
+    MountEquipmentEffectsSuppressed         = 0x00000800,
+    DisablePlayerMountPreview               = 0x00001000,
+};
+
+enum class PathPropertyIndex : uint8
+{
+    UseNewLiquidGenerateCode    = 0,
+    AnimaCableId                = 1,
+    AnimaPlayerCondition        = 2,
+    AnimaStartTaper             = 3,
+    AnimaEndTaper               = 4,
+    VolumeHeight                = 5,
+    AiPathGraphMaxStartDist     = 6,
+    AiPathGraphMinTotalDist     = 7,
+    AiPathGraphAreaControl      = 8,
+    AiPathGraphAreaId           = 9,
+    AiPathGraphWidth            = 10,
+    AiPathDefaultFollowStyle    = 11,
+    AiPathConstrainSteering     = 12,
+    Phase                       = 13,
+    SteepSlopeDegrees           = 14
 };
 
 enum class PhaseEntryFlags : uint16
@@ -1523,20 +1597,25 @@ enum class PlayerInteractionType : int32
     MajorFactionRenown          = 64
 };
 
-enum class PowerTypeFlags : int16
+enum class PowerTypeFlags : int32
 {
-    StopRegenWhileCasting         = 0x0001, // NYI
-    UseRegenInterrupt             = 0x0002,
-    FillFractionalPowerOnEnergize = 0x0008, // NYI
-    NoClientPrediction            = 0x0010, // NYI
-    UnitsUseDefaultPowerOnInit    = 0x0020,
-    NotSetToDefaultOnResurrect    = 0x0040, // NYI
-    IsUsedByNPCs                  = 0x0080,
-    ContinueRegenWhileFatigued    = 0x0200, // NYI
-    RegenAffectedByHaste          = 0x0400, // NYI
-    SetToMaxOnLevelUp             = 0x1000,
-    SetToMaxLevelOnInitialLogIn   = 0x2000, // NYI
-    AllowCostModsForPlayers       = 0x4000  // NYI
+    StopRegenWhileCasting               = 0x00000001, // NYI
+    UseRegenInterrupt                   = 0x00000002,
+    ClearFractionalPowerOnLeaveCombat   = 0x00000004, // NYI (unused)
+    FillFractionalPowerOnEnergize       = 0x00000008, // NYI
+    NoClientPrediction                  = 0x00000010, // clientside
+    UnitsUseDefaultPowerOnInit          = 0x00000020,
+    NotSetToDefaultOnResurrect          = 0x00000040,
+    IsUsedByNPCs                        = 0x00000080,
+    CostHiddenOnTooltip                 = 0x00000100, // clientside
+    ContinueRegenWhileFatigued          = 0x00000200, // NYI
+    RegenAffectedByHaste                = 0x00000400,
+    SetToDefaultAfterRegenInterrupt     = 0x00000800, // NYI (unused)
+    SetToMaxOnLevelUp                   = 0x00001000,
+    SetToMaxOnInitialLogIn              = 0x00002000,
+    SetToMaxOnResurrect                 = 0x00004000,
+    AlwaysSecret                        = 0x00008000, // clientside
+    NeverSecret                         = 0x00010000  // clientside
 };
 
 DEFINE_ENUM_FLAG(PowerTypeFlags);
@@ -1582,11 +1661,13 @@ enum class SkillLineFlags : uint16
 
 DEFINE_ENUM_FLAG(SkillLineFlags);
 
-enum AbilytyLearnType
+enum class SkillLineAbilityAcquireMethod : int32
 {
-    SKILL_LINE_ABILITY_LEARNED_ON_SKILL_VALUE  = 1, // Spell state will update depending on skill value
-    SKILL_LINE_ABILITY_LEARNED_ON_SKILL_LEARN  = 2, // Spell will be learned/removed together with entire skill
-    SKILL_LINE_ABILITY_REWARDED_FROM_QUEST     = 4  // Learned as quest reward, also re-learned if missing
+    Learned                     = 0,
+    AutomaticSkillRank          = 1, // Spell state will update depending on skill value
+    AutomaticCharLevel          = 2, // Spell will be learned/removed together with entire skill
+    NeverLearned                = 3,
+    LearnedOrAutomaticCharLevel = 4,
 };
 
 enum class SkillLineAbilityFlags
@@ -1606,12 +1687,17 @@ enum SkillRaceClassInfoFlags
     SKILL_FLAG_MONO_VALUE               = 0x400     // Skill always has value 1 - clientside display flag, real value can be different
 };
 
-enum SpellCategoryFlags
+enum class SpellCategoryFlags
 {
-    SPELL_CATEGORY_FLAG_COOLDOWN_SCALES_WITH_WEAPON_SPEED   = 0x01, // unused
-    SPELL_CATEGORY_FLAG_COOLDOWN_STARTS_ON_EVENT            = 0x04,
-    SPELL_CATEGORY_FLAG_COOLDOWN_EXPIRES_AT_DAILY_RESET     = 0x08
+    CooldownModifiesItem               = 0x01,      // NYI
+    CooldownIsGlobal                   = 0x02,      // NYI
+    CooldownEventOnLeaveCombat         = 0x04,
+    CooldownInDays                     = 0x08,
+    ResetChargesUponEndingEncounter    = 0x10,      // NYI
+    ResetCooldownUponEndingEncounter   = 0x20,
 };
+
+DEFINE_ENUM_FLAG(SpellCategoryFlags);
 
 enum class SpellEffectAttributes
 {
@@ -1819,6 +1905,8 @@ enum class SummonPropertiesFlags : uint32
     DontDismissWhenEncounterIsAborted = 0x80000000  // NYI
 };
 
+DEFINE_ENUM_FLAG(MountFlags);
+
 DEFINE_ENUM_FLAG(SummonPropertiesFlags);
 
 #define MAX_TALENT_TIERS 7
@@ -1826,12 +1914,17 @@ DEFINE_ENUM_FLAG(SummonPropertiesFlags);
 #define MAX_PVP_TALENT_TIERS 6
 #define MAX_PVP_TALENT_COLUMNS 3
 
-enum TaxiNodeFlags
+enum class TaxiNodeFlags : uint8
 {
-    TAXI_NODE_FLAG_ALLIANCE             = 0x01,
-    TAXI_NODE_FLAG_HORDE                = 0x02,
-    TAXI_NODE_FLAG_USE_FAVORITE_MOUNT   = 0x10
+    ShowOnAllianceMap                           = 0x01,
+    ShowOnHordeMap                              = 0x02,
+    ShowOnMapBorder                             = 0x04,
+    ShowIfClientPassesCondition                 = 0x08,
+    UsePlayerFavoriteMount                      = 0x10,
+    EndPointOnly                                = 0x20
 };
+
+DEFINE_ENUM_FLAG(TaxiNodeFlags);
 
 enum TaxiPathNodeFlags
 {
@@ -2053,13 +2146,58 @@ enum VehicleSeatFlagsB
     VEHICLE_SEAT_FLAG_B_VEHICLE_PLAYERFRAME_UI   = 0x80000000            // Lua_UnitHasVehiclePlayerFrameUI - actually checked for flagsb &~ 0x80000000
 };
 
-// CurrencyTypes.dbc
-enum CurrencyTypes
+enum class VehicleSeatFlagsC : int32
 {
-    CURRENCY_TYPE_JUSTICE_POINTS        = 395,
-    CURRENCY_TYPE_VALOR_POINTS          = 396,
-    CURRENCY_TYPE_APEXIS_CRYSTALS       = 823,
+    NoFatigue                       = 0x00000040
 };
+
+DEFINE_ENUM_FLAG(VehicleSeatFlagsC);
+
+enum class VignetteFlags
+{
+    InfiniteAOI             = 0x000001,
+    ShowOnMap               = 0x000002,
+    PingMinimap             = 0x000004,
+    TestVisibilityRules     = 0x000008,
+    VerticalRangeIsAbsolute = 0x000010,
+    Unique                  = 0x000020,
+    ZoneInfiniteAOI         = 0x000040,
+    PersistsThroughDeath    = 0x000080,
+
+    DontShowOnMinimap       = 0x000200,
+    HasTooltip              = 0x000400,
+
+    AdditionalHeightReq     = 0x008000, // Must be within 10 yards of vignette Z coord (hardcoded in client)
+    HideOnContinentMaps     = 0x010000,
+    NoPaddingAboveUiWidgets = 0x020000
+};
+
+DEFINE_ENUM_FLAG(VignetteFlags);
+
+enum class WarbandSceneFlags : uint8
+{
+    DoNotInclude            = 0x01,
+    HiddenUntilCollected    = 0x02,
+    CannotBeSaved           = 0x04,
+    AwardedAutomatically    = 0x08,
+    IsDefault               = 0x10
+};
+
+DEFINE_ENUM_FLAG(WarbandSceneFlags);
+
+enum class WMOAreaTableFlags : int32
+{
+    RenderMinimap               = 0x01,
+    ForceIndoors                = 0x02,
+    ForceOutdoors               = 0x04,
+    GenerateSingleExteriorMap   = 0x08,
+    Stormwind                   = 0x10,
+    ChunkUsesTerrainForMinimap  = 0x20,
+    IgnoreForMinimapAndEffects  = 0x40,
+    IgnoreFatigue               = 0x80
+};
+
+DEFINE_ENUM_FLAG(WMOAreaTableFlags);
 
 enum WorldMapTransformsFlags
 {
@@ -2145,6 +2283,18 @@ enum WorldStateExpressionFunctions
     WSE_FUNCTION_TIME_EVENT_PASSED,
 
     WSE_FUNCTION_MAX,
+};
+
+enum class SummonPropertiesEffectValueType: uint8
+{
+    None                = 0,
+    Health              = 1, // NYI
+    NumUnitsMin1        = 2, // Implemented in Spell::EffectSummonType
+    SeatNumber          = 3, // Implemented in Spell::EffectSummonType
+    RideSpell           = 4, // Implemented in Spell::EffectSummonType
+    CreatureLevel       = 5, // NYI
+    MaxSummonsTotemSlot = 6, // NYI
+    NumUnitsFailIfLess1 = 7  // Implemented in Spell::EffectSummonType
 };
 
 #endif

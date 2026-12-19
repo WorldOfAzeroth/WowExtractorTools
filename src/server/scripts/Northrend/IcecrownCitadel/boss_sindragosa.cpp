@@ -1072,7 +1072,7 @@ class spell_sindragosa_s_fury : public SpellScript
 
         uint32 damage = (uint32(GetEffectValueAsInt() / _targetCount) * randomResist) / 10;
 
-        SpellNonMeleeDamage damageInfo(GetCaster(), GetHitUnit(), GetSpellInfo(), GetSpell()->m_SpellVisual, GetSpellInfo()->SchoolMask);
+        SpellNonMeleeDamage damageInfo(GetCaster(), GetHitUnit(), GetSpellInfo(), GetSpell()->m_spellXSpellVisualID, GetSpellInfo()->SchoolMask);
         damageInfo.damage = damage;
         GetCaster()->DealSpellDamage(&damageInfo, false);
         GetCaster()->SendSpellNonMeleeDamageLog(&damageInfo);

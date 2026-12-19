@@ -29,7 +29,7 @@ WorldPackets::Mail::MailAttachedItem::MailAttachedItem(::Item const* item, uint8
     Item.Initialize(item);
     Count = item->GetCount();
     Charges = item->GetSpellCharges();
-    MaxDurability = item->GetUInt32Value(ITEM_FIELD_MAXDURABILITY);
+    MaxDurability = item->GetUInt32Value(ITEM_FIELD_MAX_DURABILITY);
     Durability = item->GetUInt32Value(ITEM_FIELD_DURABILITY);
     Unlocked = !item->IsLocked();
 

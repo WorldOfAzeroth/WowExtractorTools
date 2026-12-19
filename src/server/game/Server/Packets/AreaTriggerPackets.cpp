@@ -103,3 +103,10 @@ WorldPacket const* WorldPackets::AreaTrigger::AreaTriggerPlaySpellVisual::Write(
 
     return &_worldPacket;
 }
+
+void WorldPackets::AreaTrigger::UpdateAreaTriggerVisual::Read()
+{
+    _worldPacket >> SpellID;
+    _worldPacket >> SpellXSpellVisualID;
+    _worldPacket >> TargetGUID;
+}

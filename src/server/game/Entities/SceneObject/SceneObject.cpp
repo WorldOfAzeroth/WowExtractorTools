@@ -25,13 +25,14 @@
 #include "SpellAuras.h"
 #include "UpdateData.h"
 #include "Util.h"
+#include "WorldPacket.h"
 
 SceneObject::SceneObject() : WorldObject(false)
 {
-    m_objectType |= TYPEMASK_SCENEOBJECT;
     m_objectTypeId = TYPEID_SCENEOBJECT;
 
-    m_updateFlag = UPDATEFLAG_SCENEOBJECT;
+    m_updateFlag.Stationary = true;
+    m_updateFlag.SceneObject = true;
 
     m_valuesCount = SCENEOBJECT_END;
     _dynamicValuesCount = SCENEOBJECT_DYNAMIC_END;
@@ -43,7 +44,7 @@ void SceneObject::AddToWorld()
 {
     if (!IsInWorld())
     {
-        GetMap()->GetObjectsStore().Insert<SceneObject>(GetGUID(), this);
+        GetMap()->GetObjectsStore().Insert<SceneObject>(this);
         WorldObject::AddToWorld();
     }
 }
@@ -53,7 +54,7 @@ void SceneObject::RemoveFromWorld()
     if (IsInWorld())
     {
         WorldObject::RemoveFromWorld();
-        GetMap()->GetObjectsStore().Remove<SceneObject>(GetGUID());
+        GetMap()->GetObjectsStore().Remove<SceneObject>(this);
     }
 }
 
@@ -118,7 +119,7 @@ bool SceneObject::Create(ObjectGuid::LowType lowGuid, SceneType type, uint32 sce
 
     SetPrivateObjectOwner(privateObjectOwner);
 
-    Object::_Create(ObjectGuid::Create<HighGuid::SceneObject>(GetMapId(), sceneId, lowGuid));
+    _Create(ObjectGuid::Create<HighGuid::SceneObject>(GetMapId(), sceneId, lowGuid));
     PhasingHandler::InheritPhaseShift(this, creator);
 
     UpdatePositionData();

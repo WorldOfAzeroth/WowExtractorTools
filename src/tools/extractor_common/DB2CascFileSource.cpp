@@ -63,11 +63,3 @@ char const* DB2CascFileSource::GetFileName() const
 {
     return _fileName.c_str();
 }
-
-DB2EncryptedSectionHandling DB2CascFileSource::HandleEncryptedSection(DB2SectionHeader const& sectionHeader) const
-{
-    if (std::shared_ptr<CASC::Storage const> storage = _storageHandle.lock())
-        return storage->HasTactKey(sectionHeader.TactId) ? DB2EncryptedSectionHandling::Process : DB2EncryptedSectionHandling::Skip;
-
-    return DB2EncryptedSectionHandling::Skip;
-}

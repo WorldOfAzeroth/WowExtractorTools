@@ -60,7 +60,7 @@ class spell_ulduar_teleporter : public SpellScript
 
         if (GetExplTargetUnit()->IsInCombat())
         {
-            Spell::SendCastResult(GetExplTargetUnit()->ToPlayer(), GetSpellInfo(), GetSpell()->m_SpellVisual, GetSpell()->m_castId, SPELL_FAILED_AFFECTING_COMBAT);
+            Spell::SendCastResult(GetExplTargetUnit()->ToPlayer(), GetSpellInfo(), GetSpell()->m_spellXSpellVisualID, GetSpell()->m_castId, SPELL_FAILED_AFFECTING_COMBAT);
             return SPELL_FAILED_AFFECTING_COMBAT;
         }
 

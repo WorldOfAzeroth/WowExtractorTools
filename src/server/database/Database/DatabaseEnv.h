@@ -26,7 +26,7 @@
 #include "Implementation/WorldDatabase.h"
 #include "Implementation/HotfixDatabase.h"
 
-#include "Field.h"
+#include "Field.h"f
 #include "PreparedStatement.h"
 #include "QueryCallback.h"
 #include "QueryResult.h"

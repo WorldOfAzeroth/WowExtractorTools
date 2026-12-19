@@ -19,13 +19,16 @@
 #define TRINITYCORE_GOSSIP_H
 
 #include "Common.h"
+#include "Duration.h"
 #include "ObjectGuid.h"
 #include "Optional.h"
+#include <variant>
 
 class Object;
 class Quest;
 class WorldSession;
 struct GossipMenuItems;
+enum class PlayerInteractionType : int32;
 enum class QuestGiverStatus : uint32;
 
 #define GOSSIP_MAX_MENU_ITEMS               32
@@ -41,7 +44,7 @@ enum class GossipOptionNpc : uint8
     Binder                     = 5,    // Golden interaction wheel
     Banker                     = 6,    // Brown bag (with gold coin in lower corner)
     PetitionVendor             = 7,    // White chat bubble (with "..." inside)
-    TabardVendor               = 8,    // White tabard
+    GuildTabardVendor          = 8,    // White tabard
     Battlemaster               = 9,    // Two crossed swords
     Auctioneer                 = 10,   // Stack of gold coins
     TalentMaster               = 11,   // White chat bubble
@@ -91,29 +94,57 @@ enum class GossipOptionNpc : uint8
     Count
 };
 
+enum class GossipOptionStatus : uint8
+{
+    Available       = 0,
+    Unavailable     = 1,
+    Locked          = 2,
+    AlreadyComplete = 3
+};
+
+enum class GossipOptionRewardType : uint8
+{
+    Item        = 0,
+    Currency    = 1
+};
+
+enum class GossipOptionFlags : int32
+{
+    None                    = 0x0,
+    QuestLabelPrepend       = 0x1,
+    HideOptionIDFromClient  = 0x2,
+    PlayMovieLabelPrepend   = 0x4
+};
+
+enum class GossipOptionDefaultAction : uint8
+{
+    PlayerCastSpellOnThemselves = 0, // The player will cast the SpellID of the option onto himself as instant cast
+    PlayerUpdatesInteractions   = 1, // NYI
+    NpcCastsSpell               = 2, // The gossip sender npc will cast the SpellID on the player
+    GossipBeginsPetBattle       = 4  // NYI - Initiates a pet battle
+};
 
 struct GossipMenuItem
 {
-    GossipOptionNpc  OptionNpc;
-    bool             IsCoded;
-    std::string      Message;
-    uint32           Sender;
-    uint32           Action;
-    std::string      BoxMessage;
-    uint32           BoxMoney;
+    uint32              GossipOptionID;
+    GossipOptionNpc     OptionNpc;
+    std::string         OptionText;
+    bool                BoxCoded;
+    uint64              BoxMoney;
+    std::string         BoxText;
+    Optional<int32>     SpellID;
+
+    // action data
+    uint32              ActionMenuID;
+    uint32              ActionPoiID;
+
+    // additional scripting identifiers
+    uint32              Sender;
+    uint32              Action;
 };
 
 // need an ordered container
-typedef std::map<uint32, GossipMenuItem> GossipMenuItemContainer;
-
-struct GossipMenuItemData
-{
-    uint32 GossipActionMenuId;  // MenuId of the gossip triggered by this action
-    uint32 GossipActionPoi;
-};
-
-// need an ordered container
-typedef std::map<uint32, GossipMenuItemData> GossipMenuItemDataContainer;
+typedef std::vector<GossipMenuItem> GossipMenuItemContainer;
 
 struct QuestMenuItem
 {
@@ -127,49 +158,31 @@ class TC_GAME_API GossipMenu
 {
     public:
         GossipMenu();
+        GossipMenu(GossipMenu const&) = delete;
+        GossipMenu(GossipMenu&&) = delete;
+        GossipMenu& operator=(GossipMenu const&) = delete;
+        GossipMenu& operator=(GossipMenu&&) = delete;
         ~GossipMenu();
 
-        uint32 AddMenuItem(int32 menuItemId, GossipOptionNpc optionNpc, std::string const& message, uint32 sender, uint32 action, std::string const& boxMessage, uint32 boxMoney, bool coded = false);
+        uint32 AddMenuItem(int32 menuItemId, GossipOptionNpc optionNpc, std::string optionText,
+                           uint32 actionMenuId, uint32 actionPoiId, bool boxCoded, uint64 boxMoney,
+                           std::string boxText, Optional<int32> spellId, uint32 sender, uint32 action);
         void AddMenuItem(uint32 menuId, uint32 menuItemId, uint32 sender, uint32 action);
+        void AddMenuItem(GossipMenuItems const& menuItem, uint32 sender, uint32 action);
 
         void SetMenuId(uint32 menu_id) { _menuId = menu_id; }
         uint32 GetMenuId() const { return _menuId; }
         void SetLocale(LocaleConstant locale) { _locale = locale; }
         LocaleConstant GetLocale() const { return _locale; }
 
-        void AddGossipMenuItemData(uint32 menuItemId, uint32 gossipActionMenuId, uint32 gossipActionPoi);
+        uint32 GetMenuItemCount() const { return uint32(_menuItems.size()); }
+        bool Empty() const { return _menuItems.empty(); }
 
-        uint32 GetMenuItemCount() const
-        {
-            return _menuItems.size();
-        }
+        GossipMenuItem const* GetItem(int32 gossipOptionId) const;
 
-        bool Empty() const
-        {
-            return _menuItems.empty();
-        }
-
-        GossipMenuItem const* GetItem(uint32 id) const
-        {
-            GossipMenuItemContainer::const_iterator itr = _menuItems.find(id);
-            if (itr != _menuItems.end())
-                return &itr->second;
-
-            return nullptr;
-        }
-
-        GossipMenuItemData const* GetItemData(uint32 indexId) const
-        {
-            GossipMenuItemDataContainer::const_iterator itr = _menuItemData.find(indexId);
-            if (itr != _menuItemData.end())
-                return &itr->second;
-
-            return nullptr;
-        }
-
-        uint32 GetMenuItemSender(uint32 menuItemId) const;
-        uint32 GetMenuItemAction(uint32 menuItemId) const;
-        bool IsMenuItemCoded(uint32 menuItemId) const;
+        uint32 GetMenuItemSender(uint32 gossipOptionId) const;
+        uint32 GetMenuItemAction(uint32 gossipOptionId) const;
+        bool IsMenuItemCoded(uint32 gossipOptionId) const;
 
         void ClearMenu();
 
@@ -180,7 +193,6 @@ class TC_GAME_API GossipMenu
 
     private:
         GossipMenuItemContainer _menuItems;
-        GossipMenuItemDataContainer _menuItemData;
         uint32 _menuId;
         LocaleConstant _locale;
 };
@@ -206,19 +218,77 @@ class TC_GAME_API QuestMenu
         QuestMenuItemList _questMenuItems;
 };
 
-class InteractionData
+class PlayerChoiceData
 {
-    public:
-        void Reset()
-        {
-            SourceGuid.Clear();
-            TrainerId = 0;
-            PlayerChoiceId = 0;
-        }
+public:
+    PlayerChoiceData() = default;
+    explicit PlayerChoiceData(uint32 choiceId) : _choiceId(choiceId) { }
 
-        ObjectGuid SourceGuid;
-        uint32 TrainerId = 0;
-        uint32 PlayerChoiceId = 0;
+    uint32 GetChoiceId() const { return _choiceId; }
+    void SetChoiceId(uint32 choiceId) { _choiceId = choiceId; }
+
+    Optional<uint32> FindIdByClientIdentifier(uint16 clientIdentifier) const;
+    void AddResponse(uint32 id, uint16 clientIdentifier);
+
+    Optional<SystemTimePoint> GetExpireTime() const { return _expireTime; }
+    void SetExpireTime(Optional<SystemTimePoint> expireTime) { _expireTime = expireTime; }
+
+private:
+    struct Response
+    {
+        uint32 Id = 0;
+        uint16 ClientIdentifier = 0;
+    };
+
+    uint32 _choiceId = 0;
+    std::vector<Response> _responses;
+    Optional<SystemTimePoint> _expireTime;
+};
+
+class TC_GAME_API InteractionData
+{
+    template <typename>
+    struct TaggedId
+    {
+        TaggedId() = default;
+        explicit TaggedId(uint32 id) : Id(id) { }
+
+        uint32 Id = 0;
+    };
+
+    struct TrainerTag;
+    using TrainerData = TaggedId<TrainerTag>;
+
+public:
+    InteractionData();
+    InteractionData(InteractionData const& other);
+    InteractionData(InteractionData&& other) noexcept;
+    InteractionData& operator=(InteractionData const& other);
+    InteractionData& operator=(InteractionData&& other) noexcept;
+    ~InteractionData();
+
+    void StartInteraction(ObjectGuid target, PlayerInteractionType type);
+    bool IsInteractingWith(ObjectGuid target, PlayerInteractionType type) const { return SourceGuid == target && Type == type; }
+    void Reset();
+
+    ObjectGuid SourceGuid;
+    PlayerInteractionType Type = { };
+
+    TrainerData* GetTrainer() { return std::holds_alternative<TrainerData>(_data) ? &std::get<TrainerData>(_data) : nullptr; }
+
+    PlayerChoiceData* GetPlayerChoice() { return std::holds_alternative<PlayerChoiceData>(_data) ? &std::get<PlayerChoiceData>(_data) : nullptr; }
+
+    uint16 AddPlayerChoiceResponse(uint32 responseId)
+    {
+        std::get<PlayerChoiceData>(_data).AddResponse(responseId, ++_playerChoiceResponseIdentifierGenerator);
+        return _playerChoiceResponseIdentifierGenerator;
+    }
+
+    bool IsLaunchedByQuest = false;
+
+private:
+    uint16 _playerChoiceResponseIdentifierGenerator = 0; // not reset between interactions
+    std::variant<std::monostate, TrainerData, PlayerChoiceData> _data;
 };
 
 class TC_GAME_API PlayerMenu
@@ -254,10 +324,10 @@ class TC_GAME_API PlayerMenu
         void SendQuestGiverQuestListMessage(Object* questgiver);
 
         void SendQuestQueryResponse(Quest const* quest) const;
-        void SendQuestGiverQuestDetails(Quest const* quest, ObjectGuid npcGUID, bool autoLaunched, bool displayPopup) const;
+        void SendQuestGiverQuestDetails(Quest const* quest, ObjectGuid npcGUID, bool autoLaunched, bool displayPopup);
 
-        void SendQuestGiverOfferReward(Quest const* quest, ObjectGuid npcGUID, bool autoLaunched) const;
-        void SendQuestGiverRequestItems(Quest const* quest, ObjectGuid npcGUID, bool canComplete, bool autoLaunched) const;
+        void SendQuestGiverOfferReward(Quest const* quest, ObjectGuid npcGUID, bool autoLaunched);
+        void SendQuestGiverRequestItems(Quest const* quest, ObjectGuid npcGUID, bool canComplete, bool autoLaunched);
 
     private:
         GossipMenu _gossipMenu;
