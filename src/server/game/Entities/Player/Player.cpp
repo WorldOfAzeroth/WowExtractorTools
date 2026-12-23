@@ -7388,11 +7388,11 @@ void Player::DuelComplete(DuelCompleteType type)
     if (type != DUEL_INTERRUPTED)
     {
         WorldPackets::Duel::DuelWinner duelWinner;
-        duelWinner.BeatenName = (type == DUEL_WON ? opponent : this)->GetName();
-        duelWinner.WinnerName = (type == DUEL_WON ? this : opponent)->GetName();
-        duelWinner.BeatenVirtualRealmAddress = (type == DUEL_WON ? opponent : this)->GetUInt32Value(PLAYER_FIELD_VIRTUAL_PLAYER_REALM);
-        duelWinner.WinnerVirtualRealmAddress = (type == DUEL_WON ? this : opponent)->GetUInt32Value(PLAYER_FIELD_VIRTUAL_PLAYER_REALM);
-        duelWinner.Fled = type != DUEL_WON;
+        duelWinner.BeatenName = GetName();
+        duelWinner.WinnerName = opponent->GetName();
+        duelWinner.BeatenVirtualRealmAddress = m_playerData->VirtualPlayerRealm;
+        duelWinner.WinnerVirtualRealmAddress = opponent->m_playerData->VirtualPlayerRealm;
+        duelWinner.Fled = type == DUEL_FLED;
 
         SendMessageToSet(duelWinner.Write(), true);
     }
