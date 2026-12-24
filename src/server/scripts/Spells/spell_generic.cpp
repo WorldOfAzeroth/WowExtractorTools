@@ -5101,18 +5101,10 @@ class spell_gen_skinning : public SpellScript
         if (!player)
             return;
 
-        ContentTuningEntry const* contentTuning = sContentTuningStore.LookupEntry(GetHitUnit()->GetContentTuning());
-        if (!contentTuning)
-            return;
-
-        uint32 skinningSkill = player->GetProfessionSkillForExp(SKILL_SKINNING, contentTuning->ExpansionID);
-        if (!skinningSkill)
-            return;
-
         // Autolearning missing skinning skill (Dragonflight)
         auto getSkinningLearningSpellBySkill = [&]() -> uint32
         {
-            switch (skinningSkill)
+            switch (SKILL_SKINNING)
             {
                 case SKILL_OUTLAND_SKINNING:      return SPELL_OUTLAND_SKINNING;
                 case SKILL_NORTHREND_SKINNING:    return SPELL_NORTHREND_SKINNING;
@@ -5130,7 +5122,7 @@ class spell_gen_skinning : public SpellScript
             return 0;
         };
 
-        if (!player->HasSkill(skinningSkill))
+        if (!player->HasSkill(SKILL_SKINNING))
             if (uint32 spellId = getSkinningLearningSpellBySkill())
                 player->CastSpell(nullptr, spellId, true);
     }

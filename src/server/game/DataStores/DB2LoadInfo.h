@@ -569,6 +569,22 @@ struct BroadcastTextLoadInfo
     static constexpr DB2LoadInfo Instance{ Fields, 15, &BroadcastTextMeta::Instance, HOTFIX_SEL_BROADCAST_TEXT };
 };
 
+struct CfgCategoriesLoadInfo
+{
+    static constexpr DB2FieldMeta Fields[7] =
+    {
+        { false, FT_INT, "ID" },
+        { false, FT_STRING, "Name" },
+        { false, FT_SHORT, "LocaleMask" },
+        { false, FT_BYTE, "CreateCharsetMask" },
+        { false, FT_BYTE, "ExistingCharsetMask" },
+        { false, FT_BYTE, "Flags" },
+        { true, FT_BYTE, "Order" },
+    };
+
+    static constexpr DB2LoadInfo Instance{ Fields, 7, &Cfg_CategoriesMeta::Instance, HOTFIX_SEL_CFG_CATEGORIES };
+};
+
 struct CfgRegionsLoadInfo
 {
     static constexpr DB2FieldMeta Fields[6] =
@@ -2022,6 +2038,22 @@ struct ItemClassLoadInfo
     static constexpr DB2LoadInfo Instance{ Fields, 5, &ItemClassMeta::Instance, HOTFIX_SEL_ITEM_CLASS };
 };
 
+struct ItemContextPickerEntryLoadInfo
+{
+    static constexpr DB2FieldMeta Fields[8] =
+    {
+        { .IsSigned = false, .Type = FT_INT, .Name = "ID" },
+        { .IsSigned = false, .Type = FT_BYTE, .Name = "ItemCreationContext" },
+        { .IsSigned = false, .Type = FT_BYTE, .Name = "OrderIndex" },
+        { .IsSigned = true, .Type = FT_INT, .Name = "PVal" },
+        { .IsSigned = true, .Type = FT_INT, .Name = "Flags" },
+        { .IsSigned = false, .Type = FT_INT, .Name = "PlayerConditionID" },
+        { .IsSigned = false, .Type = FT_INT, .Name = "ItemContextPickerID" },
+    };
+
+    static constexpr DB2LoadInfo Instance{ Fields, 8, &ItemContextPickerEntryMeta::Instance, HOTFIX_SEL_ITEM_CONTEXT_PICKER_ENTRY };
+};
+
 struct ItemCurrencyCostLoadInfo
 {
     static constexpr DB2FieldMeta Fields[2] =
@@ -2943,6 +2975,20 @@ struct MapDifficultyLoadInfo
     };
 
     static constexpr DB2LoadInfo Instance{ Fields, 10, &MapDifficultyMeta::Instance, HOTFIX_SEL_MAP_DIFFICULTY };
+};
+
+struct MapDifficultyXConditionLoadInfo
+{
+    static constexpr DB2FieldMeta Fields[5] =
+    {
+        { .IsSigned = false, .Type = FT_INT, .Name = "ID" },
+        { .IsSigned = false, .Type = FT_STRING, .Name = "FailureDescription" },
+        { .IsSigned = false, .Type = FT_INT, .Name = "PlayerConditionID" },
+        { .IsSigned = true, .Type = FT_INT, .Name = "OrderIndex" },
+        { .IsSigned = false, .Type = FT_INT, .Name = "MapDifficultyID" },
+    };
+
+    static constexpr DB2LoadInfo Instance{ Fields, 5, &MapDifficultyXConditionMeta::Instance, HOTFIX_SEL_MAP_DIFFICULTY_X_CONDITION };
 };
 
 struct ModifierTreeLoadInfo

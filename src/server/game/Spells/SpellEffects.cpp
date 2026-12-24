@@ -3839,18 +3839,11 @@ void Spell::EffectSkinning()
         else
             reqValue = 900;
 
-        ContentTuningEntry const* contentTuning = sContentTuningStore.LookupEntry(creature->GetContentTuning());
-        if (!contentTuning)
-            return;
 
-        uint32 skinningSkill = player->GetProfessionSkillForExp(skill, contentTuning->ExpansionID);
-        if (!skinningSkill)
-            return;
-
-        if (uint32 pureSkillValue = player->GetPureSkillValue(skinningSkill))
+        if (uint32 pureSkillValue = player->GetPureSkillValue(skill))
         {
             // Double chances for elites
-            player->UpdateGatherSkill(skinningSkill, pureSkillValue, reqValue, creature->IsElite() ? 2 : 1);
+            player->UpdateGatherSkill(skill, pureSkillValue, reqValue, creature->IsElite() ? 2 : 1);
         }
     }
 }

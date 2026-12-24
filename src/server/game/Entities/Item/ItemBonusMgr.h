@@ -48,8 +48,9 @@ struct ItemBonusGenerationParams
     Optional<int32> PvpTier;
 };
 
-TC_GAME_API std::vector<int32> GetBonusListsForItem(uint32 itemId, ItemBonusGenerationParams const& params);
+TC_GAME_API std::vector<uint32> GetBonusListsForItem(uint32 itemId, ItemBonusGenerationParams const& params);
 TC_GAME_API std::vector<int32> GetAllBonusListsForTree(uint32 itemBonusTreeId);
+TC_GAME_API uint8 GetPvpItemLevelBonus(uint32 itemId);
 }
 
 #endif // TRINITY_ITEM_BONUS_MGR_H

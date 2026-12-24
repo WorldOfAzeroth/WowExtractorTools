@@ -282,8 +282,6 @@ Player::Player(WorldSession* session) : Unit(true), m_sceneMgr(this)
     m_raidDifficulty = DIFFICULTY_NORMAL_RAID;
     m_legacyRaidDifficulty = DIFFICULTY_10_N;
 
-    m_lastPotionId = 0;
-
     m_auraBaseFlatMod.fill(0.0f);
     m_auraBasePctMod.fill(1.0f);
     m_baseRatingValue = { };
@@ -491,7 +489,7 @@ bool Player::Create(ObjectGuid::LowType guidlow, WorldPackets::Character::Charac
     SetUInt32Value(PLAYER_FIELD_LIFETIME_HONORABLE_KILLS, 0);
 
     // set starting level
-    SetLevel(GetStartLevel(createInfo->Race, createInfo->Class, createInfo->TemplateSet));
+    SetLevel(GetStartLevel(createInfo->Race, createInfo->Class, createInfo->TemplateSet.value_or(0)), false);
 
     InitRunes();
 
@@ -2237,8 +2235,7 @@ void Player::GiveLevel(uint8 level)
     for (uint8 i = STAT_STRENGTH; i < MAX_STATS; ++i)
         packet.StatDelta[i] = info.stats[i] - GetCreateStat(Stats(i));
 
-    uint32 const* rowLevels = (GetClass() != CLASS_DEATH_KNIGHT) ? DefaultTalentRowLevels : DKTalentRowLevels;
-    packet.Cp = std::find(rowLevels, rowLevels + MAX_TALENT_TIERS, level) != (rowLevels + MAX_TALENT_TIERS);
+    packet.Cp = DB2Manager::GetNumTalentsAtLevel(level, Classes(GetClass())) > DB2Manager::GetNumTalentsAtLevel(level - 1, Classes(GetClass()));
 
     SendDirectMessage(packet.Write());
 
@@ -2330,7 +2327,7 @@ void Player::InitTalentForLevel()
     if (level < MIN_SPECIALIZATION_LEVEL)
         ResetTalentSpecialization();
 
-    uint32 talentTiers = CalculateTalentsTiers();
+    int32 talentTiers = DB2Manager::GetNumTalentsAtLevel(level, Classes(GetClass()));
     if (level < 15)
     {
         // Remove all talent points
@@ -5469,6 +5466,12 @@ void Player::SetSkill(uint32 id, uint16 step, uint16 newVal, uint16 maxVal)
         // Activate and update skill line
         if (newVal)
         {
+            // enable parent skill line if missing
+            if (skillEntry->ParentSkillLineID && skillEntry->ParentTierIndex > 0 && GetSkillStep(skillEntry->ParentSkillLineID) < skillEntry->ParentTierIndex)
+                if (SkillRaceClassInfoEntry const* rcEntry = sDB2Manager.GetSkillRaceClassInfo(skillEntry->ParentSkillLineID, GetRace(), GetClass()))
+                    if (SkillTiersEntry const* tier = sObjectMgr->GetSkillTier(rcEntry->SkillTierID))
+                        SetSkill(skillEntry->ParentSkillLineID, skillEntry->ParentTierIndex, std::max<uint16>(GetPureSkillValue(skillEntry->ParentSkillLineID), 1), tier->GetValueForTierIndex(skillEntry->ParentTierIndex - 1));
+
             // if skill value is going down, update enchantments before setting the new value
             if (newVal < currVal)
                 UpdateSkillEnchantments(id, currVal, newVal);
@@ -5589,16 +5592,32 @@ void Player::SetSkill(uint32 id, uint16 step, uint16 newVal, uint16 maxVal)
             return;
         }
 
-        // also learn missing child skills at 0 value
-        if (std::vector<SkillLineEntry const*> const* childSkillLines = sDB2Manager.GetSkillLinesForParentSkill(id))
-            for (SkillLineEntry const* childSkillLine : *childSkillLines)
-                if (!HasSkill(childSkillLine->ID))
-                    SetSkill(childSkillLine->ID, 0, 0, 0);
+        if (skillEntry->ParentSkillLineID)
+        {
+            if (skillEntry->ParentTierIndex > 0)
+            {
+                if (SkillRaceClassInfoEntry const* rcEntry = sDB2Manager.GetSkillRaceClassInfo(skillEntry->ParentSkillLineID, GetRace(), GetClass()))
+                {
+                    if (SkillTiersEntry const* tier = sObjectMgr->GetSkillTier(rcEntry->SkillTierID))
+                    {
+                        uint16 skillval = GetPureSkillValue(skillEntry->ParentSkillLineID);
+                        SetSkill(skillEntry->ParentSkillLineID, skillEntry->ParentTierIndex, std::max<uint16>(skillval, 1), tier->GetValueForTierIndex(skillEntry->ParentTierIndex - 1));
+                    }
+                }
+            }
+        }
+        else
+        {
+            // also learn missing child skills at 0 value
+            if (std::vector<SkillLineEntry const*> const* childSkillLines = sDB2Manager.GetSkillLinesForParentSkill(id))
+                for (SkillLineEntry const* childSkillLine : *childSkillLines)
+                    if (!HasSkill(childSkillLine->ID))
+                        SetSkill(childSkillLine->ID, 0, 0, 0);
 
-        int32 freeProfessionSlot = FindEmptyProfessionSlotFor(id);
-        if (freeProfessionSlot != -1)
-            SetUInt32Value(PLAYER_PROFESSION_SKILL_LINE_1 + freeProfessionSlot, id);
-
+            int32 freeProfessionSlot = FindEmptyProfessionSlotFor(id);
+            if (freeProfessionSlot != -1)
+                SetUInt32Value(PLAYER_PROFESSION_SKILL_LINE_1 + freeProfessionSlot, id);
+        }
 
         if (itr == mSkillStatus.end())
             SetSkillLineId(skillSlot, id);
@@ -6762,14 +6781,6 @@ void Player::ModifyCurrency(uint32 id, int32 amount, CurrencyGainSource gainSour
     }
 
     int32 scaler = currency->GetScaler();
-
-    // Currency that is immediately converted into reputation with that faction instead
-    if (FactionEntry const* factionEntry = sFactionStore.LookupEntry(currency->FactionID))
-    {
-        amount /= scaler;
-        GetReputationMgr().ModifyReputation(factionEntry, amount, false, true);
-        return;
-    }
 
     PlayerCurrenciesMap::iterator itr = _currencyStorage.find(id);
     if (itr == _currencyStorage.end())
@@ -8279,7 +8290,7 @@ void Player::CastItemCombatSpell(DamageInfo const& damageInfo, Item* item, ItemT
     }
 }
 
-void Player::CastItemUseSpell(Item* item, uint32 spellId, SpellCastTargets const& targets, ObjectGuid castCount, std::array<int32, 3> const& misc)
+void Player::CastItemUseSpell(Item* item, uint32 spellId, SpellCastTargets const& targets, ObjectGuid castCount, std::array<int32, 2> const& misc)
 {
     SpellInfo const* spellInfo = sSpellMgr->GetSpellInfo(spellId, DIFFICULTY_NONE);
     if (!spellInfo)
@@ -14150,8 +14161,6 @@ void Player::AddQuest(Quest const* quest, Object* questGiver)
     QuestStatusData& questStatusData = questStatusItr->second;
     QuestStatus oldStatus = questStatusData.Status;
 
-    SendForceSpawnTrackingUpdate(quest_id);
-
     // check for repeatable quests status reset
     SetQuestSlot(log_slot, quest_id);
     questStatusData.Slot = log_slot;
@@ -14246,8 +14255,6 @@ void Player::CompleteQuest(uint32 quest_id)
 {
     if (quest_id)
     {
-        SendForceSpawnTrackingUpdate(quest_id);
-
         SetQuestStatus(quest_id, QUEST_STATUS_COMPLETE);
 
         if (QuestStatusData const* questStatus = Trinity::Containers::MapGetValuePtr(m_QuestStatus, quest_id))
@@ -16568,8 +16575,6 @@ void Player::SendQuestReward(Quest const* quest, Creature const* questGiver, uin
         moneyReward = uint32(GetQuestMoneyReward(quest) + int32(quest->GetRewMoneyMaxLevel() * sWorld->getRate(RATE_DROP_MONEY)));
     }
 
-    SendForceSpawnTrackingUpdate(questId);
-
     if (quest->HasFlag(QUEST_FLAGS_TRACKING_EVENT))
         return;
 
@@ -16769,16 +16774,6 @@ bool Player::HasPvPForcingQuest() const
     }
 
     return false;
-}
-
-void Player::SendForceSpawnTrackingUpdate(uint32 questId) const
-{
-    if (questId)
-    {
-        WorldPackets::Quest::ForceSpawnTrackingUpdate data;
-        data.QuestID = questId;
-        SendDirectMessage(data.Write());
-    }
 }
 
 QuestObjective const* Player::GetActiveQuestObjectiveForSpawnTracking(uint32 spawnTrackingId) const
@@ -17711,7 +17706,9 @@ bool Player::LoadFromDB(ObjectGuid guid, CharacterDatabaseQueryHolder const& hol
         m_deathState = DEAD;
 
     // Load spell locations - must be after loading auras
-    _LoadStoredAuraTeleportLocations(holder->GetPreparedResult(PLAYER_LOGIN_QUERY_LOAD_AURA_STORED_LOCATIONS));
+    _LoadStoredAuraTeleportLocations(holder.GetPreparedResult(PLAYER_LOGIN_QUERY_LOAD_AURA_STORED_LOCATIONS));
+
+    _LoadEquipmentSets(holder.GetPreparedResult(PLAYER_LOGIN_QUERY_LOAD_EQUIPMENT_SETS));
 
     // after spell load, learn rewarded spell if need also
     _LoadQuestStatus(holder.GetPreparedResult(PLAYER_LOGIN_QUERY_LOAD_QUEST_STATUS));
@@ -17783,9 +17780,8 @@ bool Player::LoadFromDB(ObjectGuid guid, CharacterDatabaseQueryHolder const& hol
     ClassPowerTypes powerTypes = GetPowerTypes();
     for (uint32 i = 0; i < powerTypes.PowerTypeCount; ++i)
     {
-        int32 savedPower = fields.powers[i];
+        uint32 savedPower = fields.powers[i];
         uint32 maxPower = GetUInt32Value(UNIT_FIELD_MAX_POWER + i);
-
         SetPower(powerTypes.PowerType[i], std::min(savedPower, maxPower));
     }
 
@@ -18554,7 +18550,6 @@ Item* Player::_LoadItem(CharacterDatabaseTransaction trans, uint32 zoneId, uint3
             GetGUID().ToString(), GetName(), itemEntry);
         Item::DeleteFromInventoryDB(trans, itemGuid);
         Item::DeleteFromDB(trans, itemGuid);
-        AzeriteItem::DeleteFromDB(trans, itemGuid);
     }
     return item;
 }
@@ -19072,44 +19067,8 @@ void Player::_LoadStoredAuraTeleportLocations(PreparedQueryResult result)
             WorldLocation location(fields[1].GetUInt32(), fields[2].GetFloat(), fields[3].GetFloat(), fields[4].GetFloat(), fields[5].GetFloat());
             if (!MapManager::IsValidMapCoord(location))
             {
-                TC_LOG_ERROR("spells", "Player::_LoadStoredAuraTeleportLocations: Player {} ({}) spell (ID: {}) has invalid position on map {}, {{{}}}.",
-                    GetName(), GetGUID().ToString(), spellId, location.GetMapId(), location.ToString());
-                continue;
-            }
-
-            StoredAuraTeleportLocation& storedLocation = m_storedAuraTeleportLocations[spellId];
-            storedLocation.Loc = location;
-            storedLocation.State = StoredAuraTeleportLocation::UNCHANGED;
-        }
-        while (result->NextRow());
-    }
-}
-
-void Player::_LoadStoredAuraTeleportLocations(PreparedQueryResult result)
-{
-    //                                                       0      1      2          3          4          5
-    //QueryResult* result = CharacterDatabase.PQuery("SELECT Spell, MapId, PositionX, PositionY, PositionZ, Orientation FROM character_spell_location WHERE Guid = ?", GetGUIDLow());
-
-    m_storedAuraTeleportLocations.clear();
-    if (result)
-    {
-        do
-        {
-            Field* fields = result->Fetch();
-            uint32 spellId = fields[0].GetUInt32();
-
-            if (!sSpellMgr->GetSpellInfo(spellId, DIFFICULTY_NONE))
-            {
-                TC_LOG_ERROR("spells", "Player::_LoadStoredAuraTeleportLocations: Player %s (%s) spell (ID: %u) does not exist",
-                    GetName().c_str(), GetGUID().ToString().c_str(), spellId);
-                continue;
-            }
-
-            WorldLocation location(fields[1].GetUInt32(), fields[2].GetFloat(), fields[3].GetFloat(), fields[4].GetFloat(), fields[5].GetFloat());
-            if (!MapManager::IsValidMapCoord(location))
-            {
-                TC_LOG_ERROR("spells", "Player::_LoadStoredAuraTeleportLocations: Player %s (%s) spell (ID: %u) has invalid position on map %u, {%s}.",
-                    GetName().c_str(), GetGUID().ToString().c_str(), spellId, location.GetMapId(), location.ToString().c_str());
+                TC_LOG_ERROR("spells", "Player::_LoadStoredAuraTeleportLocations: Player {} ({}) spell (ID: {}) has invalid position {}.",
+                    GetName(), GetGUID().ToString(), spellId, location);
                 continue;
             }
 
@@ -19123,7 +19082,7 @@ void Player::_LoadStoredAuraTeleportLocations(PreparedQueryResult result)
 
 void Player::_LoadGroup(PreparedQueryResult result)
 {
-    //QueryResult* result = CharacterDatabase.PQuery("SELECT guid FROM group_member WHERE memberGuid=%u", GetGUIDLow());
+    //QueryResult* result = CharacterDatabase.PQuery("SELECT guid FROM group_member WHERE memberGuid={}", GetGUIDLow());
     if (result)
     {
         if (Group* group = sGroupMgr->GetGroupByDbStoreId((*result)[0].GetUInt32()))
@@ -19191,10 +19150,11 @@ void Player::SendRaidInfo()
 
 bool Player::Satisfy(AccessRequirement const* ar, uint32 target_map, TransferAbortParams* params, bool report)
 {
-    if (!IsGameMaster() && ar)
+    if (!IsGameMaster())
     {
         uint8 LevelMin = 0;
         uint8 LevelMax = 0;
+        int32 failedMapDifficultyXCondition = 0;
         uint32 missingItem = 0;
         uint32 missingQuest = 0;
         uint32 missingAchievement = 0;
@@ -19208,34 +19168,54 @@ bool Player::Satisfy(AccessRequirement const* ar, uint32 target_map, TransferAbo
         MapDifficultyEntry const* mapDiff = sDB2Manager.GetDownscaledMapDifficultyData(target_map, target_difficulty);
         if (!sWorld->getBoolConfig(CONFIG_INSTANCE_IGNORE_LEVEL))
         {
-            if (ar->levelMin && GetLevel() < ar->levelMin)
-                LevelMin = ar->levelMin;
-            if (ar->levelMax && GetLevel() > ar->levelMax)
-                LevelMax = ar->levelMax;
+            if (DB2Manager::MapDifficultyConditionsContainer const* mapDifficultyConditions = sDB2Manager.GetMapDifficultyConditions(mapDiff->ID))
+            {
+                for (auto&& itr : *mapDifficultyConditions)
+                {
+                    if (!ConditionMgr::IsPlayerMeetingCondition(this, itr.second->ID))
+                    {
+                        failedMapDifficultyXCondition = itr.first;
+                        break;
+                    }
+                }
+            }
         }
 
-        if (ar->item) {
-            if (!HasItemCount(ar->item) &&
-                (!ar->item2 || !HasItemCount(ar->item2)))
-                missingItem = ar->item;
-        } else if (ar->item2 && !HasItemCount(ar->item2))
-            missingItem = ar->item2;
+        if (ar)
+        {
+            if (!sWorld->getBoolConfig(CONFIG_INSTANCE_IGNORE_LEVEL))
+            {
+                if (ar->levelMin && GetLevel() < ar->levelMin)
+                    LevelMin = ar->levelMin;
+                if (ar->levelMax && GetLevel() > ar->levelMax)
+                    LevelMax = ar->levelMax;
+            }
 
-        if (GetTeam() == ALLIANCE && ar->quest_A && !GetQuestRewardStatus(ar->quest_A))
-            missingQuest = ar->quest_A;
-        else if (GetTeam() == HORDE && ar->quest_H && !GetQuestRewardStatus(ar->quest_H))
-            missingQuest = ar->quest_H;
+            if (ar->item)
+            {
+                if (!HasItemCount(ar->item) &&
+                    (!ar->item2 || !HasItemCount(ar->item2)))
+                    missingItem = ar->item;
+            }
+            else if (ar->item2 && !HasItemCount(ar->item2))
+                missingItem = ar->item2;
+
+            if (GetTeam() == ALLIANCE && ar->quest_A && !GetQuestRewardStatus(ar->quest_A))
+                missingQuest = ar->quest_A;
+            else if (GetTeam() == HORDE && ar->quest_H && !GetQuestRewardStatus(ar->quest_H))
+                missingQuest = ar->quest_H;
 
             Player* leader = this;
             ObjectGuid leaderGuid = group ? group->GetLeaderGUID() : GetGUID();
             if (leaderGuid != GetGUID())
                 leader = ObjectAccessor::FindPlayer(leaderGuid);
 
-        if (ar->achievement)
-            if (!leader || !leader->HasAchieved(ar->achievement))
-                missingAchievement = ar->achievement;
+            if (ar->achievement)
+                if (!leader || !leader->HasAchieved(ar->achievement))
+                    missingAchievement = ar->achievement;
+        }
 
-        if (LevelMin || LevelMax || missingItem || missingQuest || missingAchievement)
+        if (LevelMin || LevelMax || failedMapDifficultyXCondition || missingItem || missingQuest || missingAchievement)
         {
             if (params)
                 params->Reason = TRANSFER_ABORT_ERROR;
@@ -19244,12 +19224,13 @@ bool Player::Satisfy(AccessRequirement const* ar, uint32 target_map, TransferAbo
             {
                 if (missingQuest && !ar->questFailedText.empty())
                     ChatHandler(GetSession()).PSendSysMessage("%s", ar->questFailedText.c_str());
-                else if (mapDiff->Message[sWorld->GetDefaultDbcLocale()][0] != '\0') // if (missingAchievement) covered by this case
+                else if (mapDiff->Message[sWorld->GetDefaultDbcLocale()][0] != '\0' || failedMapDifficultyXCondition) // if (missingAchievement) covered by this case
                 {
                     if (params)
                     {
                         params->Reason = TRANSFER_ABORT_DIFFICULTY;
-                        params->Arg = target_difficulty;
+                        params->Arg = mapDiff->DifficultyID;
+                        params->MapDifficultyXConditionId = failedMapDifficultyXCondition;
                     }
                 }
                 else if (missingItem)
@@ -19518,7 +19499,6 @@ void Player::SaveToDB(LoginDatabaseTransaction loginTransaction, CharacterDataba
         stmt->setUInt16(index++, (uint16)m_ExtraFlags);
         stmt->setUInt32(index++, 0); // summonedPetNumber
         stmt->setUInt16(index++, (uint16)m_atLoginFlags);
-        stmt->setUInt16(index++, GetZoneId());
         stmt->setInt64(index++, m_deathExpireTime);
 
         ss.str("");
@@ -19533,19 +19513,8 @@ void Player::SaveToDB(LoginDatabaseTransaction loginTransaction, CharacterDataba
         stmt->setUInt8(index++, GetDrunkValue());
         stmt->setUInt32(index++, GetHealth());
 
-        uint32 storedPowers = 0;
-        for (uint32 i = 0; i < MAX_POWERS; ++i)
-        {
-            if (GetPowerIndex(Powers(i)) != MAX_POWERS)
-            {
-                stmt->setUInt32(index++, GetUInt32Value(UNIT_FIELD_POWER + storedPowers));
-                if (++storedPowers >= MAX_POWERS_PER_CLASS)
-                    break;
-            }
-        }
-
-        for (; storedPowers < MAX_POWERS_PER_CLASS; ++storedPowers)
-            stmt->setUInt32(index++, 0);
+        for (uint32 i = 0; i < MAX_POWERS_PER_CLASS; ++i)
+            stmt->setUInt32(index++, GetUInt32Value(UNIT_FIELD_POWER + i));
 
         stmt->setUInt32(index++, GetSession()->GetLatency());
 
@@ -19585,7 +19554,10 @@ void Player::SaveToDB(LoginDatabaseTransaction loginTransaction, CharacterDataba
 
         stmt->setUInt8(index++, GetByteValue(PLAYER_FIELD_BYTES, PLAYER_FIELD_BYTES_OFFSET_ACTION_BAR_TOGGLES));
         stmt->setUInt32(index++, m_grantableLevels);
-        stmt->setUInt32(index++, realm.Build);
+        if (std::shared_ptr<Realm const> currentRealm = sRealmList->GetCurrentRealm())
+            stmt->setUInt32(index++, ClientBuild::GetMinorMajorBugfixVersionForBuild(currentRealm->Build));
+        else
+            stmt->setUInt32(index++, 0);
     }
     else
     {
@@ -19680,19 +19652,8 @@ void Player::SaveToDB(LoginDatabaseTransaction loginTransaction, CharacterDataba
         stmt->setUInt8(index++, GetDrunkValue());
         stmt->setUInt32(index++, GetHealth());
 
-        uint32 storedPowers = 0;
-        for (uint32 i = 0; i < MAX_POWERS; ++i)
-        {
-            if (GetPowerIndex(Powers(i)) != MAX_POWERS)
-            {
-                stmt->setUInt32(index++, GetUInt32Value(UNIT_FIELD_POWER + storedPowers));
-                if (++storedPowers >= MAX_POWERS_PER_CLASS)
-                    break;
-            }
-        }
-
-        for (; storedPowers < MAX_POWERS_PER_CLASS; ++storedPowers)
-            stmt->setUInt32(index++, 0);
+        for (uint32 i = 0; i < MAX_POWERS_PER_CLASS; ++i)
+            stmt->setUInt32(index++, GetUInt32Value(UNIT_FIELD_POWER + i));
 
         stmt->setUInt32(index++, GetSession()->GetLatency());
 
@@ -19739,8 +19700,10 @@ void Player::SaveToDB(LoginDatabaseTransaction loginTransaction, CharacterDataba
         stmt->setUInt32(index++, GetPrestigeLevel());
         stmt->setUInt8(index++, uint8(GetUInt32Value(uint16(PLAYER_FIELD_REST_INFO) + REST_STATE_HONOR)));
         stmt->setFloat(index++, finiteAlways(_restMgr->GetRestBonus(REST_TYPE_HONOR)));
-        stmt->setUInt32(index++, realm.Build);
-
+        if (std::shared_ptr<Realm const> currentRealm = sRealmList->GetCurrentRealm())
+            stmt->setUInt32(index++, ClientBuild::GetMinorMajorBugfixVersionForBuild(currentRealm->Build));
+        else
+            stmt->setUInt32(index++, 0);
         // Index
         stmt->setUInt64(index, GetGUID().GetCounter());
     }
@@ -19791,23 +19754,22 @@ void Player::SaveToDB(LoginDatabaseTransaction loginTransaction, CharacterDataba
     if (m_session->isLogingOut() || !sWorld->getBoolConfig(CONFIG_STATS_SAVE_ONLY_ON_LOGOUT))
         _SaveStats(trans);
 
-    GetSession()->GetCollectionMgr()->SaveAccountToys(loginTransaction);
+    GetSession()->GetCollectionMgr()->SaveToDB(loginTransaction);
     GetSession()->GetBattlePetMgr()->SaveToDB(loginTransaction);
-    GetSession()->GetCollectionMgr()->SaveAccountHeirlooms(loginTransaction);
-    GetSession()->GetCollectionMgr()->SaveAccountMounts(loginTransaction);
-    GetSession()->GetCollectionMgr()->SaveAccountItemAppearances(loginTransaction);
+
+    Battlenet::RealmHandle currentRealmId = sRealmList->GetCurrentRealmId();
 
     LoginDatabasePreparedStatement* loginStmt = LoginDatabase.GetPreparedStatement(LOGIN_DEL_BNET_LAST_PLAYER_CHARACTERS);
     loginStmt->setUInt32(0, GetSession()->GetAccountId());
-    loginStmt->setUInt8(1, realm.Id.Region);
-    loginStmt->setUInt8(2, realm.Id.Site);
+    loginStmt->setUInt8(1, currentRealmId.Region);
+    loginStmt->setUInt8(2, currentRealmId.Site);
     loginTransaction->Append(loginStmt);
 
     loginStmt = LoginDatabase.GetPreparedStatement(LOGIN_INS_BNET_LAST_PLAYER_CHARACTERS);
     loginStmt->setUInt32(0, GetSession()->GetAccountId());
-    loginStmt->setUInt8(1, realm.Id.Region);
-    loginStmt->setUInt8(2, realm.Id.Site);
-    loginStmt->setUInt32(3, realm.Id.Realm);
+    loginStmt->setUInt8(1, currentRealmId.Region);
+    loginStmt->setUInt8(2, currentRealmId.Site);
+    loginStmt->setUInt32(3, currentRealmId.Realm);
     loginStmt->setString(4, GetName());
     loginStmt->setUInt64(5, GetGUID().GetCounter());
     loginStmt->setUInt32(6, GameTime::GetGameTime());
@@ -19823,11 +19785,7 @@ void Player::SaveInventoryAndGoldToDB(CharacterDatabaseTransaction trans)
 {
     _SaveInventory(trans);
     _SaveCurrency(trans);
-    SaveGoldToDB(trans);
-}
 
-void Player::SaveGoldToDB(CharacterDatabaseTransaction trans) const
-{
     CharacterDatabasePreparedStatement* stmt = CharacterDatabase.GetPreparedStatement(CHAR_UPD_CHAR_MONEY);
     stmt->setUInt64(0, GetMoney());
     stmt->setUInt64(1, GetGUID().GetCounter());
@@ -20551,6 +20509,7 @@ void Player::_SaveStoredAuraTeleportLocations(CharacterDatabaseTransaction trans
         {
             CharacterDatabasePreparedStatement* stmt = CharacterDatabase.GetPreparedStatement(CHAR_DEL_CHARACTER_AURA_STORED_LOCATION);
             stmt->setUInt64(0, GetGUID().GetCounter());
+            stmt->setUInt32(1, itr->first);
             trans->Append(stmt);
             itr = m_storedAuraTeleportLocations.erase(itr);
             continue;
@@ -20560,6 +20519,7 @@ void Player::_SaveStoredAuraTeleportLocations(CharacterDatabaseTransaction trans
         {
             CharacterDatabasePreparedStatement* stmt = CharacterDatabase.GetPreparedStatement(CHAR_DEL_CHARACTER_AURA_STORED_LOCATION);
             stmt->setUInt64(0, GetGUID().GetCounter());
+            stmt->setUInt32(1, itr->first);
             trans->Append(stmt);
 
             stmt = CharacterDatabase.GetPreparedStatement(CHAR_INS_CHARACTER_AURA_STORED_LOCATION);
@@ -20571,47 +20531,13 @@ void Player::_SaveStoredAuraTeleportLocations(CharacterDatabaseTransaction trans
             stmt->setFloat(5, storedLocation.Loc.GetPositionZ());
             stmt->setFloat(6, storedLocation.Loc.GetOrientation());
             trans->Append(stmt);
+
+            storedLocation.State = StoredAuraTeleportLocation::UNCHANGED;
         }
 
         ++itr;
     }
 }
-
-void Player::_SaveStoredAuraTeleportLocations(CharacterDatabaseTransaction& trans)
-{
-    for (auto itr = m_storedAuraTeleportLocations.begin(); itr != m_storedAuraTeleportLocations.end(); )
-    {
-        StoredAuraTeleportLocation& storedLocation = itr->second;
-        if (storedLocation.State == StoredAuraTeleportLocation::DELETED)
-        {
-            CharacterDatabasePreparedStatement* stmt = CharacterDatabase.GetPreparedStatement(CHAR_DEL_CHARACTER_AURA_STORED_LOCATION);
-            stmt->setUInt64(0, GetGUID().GetCounter());
-            trans->Append(stmt);
-            itr = m_storedAuraTeleportLocations.erase(itr);
-            continue;
-        }
-
-        if (storedLocation.State == StoredAuraTeleportLocation::CHANGED)
-        {
-            CharacterDatabasePreparedStatement* stmt = CharacterDatabase.GetPreparedStatement(CHAR_DEL_CHARACTER_AURA_STORED_LOCATION);
-            stmt->setUInt64(0, GetGUID().GetCounter());
-            trans->Append(stmt);
-
-            stmt = CharacterDatabase.GetPreparedStatement(CHAR_INS_CHARACTER_AURA_STORED_LOCATION);
-            stmt->setUInt64(0, GetGUID().GetCounter());
-            stmt->setUInt32(1, itr->first);
-            stmt->setUInt32(2, storedLocation.Loc.GetMapId());
-            stmt->setFloat(3, storedLocation.Loc.GetPositionX());
-            stmt->setFloat(4, storedLocation.Loc.GetPositionY());
-            stmt->setFloat(5, storedLocation.Loc.GetPositionZ());
-            stmt->setFloat(6, storedLocation.Loc.GetOrientation());
-            trans->Append(stmt);
-        }
-
-        ++itr;
-    }
-}
-
 
 // save player stats -- only for external usage
 // real stats will be recalculated on player login
@@ -21766,8 +21692,7 @@ void Player::AddSpellMod(SpellModifier* mod, bool apply)
 
                 spellModifier.ModIndex = AsUnderlyingType(mod->op);
 
-                boost::dynamic_bitset<uint32> mask;
-                mask.resize(128);
+                boost::dynamic_bitset<uint32> mask(128, 0);
 
                 boost::from_block_range(
                     &static_cast<SpellModifierByClassMask const*>(mod)->mask[0],
@@ -21780,16 +21705,24 @@ void Player::AddSpellMod(SpellModifier* mod, bool apply)
                     if (mod->type == SPELLMOD_FLAT)
                     {
                         modData.ModifierValue = 0.0f;
-                        for (SpellModifier* spellMod : std::ranges::equal_range(m_spellMods, std::make_pair(mod->op, SPELLMOD_FLAT), std::ranges::less(), [](SpellModifier const* sm) { return std::make_pair(sm->op, sm->type); }))
-                            if (static_cast<SpellModifierByClassMask const*>(spellMod)->mask[classIndex / 32] & (1u << (classIndex % 32)))
-                                modData.ModifierValue += static_cast<SpellModifierByClassMask const*>(spellMod)->value;
+                        auto itr = std::ranges::lower_bound(m_spellMods, std::make_pair(mod->op, SPELLMOD_FLAT), std::ranges::less(), [](SpellModifier const* sm) { return std::make_pair(sm->op, sm->type); });
+                        while (itr != m_spellMods.end() && (*itr)->op == mod->op && (*itr)->type == SPELLMOD_FLAT)
+                        {
+                            SpellFlatModifierByClassMask const* spellMod = static_cast<SpellFlatModifierByClassMask const*>(*itr++);
+                            if (spellMod->mask[classIndex / 32] & (1u << (classIndex % 32)))
+                                modData.ModifierValue += spellMod->value;
+                        }
                     }
                     else
                     {
                         modData.ModifierValue = 1.0f;
-                        for (SpellModifier* spellMod : std::ranges::equal_range(m_spellMods, std::make_pair(mod->op, SPELLMOD_PCT), std::ranges::less(), [](SpellModifier const* sm) { return std::make_pair(sm->op, sm->type); }))
-                            if (static_cast<SpellModifierByClassMask const*>(spellMod)->mask[classIndex / 32] & (1u << (classIndex % 32)))
-                                modData.ModifierValue *= 1.0f + CalculatePct(1.0f, static_cast<SpellModifierByClassMask const*>(spellMod)->value);
+                        auto itr = std::ranges::lower_bound(m_spellMods, std::make_pair(mod->op, SPELLMOD_PCT), std::ranges::less(), [](SpellModifier const* sm) { return std::make_pair(sm->op, sm->type); });
+                        while (itr != m_spellMods.end() && (*itr)->op == mod->op && (*itr)->type == SPELLMOD_PCT)
+                        {
+                            SpellPctModifierByClassMask const* spellMod = static_cast<SpellPctModifierByClassMask const*>(*itr++);
+                            if (spellMod->mask[classIndex / 32] & (1u << (classIndex % 32)))
+                                modData.ModifierValue *= 1.0f + CalculatePct(1.0f, spellMod->value);
+                        }
                     }
 
                     modData.ClassIndex = classIndex;
@@ -21800,17 +21733,23 @@ void Player::AddSpellMod(SpellModifier* mod, bool apply)
             break;
         case SPELLMOD_LABEL_FLAT:
             if (apply)
-                AddDynamicValue(PLAYER_DYNAMIC_FIELD_SPELL_FLAT_MOD_BY_LABEL, static_cast<SpellFlatModifierByLabel const*>(mod)->value);
-            /* else
-                RemoveDynamicValue(PLAYER_DYNAMIC_FIELD_SPELL_FLAT_MOD_BY_LABEL, static_cast<SpellFlatModifierByLabel const*>(mod)->value);
-            */
-             break;
+            {
+                AddDynamicValue(PLAYER_DYNAMIC_FIELD_SPELL_FLAT_MOD_BY_LABEL, dynamic_cast<SpellFlatModifierByLabel const*>(mod)->value);
+            }
+            else
+            {
+                RemoveDynamicValue(PLAYER_DYNAMIC_FIELD_SPELL_FLAT_MOD_BY_LABEL, dynamic_cast<SpellFlatModifierByLabel const*>(mod)->value);
+            }
+            break;
         case SPELLMOD_LABEL_PCT:
             if (apply)
-                AddDynamicValue(PLAYER_DYNAMIC_FIELD_SPELL_PCT_MOD_BY_LABEL, static_cast<SpellPctModifierByLabel const*>(mod)->value);
-            /*else
-                RemoveDynamicValue(PLAYER_DYNAMIC_FIELD_SPELL_PCT_MOD_BY_LABEL, static_cast<SpellPctModifierByLabel const*>(mod)->value);
-            */
+            {
+                AddDynamicValue(PLAYER_DYNAMIC_FIELD_SPELL_PCT_MOD_BY_LABEL, dynamic_cast<SpellPctModifierByLabel const*>(mod)->value);
+            }
+            else
+            {
+                RemoveDynamicValue(PLAYER_DYNAMIC_FIELD_SPELL_PCT_MOD_BY_LABEL, dynamic_cast<SpellPctModifierByLabel const*>(mod)->value);
+            }
             break;
         default:
             break;
@@ -21866,9 +21805,6 @@ void Player::SendSpellModifiers() const
 
     for (SpellModifier const* mod : m_spellMods)
     {
-        if (mod->type != SPELLMOD_FLAT && mod->type != SPELLMOD_PCT)
-            continue;
-
         switch (mod->type)
         {
             case SPELLMOD_FLAT:
@@ -21881,20 +21817,20 @@ void Player::SendSpellModifiers() const
                 for (std::size_t classIndex = mask.find_first(); classIndex != decltype(mask)::npos; classIndex = mask.find_next(classIndex))
                 {
                     float& modifierValue = getOrCreateModifierData(flatModifier->ModifierData, classIndex, 0.0f);
-                    modifierValue += static_cast<SpellModifierByClassMask const*>(mod)->value;
+                    modifierValue += static_cast<SpellFlatModifierByClassMask const*>(mod)->value;
                 }
                 break;
             case SPELLMOD_PCT:
                 if (!pctModifier || pctModifier->ModIndex != uint8(mod->op))
                 {
-                    pctModifier = &flatMods.Modifiers.emplace_back();
+                    pctModifier = &pctMods.Modifiers.emplace_back();
                     pctModifier->ModIndex = uint8(mod->op);
                 }
                 boost::from_block_range(&static_cast<SpellModifierByClassMask const*>(mod)->mask[0], &static_cast<SpellModifierByClassMask const*>(mod)->mask[0] + 4, mask);
                 for (std::size_t classIndex = mask.find_first(); classIndex != decltype(mask)::npos; classIndex = mask.find_next(classIndex))
                 {
-                    float& modifierValue = getOrCreateModifierData(pctModifier->ModifierData, classIndex, 0.0f);
-                    modifierValue *= 1.0f + CalculatePct(1.0f, static_cast<SpellModifierByClassMask const*>(mod)->value);
+                    float& modifierValue = getOrCreateModifierData(pctModifier->ModifierData, classIndex, 1.0f);
+                    modifierValue *= 1.0f + CalculatePct(1.0f, static_cast<SpellPctModifierByClassMask const*>(mod)->value);
                 }
                 break;
             default:
@@ -22395,24 +22331,6 @@ bool Player::BuyCurrencyFromVendorSlot(ObjectGuid vendorGuid, uint32 vendorSlot,
             return false;
         }
 
-        if (iece->Money)
-        {
-            uint64 maxStacks = MAX_MONEY_AMOUNT / crItem->maxcount;
-            if (uint64(stacks) > maxStacks)
-            {
-                TC_LOG_ERROR("entities.player.cheat", "Player::BuyCurrencyFromVendorSlot: Player '{}' ({}) tried to buy currency (ItemID: {}, Count: {}), causing money overflow",
-                    GetName(), GetGUID(), currency, count);
-                count = uint32(maxStacks * crItem->maxcount);
-                stacks = maxStacks;
-            }
-            price = uint64(iece->Money * count); //it should not exceed MAX_MONEY_AMOUNT
-            if (!HasEnoughMoney(price))
-            {
-                SendBuyError(BUY_ERR_NOT_ENOUGHT_MONEY, creature, vendorSlot);
-                return false;
-            }
-        }
-
         for (uint8 i = 0; i < MAX_ITEM_EXT_COST_ITEMS; ++i)
         {
             if (iece->ItemID[i] && !HasItemCount(iece->ItemID[i], (iece->ItemCount[i] * stacks)))
@@ -22673,8 +22591,6 @@ bool Player::BuyItemFromVendorSlot(ObjectGuid vendorguid, uint32 vendorslot, uin
             SendEquipError(EQUIP_ERR_VENDOR_MISSING_TURNINS, nullptr, nullptr); // Find correct error
             return false;
         }
-
-        basePrice = iece->Money;
     }
 
     uint64 price = 0;
@@ -22759,8 +22675,7 @@ Optional<SellResult> Player::CanSellItemToVendor(Item const* item, uint32 amount
 
     uint64 money = uint64(sellPrice) * amount;
 
-    using BuybackStorageType = std::remove_cvref_t<decltype(m_activePlayerData->BuybackPrice[0])>;
-    if (money > std::numeric_limits<BuybackStorageType>::max()) // ensure sell price * amount doesn't overflow buyback price
+    if (money > std::numeric_limits<uint32>::max()) // ensure sell price * amount doesn't overflow buyback price (PLAYER_FIELD_BUYBACK_PRICE_1)
         return SELL_ERR_CANT_SELL_ITEM;
 
     return { };
@@ -23104,7 +23019,7 @@ void Player::SetBattlegroundEntryPoint()
         if (GetMap()->IsDungeon())
         {
             if (WorldSafeLocsEntry const* entry = sObjectMgr->GetClosestGraveyard(*this, GetTeam(), this))
-                m_bgData.joinPos.WorldRelocate(entry->MapID, entry->GetPositionX(), entry->GetPositionY(), entry->GetPositionZ());
+                m_bgData.joinPos.WorldRelocate(entry->MapID, entry->GetPositionX(), entry->GetPositionY(), entry->GetPositionZ(), entry->GetOrientation());
             else
                 TC_LOG_ERROR("entities.player", "Player::SetBattlegroundEntryPoint: Dungeon (MapID: {}) has no linked graveyard, setting home location as entry point.", GetMapId());
         }
@@ -23282,13 +23197,6 @@ bool Player::IsNeverVisibleFor(WorldObject const* seer, bool allowServersideObje
         return true;
 
     return false;
-}
-
-bool Player::CanNeverSee(WorldObject const* obj, bool ignorePhaseShift /*= false*/) const
-{
-    // the intent is to delay sending visible objects until client is ready for them
-    // some gameobjects dont function correctly if they are sent before TransportServerTime is correctly set (after CMSG_MOVE_INIT_ACTIVE_MOVER_COMPLETE)
-    return !HasPlayerLocalFlag(PLAYER_LOCAL_FLAG_OVERRIDE_TRANSPORT_SERVER_TIME) || WorldObject::CanNeverSee(obj, ignorePhaseShift);
 }
 
 bool Player::CanAlwaysSee(WorldObject const* obj) const
@@ -23900,7 +23808,7 @@ void Player::SendInitialPacketsAfterAddToMap()
     if (HasAuraType(SPELL_AURA_HOVER))
         setCompoundState.StateChanges.emplace_back(SMSG_MOVE_SET_HOVERING, m_movementCounter++);
 
-    if (HasAuraType(SPELL_AURA_FLY) || HasAuraType(SPELL_AURA_MOD_INCREASE_MOUNTED_FLIGHT_SPEED) || m_unitData->FlightCapabilityID)
+    if (HasAuraType(SPELL_AURA_FLY) || HasAuraType(SPELL_AURA_MOD_INCREASE_MOUNTED_FLIGHT_SPEED))
         setCompoundState.StateChanges.emplace_back(SMSG_MOVE_SET_CAN_FLY, m_movementCounter++);
 
     if (HasAuraType(SPELL_AURA_MOD_ROOT_DISABLE_GRAVITY) || HasAuraType(SPELL_AURA_MOD_STUN_DISABLE_GRAVITY) || HasAuraType(SPELL_AURA_DISABLE_GRAVITY))
@@ -24276,32 +24184,27 @@ void Player::LearnSkillRewardedSpells(uint32 skillId, uint32 skillValue, Races r
 
 int32 Player::GetProfessionSlotFor(uint32 skillId) const
 {
-    std::array<uint32, 2> professions = {GetUInt32Value(PLAYER_PROFESSION_SKILL_LINE_1),
-                                         GetUInt32Value(PLAYER_PROFESSION_SKILL_LINE_1 + 1)};
-    // Find profession slot
-    auto professionSlot = std::find(professions.begin(), professions.end(), skillId);
-    if (professionSlot == professions.end())
-        return -1;
+    for (int32 slot = 0; slot < 2; ++slot)
+        if (GetUInt32Value(PLAYER_PROFESSION_SKILL_LINE_1 + slot) == skillId)
+            return slot;
 
-    return std::distance(professions.begin(), professionSlot);
+    return -1;
 }
 
 int32 Player::FindEmptyProfessionSlotFor(uint32 skillId) const
 {
-    int32 result = -1;
     SkillLineEntry const* skillEntry = sSkillLineStore.LookupEntry(skillId);
     if (!skillEntry)
-        return result;
+        return -1;
 
     if (skillEntry->ParentSkillLineID || skillEntry->CategoryID != SKILL_CATEGORY_PROFESSION)
-        return result;
+        return -1;
 
-    std::array<uint32, 2> professions = {GetUInt32Value(PLAYER_PROFESSION_SKILL_LINE_1),
-                                         GetUInt32Value(PLAYER_PROFESSION_SKILL_LINE_1 + 1)};
+    for (int32 slot = 0; slot < 2; ++slot)
+        if (!GetUInt32Value(PLAYER_PROFESSION_SKILL_LINE_1 + slot))
+            return slot;
 
-    // if there is no same profession, find any free slot
-    auto freeSlot = std::find(professions.begin(), professions.end(), 0);
-    return freeSlot != professions.end() ? std::distance(professions.begin(), freeSlot) : result;
+    return -1;
 }
 
 void Player::SendAurasForTarget(Unit* target) const
@@ -24500,7 +24403,7 @@ Battleground* Player::GetBattleground() const
     if (GetBattlegroundId() == 0)
         return nullptr;
 
-    return sBattlegroundMgr->GetBattleground(GetBattlegroundId(), m_bgData.bgTypeID);
+    return sBattlegroundMgr->GetBattleground(GetBattlegroundId(), m_bgData.queueId);
 }
 
 uint32 Player::GetBattlegroundQueueJoinTime(BattlegroundQueueTypeId bgQueueTypeId) const
@@ -24639,7 +24542,7 @@ bool Player::GetBGAccessByLevel(BattlegroundTypeId bgTypeId) const
     // get a template bg instead of running one
     BattlegroundTemplate const* bg = sBattlegroundMgr->GetBattlegroundTemplateByTypeId(bgTypeId);
     if (!bg)
-        return false;p
+        return false;
 
     // limit check leel to dbc compatible level range
     uint32 level = GetLevel();
@@ -24742,38 +24645,7 @@ void Player::UpdateVisibleObjectInteractions(bool allUnits, bool onlySpellClicks
 
             if (questObjectiveGameObjects)
             {
-                UF::ObjectData::Base objMask;
-                UF::GameObjectData::Base goMask;
-
-                SpawnMetadata const* data = sObjectMgr->GetSpawnMetadata(SPAWN_TYPE_GAMEOBJECT, gameObject->GetSpawnId());
-                if (data && data->spawnTrackingData && !data->spawnTrackingQuestObjectives.empty())
-                {
-                    objMask.MarkChanged(&UF::ObjectData::DynamicFlags);
-                    goMask.MarkChanged(&UF::GameObjectData::StateWorldEffectIDs);
-                    goMask.MarkChanged(&UF::GameObjectData::StateSpellVisualID);
-                    goMask.MarkChanged(&UF::GameObjectData::SpawnTrackingStateAnimID);
-                    goMask.MarkChanged(&UF::GameObjectData::SpawnTrackingStateAnimKitID);
-                    goMask.MarkChanged(&UF::GameObjectData::StateWorldEffectsQuestObjectiveID);
-                }
-                else if (m_questObjectiveStatus.contains({ QUEST_OBJECTIVE_GAMEOBJECT, int32(gameObject->GetEntry()) }) || gameObject->GetGOInfo()->GetConditionID1())
-                    objMask.MarkChanged(&UF::ObjectData::DynamicFlags);
-
-                switch (gameObject->GetGoType())
-                {
-                    case GAMEOBJECT_TYPE_QUESTGIVER:
-                    case GAMEOBJECT_TYPE_CHEST:
-                    case GAMEOBJECT_TYPE_GOOBER:
-                    case GAMEOBJECT_TYPE_GENERIC:
-                    case GAMEOBJECT_TYPE_GATHERING_NODE:
-                        if (sObjectMgr->IsGameObjectForQuests(gameObject->GetEntry()))
-                            objMask.MarkChanged(&UF::ObjectData::DynamicFlags);
-                        break;
-                    default:
-                        break;
-                }
-
-                if (objMask.GetChangesMask().IsAnySet() || goMask.GetChangesMask().IsAnySet())
-                    gameObject->BuildValuesUpdateForPlayerWithMask(&udata, objMask.GetChangesMask(), goMask.GetChangesMask(), this);
+                gameObject->BuildValuesUpdateBlockForPlayer(&udata, this);
             }
         }
         else if (visibleObjectGuid.IsCreatureOrVehicle() && (allUnits || onlySpellClicks))
@@ -24784,26 +24656,7 @@ void Player::UpdateVisibleObjectInteractions(bool allUnits, bool onlySpellClicks
 
             if (allUnits)
             {
-                UF::ObjectData::Base objMask;
-                UF::UnitData::Base unitMask;
-                if (creature->m_unitData->NpcFlags)
-                    unitMask.MarkChanged(&UF::UnitData::NpcFlags);
-                if (creature->m_unitData->NpcFlags2)
-                    unitMask.MarkChanged(&UF::UnitData::NpcFlags2);
-
-                SpawnMetadata const* data = sObjectMgr->GetSpawnMetadata(SPAWN_TYPE_CREATURE, creature->GetSpawnId());
-                if (data && data->spawnTrackingData && !data->spawnTrackingQuestObjectives.empty())
-                {
-                    objMask.MarkChanged(&UF::ObjectData::DynamicFlags);
-                    unitMask.MarkChanged(&UF::UnitData::StateWorldEffectIDs);
-                    unitMask.MarkChanged(&UF::UnitData::StateSpellVisualID);
-                    unitMask.MarkChanged(&UF::UnitData::StateAnimID);
-                    unitMask.MarkChanged(&UF::UnitData::StateAnimKitID);
-                    unitMask.MarkChanged(&UF::UnitData::StateWorldEffectsQuestObjectiveID);
-                }
-
-                if (objMask.GetChangesMask().IsAnySet() || unitMask.GetChangesMask().IsAnySet())
-                    creature->BuildValuesUpdateForPlayerWithMask(&udata, objMask.GetChangesMask(), unitMask.GetChangesMask(), this);
+                creature->BuildValuesUpdateBlockForPlayer(&udata, this);
 
                 if (creature->IsQuestGiver())
                     giverStatusMultiple.QuestGiver.emplace_back(visibleObjectGuid, GetQuestDialogStatus(creature));
@@ -24819,10 +24672,7 @@ void Player::UpdateVisibleObjectInteractions(bool allUnits, bool onlySpellClicks
                 {
                     if (sConditionMgr->HasConditionsForSpellClickEvent(creature->GetEntry(), clickPair.second.spellId))
                     {
-                        UF::ObjectData::Base objMask;
-                        UF::UnitData::Base unitMask;
-                        unitMask.MarkChanged(&UF::UnitData::NpcFlags, 0); // NpcFlags[0] has UNIT_NPC_FLAG_SPELLCLICK
-                        creature->BuildValuesUpdateForPlayerWithMask(&udata, objMask.GetChangesMask(), unitMask.GetChangesMask(), this);
+                        creature->BuildValuesUpdateBlockForPlayer(&udata, this);
                         break;
                     }
                 }
@@ -24868,7 +24718,7 @@ void Player::SendSummonRequestFrom(Unit* summoner)
     WorldPackets::Movement::SummonRequest summonRequest;
     summonRequest.SummonerGUID = summoner->GetGUID();
     if (Player const* playerSummoner = summoner->ToPlayer())
-        summonRequest.SummonerVirtualRealmAddress = playerSummoner->m_playerData->VirtualPlayerRealm;
+        summonRequest.SummonerVirtualRealmAddress = playerSummoner->GetUInt32Value(PLAYER_FIELD_VIRTUAL_PLAYER_REALM);
     else
         summonRequest.SummonerVirtualRealmAddress = GetVirtualRealmAddress();
 
@@ -26162,7 +26012,7 @@ void Player::_LoadSkills(PreparedQueryResult result)
 
         // enable parent skill line if missing
         SkillLineEntry const* skillEntry = sSkillLineStore.LookupEntry(skillId);
-        if (skillEntry->ParentSkillLineID && skillEntry->ParentTierIndex > 0 && GetSkillStep(skillEntry->ParentSkillLineID) < skillEntry->ParentTierIndex)
+        if (skillEntry->ParentSkillLineID && skillEntry->ParentTierIndex > 0 && int32(GetSkillStep(skillEntry->ParentSkillLineID)) < skillEntry->ParentTierIndex)
             if (SkillRaceClassInfoEntry const* rcEntry = sDB2Manager.GetSkillRaceClassInfo(skillEntry->ParentSkillLineID, GetRace(), GetClass()))
                 if (SkillTiersEntry const* tier = sObjectMgr->GetSkillTier(rcEntry->SkillTierID))
                     SetSkill(skillEntry->ParentSkillLineID, skillEntry->ParentTierIndex, std::max<uint16>(GetPureSkillValue(skillEntry->ParentSkillLineID), 1), tier->GetValueForTierIndex(skillEntry->ParentTierIndex - 1));
@@ -26659,7 +26509,7 @@ void Player::TogglePvpTalents(bool enable)
 
 bool Player::HasPvpTalent(uint32 talentID, uint8 activeTalentGroup) const
 {
-    return std::find(GetPvpTalentMap(activeTalentGroup).begin(), GetPvpTalentMap(activeTalentGroup).end(), talentID) != GetPvpTalentMap(activeTalentGroup).end();
+    return GetPvpTalentMap(activeTalentGroup)->find(talentID) != GetPvpTalentMap(activeTalentGroup)->end();
 }
 
 void Player::EnablePvpRules(bool dueToCombat /*= false*/)
@@ -27528,8 +27378,8 @@ void Player::DeleteRefundReference(ObjectGuid it)
 
 void Player::SendRefundInfo(Item* item)
 {
-    // This function call unsets ITEM_FIELD_FLAG_REFUNDABLE if played time is over 2 hours.
-    item->UpdatePlayedTime(this);
+    if (item->IsRefundable() && item->IsRefundExpired())
+        item->SetNotRefundable(this);
 
     if (!item->IsRefundable())
     {
@@ -27553,7 +27403,7 @@ void Player::SendRefundInfo(Item* item)
 
     WorldPackets::Item::SetItemPurchaseData setItemPurchaseData;
     setItemPurchaseData.ItemGUID = item->GetGUID();
-    setItemPurchaseData.PurchaseTime = GetTotalPlayedTime() - item->GetPlayedTime();
+    setItemPurchaseData.PurchaseTime = item->GetCreatePlayedTime();
     setItemPurchaseData.Contents.Money = item->GetPaidMoney();
 
     for (uint8 i = 0; i < MAX_ITEM_EXT_COST_ITEMS; ++i)                             // item cost data
@@ -28218,30 +28068,6 @@ void Player::SendSupercededSpell(uint32 oldSpell, uint32 newSpell) const
     supercededSpells.SpellID.push_back(newSpell);
     supercededSpells.Superceded.push_back(oldSpell);
     SendDirectMessage(supercededSpells.Write());
-}
-
-
-uint32 Player::CalculateTalentsTiers() const
-{
-    uint32 const* rowLevels;
-    switch (GetClass())
-    {
-        case CLASS_DEATH_KNIGHT:
-            rowLevels = DKTalentRowLevels;
-            break;
-        case CLASS_DEMON_HUNTER:
-            rowLevels = DHTalentRowLevels;
-            break;
-        default:
-            rowLevels = DefaultTalentRowLevels;
-            break;
-    }
-
-    for (uint32 i = MAX_TALENT_TIERS; i; --i)
-        if (GetLevel() >= rowLevels[i - 1])
-            return i;
-
-    return 0;
 }
 
 Difficulty Player::GetDifficultyID(MapEntry const* mapEntry) const

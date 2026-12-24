@@ -9334,11 +9334,6 @@ bool Unit::IsDisallowedMountForm(uint32 spellId, ShapeshiftForm form, uint32 dis
 ########                         ########
 #######################################*/
 
-void ApplyPercentModFloatVar(float& var, float val, bool apply)
-{
-    var *= (apply ? (100.0f + val) / 100.0f : 100.0f / (100.0f + val));
-}
-
 void Unit::HandleStatFlatModifier(UnitMods unitMod, UnitModifierFlatType modifierType, float amount, bool apply)
 {
     if (unitMod >= UNIT_MOD_END || modifierType >= MODIFIER_TYPE_FLAT_END)
@@ -10938,7 +10933,6 @@ bool Unit::InitTamedPet(Pet* pet, uint8 level, uint32 spell_id)
 
     petStable.SetCurrentActivePetIndex(std::distance(petStable.ActivePets.begin(), freeActiveSlotItr));
     pet->FillPetInfo(&freeActiveSlotItr->emplace());
-    player->AddPetToUpdateFields(**freeActiveSlotItr, PetSaveMode(*petStable.GetCurrentActivePetIndex()), PET_STABLE_ACTIVE);
     return true;
 }
 
@@ -11876,7 +11870,7 @@ bool Unit::CreateVehicleKit(uint32 id, uint32 creatureEntry, bool loading /*= fa
         return false;
 
     m_vehicleKit = Trinity::make_unique_trackable<Vehicle>(this, vehInfo, creatureEntry);
-    m_updateFlag |= UPDATEFLAG_VEHICLE;
+    m_updateFlag.Vehicle = true;
     m_unitTypeMask |= UNIT_MASK_VEHICLE;
 
     if (!loading)
@@ -11896,7 +11890,7 @@ void Unit::RemoveVehicleKit(bool onRemoveFromWorld /*= false*/)
     m_vehicleKit->Uninstall();
     m_vehicleKit = nullptr;
 
-    m_updateFlag &= ~UPDATEFLAG_VEHICLE;
+    m_updateFlag.Vehicle = false;
     m_unitTypeMask &= ~UNIT_MASK_VEHICLE;
     RemoveNpcFlag(UNIT_NPC_FLAG_SPELLCLICK | UNIT_NPC_FLAG_PLAYER_VEHICLE);
 }
@@ -12366,7 +12360,7 @@ uint32 Unit::GetModelForForm(ShapeshiftForm form, uint32 spellId) const
                 // Based on Hair color
                 if (GetRace() == RACE_NIGHTELF)
                 {
-                    uint8 hairColor = GetHairColorId();
+                    uint8 hairColor = player->GetHairColorId();
                     if (HasAura(210333)) // Glyph of the Feral Chameleon
                         hairColor = urand(0, 10);
 
@@ -12389,7 +12383,7 @@ uint32 Unit::GetModelForForm(ShapeshiftForm form, uint32 spellId) const
                 }
                 else if (GetRace() == RACE_TROLL)
                 {
-                    uint8 hairColor = GetHairColorId();
+                    uint8 hairColor = player->GetHairColorId();
                     if (HasAura(210333)) // Glyph of the Feral Chameleon
                         hairColor = urand(0, 12);
 
@@ -12415,7 +12409,7 @@ uint32 Unit::GetModelForForm(ShapeshiftForm form, uint32 spellId) const
                 else if (GetRace() == RACE_WORGEN)
                 {
                     // Based on Skin color
-                    uint8 skinColor = GetSkinId();
+                    uint8 skinColor = player->GetSkinId();
                     if (HasAura(210333)) // Glyph of the Feral Chameleon
                         skinColor = urand(0, 9);
 
@@ -12462,7 +12456,7 @@ uint32 Unit::GetModelForForm(ShapeshiftForm form, uint32 spellId) const
                 // Based on Skin color
                 else if (GetRace() == RACE_TAUREN)
                 {
-                    uint8 skinColor = GetSkinId();
+                    uint8 skinColor = player->GetSkinId();
                     if (HasAura(210333)) // Glyph of the Feral Chameleon
                         skinColor = urand(0, 20);
 
@@ -12526,7 +12520,7 @@ uint32 Unit::GetModelForForm(ShapeshiftForm form, uint32 spellId) const
                 // Based on Hair color
                 if (GetRace() == RACE_NIGHTELF)
                 {
-                    uint8 hairColor = GetHairColorId();
+                    uint8 hairColor = player->GetHairColorId();
                     if (HasAura(107059)) // Glyph of the Ursol Chameleon
                         hairColor = urand(0, 8);
 
@@ -12548,7 +12542,7 @@ uint32 Unit::GetModelForForm(ShapeshiftForm form, uint32 spellId) const
                 }
                 else if (GetRace() == RACE_TROLL)
                 {
-                    uint8 hairColor = GetHairColorId();
+                    uint8 hairColor = player->GetHairColorId();
                     if (HasAura(107059)) // Glyph of the Ursol Chameleon
                         hairColor = urand(0, 14);
 
@@ -12575,7 +12569,7 @@ uint32 Unit::GetModelForForm(ShapeshiftForm form, uint32 spellId) const
                 else if (GetRace() == RACE_WORGEN)
                 {
                     // Based on Skin color
-                    uint8 skinColor = GetSkinId();
+                    uint8 skinColor = player->GetSkinId();
                     if (HasAura(107059)) // Glyph of the Ursol Chameleon
                         skinColor = urand(0, 8);
 
@@ -12622,7 +12616,7 @@ uint32 Unit::GetModelForForm(ShapeshiftForm form, uint32 spellId) const
                 // Based on Skin color
                 else if (GetRace() == RACE_TAUREN)
                 {
-                    uint8 skinColor = GetSkinId();
+                    uint8 skinColor = player->GetSkinId();
                     if (HasAura(107059)) // Glyph of the Ursol Chameleon
                         skinColor = urand(0, 20);
 
@@ -14063,7 +14057,7 @@ void Unit::SetPlayHoverAnim(bool enable, bool sendUpdate /*= true*/)
     if (IsPlayingHoverAnim() == enable)
         return;
 
-    m_updateFlag |= UPDATEFLAG_PLAY_HOVER_ANIM;
+    m_updateFlag.PlayHoverAnim = enable;
 
     if (!sendUpdate)
         return;
@@ -14099,7 +14093,7 @@ bool Unit::IsSplineEnabled() const
     return movespline->Initialized() && !movespline->Finalized();
 }
 
-void Unit::BuildValuesUpdate(uint8 updateType, ByteBuffer* data, Player* target) const
+void Unit::BuildValuesUpdate(uint8 updateType, ByteBuffer& data, Player const* target) const
 {
     if (!target)
         return;
@@ -14119,7 +14113,7 @@ void Unit::BuildValuesUpdate(uint8 updateType, ByteBuffer* data, Player* target)
     if (GetOwnerGUID() == target->GetGUID())
         visibleFlag |= UF_FLAG_OWNER;
 
-    if (HasFlag(OBJECT_DYNAMIC_FLAGS, UNIT_DYNFLAG_SPECIALINFO))
+    if (HasDynamicFlag(UNIT_DYNFLAG_SPECIALINFO))
         if (HasAuraTypeWithCaster(SPELL_AURA_EMPATHY, target->GetGUID()))
             visibleFlag |= UF_FLAG_SPECIAL_INFO;
 
@@ -14128,18 +14122,18 @@ void Unit::BuildValuesUpdate(uint8 updateType, ByteBuffer* data, Player* target)
 
     Creature const* creature = ToCreature();
 
-    *data << uint8(blockCount);
-    std::size_t maskPos = data->wpos();
-    data->resize(data->size() + blockCount * sizeof(UpdateMask::BlockType));
+    data << uint8(blockCount);
+    std::size_t maskPos = data.wpos();
+    data.resize(data.size() + blockCount * sizeof(UpdateMask::BlockType));
 
-    for (uint16 index = 0; index < valCount; ++index)
+    for (uint32 index = 0; index < valCount; ++index)
     {
         if (_fieldNotifyFlags & flags[index] ||
             ((flags[index] & visibleFlag) & UF_FLAG_SPECIAL_INFO) ||
             ((updateType == UPDATETYPE_VALUES ? _changesMask[index] : m_uint32Values[index]) && (flags[index] & visibleFlag)) ||
             (index == UNIT_FIELD_AURA_STATE && HasFlag(UNIT_FIELD_AURA_STATE, PER_CASTER_AURA_STATE_MASK)))
         {
-            UpdateMask::SetUpdateBit(data->contents() + maskPos, index);
+            UpdateMask::SetUpdateBit(data.data() + maskPos, index);
 
             if (index == UNIT_FIELD_NPC_FLAGS)
             {
@@ -14149,12 +14143,12 @@ void Unit::BuildValuesUpdate(uint8 updateType, ByteBuffer* data, Player* target)
                     if (!target->CanSeeSpellClickOn(creature))
                         appendValue &= ~UNIT_NPC_FLAG_SPELLCLICK;
 
-                *data << uint32(appendValue);
+                data << uint32(appendValue);
             }
             else if (index == UNIT_FIELD_AURA_STATE)
             {
                 // Check per caster aura states to not enable using a spell in client if specified aura is not by target
-                *data << BuildAuraStateUpdateForTarget(target);
+                data << BuildAuraStateUpdateForTarget(target);
             }
             // FIXME: Some values at server stored in float format but must be sent to client in uint32 format
             // there are some float values which may be negative or can't get negative due to other checks
@@ -14163,7 +14157,7 @@ void Unit::BuildValuesUpdate(uint8 updateType, ByteBuffer* data, Player* target)
                 (index >= UNIT_FIELD_RESISTANCE_BUFF_MODS_NEGATIVE  && index < (uint16(UNIT_FIELD_RESISTANCE_BUFF_MODS_NEGATIVE) + MAX_SPELL_SCHOOL)) ||
                 (index >= UNIT_FIELD_STAT_POS_BUFF && index < UNIT_FIELD_STAT_POS_BUFF + MAX_STATS))
             {
-                *data << uint32(m_floatValues[index]);
+                data << uint32(m_floatValues[index]);
             }
             // Gamemasters should be always able to select units - remove not selectable flag
             else if (index == UNIT_FIELD_FLAGS)
@@ -14172,7 +14166,7 @@ void Unit::BuildValuesUpdate(uint8 updateType, ByteBuffer* data, Player* target)
                 if (target->IsGameMaster())
                     appendValue &= ~UNIT_FLAG_UNINTERACTIBLE;
 
-                *data << uint32(appendValue);
+                data << uint32(appendValue);
             }
             // use modelid_a if not gm, _h if gm for CREATURE_FLAG_EXTRA_TRIGGER creatures
             else if (index == UNIT_FIELD_DISPLAY_ID)
@@ -14197,7 +14191,7 @@ void Unit::BuildValuesUpdate(uint8 updateType, ByteBuffer* data, Player* target)
                             displayId = cinfo->GetFirstVisibleModel()->CreatureDisplayID;
                 }
 
-                *data << uint32(displayId);
+                data << uint32(displayId);
             }
             // hide lootable animation for unallowed players
             else if (index == OBJECT_DYNAMIC_FLAGS)
@@ -14218,7 +14212,7 @@ void Unit::BuildValuesUpdate(uint8 updateType, ByteBuffer* data, Player* target)
                     if (!HasAuraTypeWithCaster(SPELL_AURA_MOD_STALKED, target->GetGUID()))
                         dynamicFlags &= ~UNIT_DYNFLAG_TRACK_UNIT;
 
-                *data << dynamicFlags;
+                data << dynamicFlags;
             }
             // FG: pretend that OTHER players in own group are friendly ("blue")
             else if (index == UNIT_FIELD_SHAPESHIFT_FORM || index == UNIT_FIELD_FACTION_TEMPLATE)
@@ -14231,21 +14225,21 @@ void Unit::BuildValuesUpdate(uint8 updateType, ByteBuffer* data, Player* target)
                     {
                         if (index == UNIT_FIELD_SHAPESHIFT_FORM)
                             // Allow targetting opposite faction in party when enabled in config
-                            *data << (m_uint32Values[UNIT_FIELD_SHAPESHIFT_FORM] & ((UNIT_BYTE2_FLAG_SANCTUARY /*| UNIT_BYTE2_FLAG_AURAS | UNIT_BYTE2_FLAG_UNK5*/) << 8)); // this flag is at uint8 offset 1 !!
+                            data << (m_uint32Values[UNIT_FIELD_SHAPESHIFT_FORM] & ((UNIT_BYTE2_FLAG_SANCTUARY /*| UNIT_BYTE2_FLAG_AURAS | UNIT_BYTE2_FLAG_UNK5*/) << 8)); // this flag is at uint8 offset 1 !!
                         else
                             // pretend that all other HOSTILE players have own faction, to allow follow, heal, rezz (trade wont work)
-                            *data << uint32(target->GetFaction());
+                            data << uint32(target->GetFaction());
                     }
                     else
-                        *data << m_uint32Values[index];
+                        data << m_uint32Values[index];
                 }
                 else
-                    *data << m_uint32Values[index];
+                    data << m_uint32Values[index];
             }
             else
             {
                 // send in current format (float as float, uint32 as uint32)
-                *data << m_uint32Values[index];
+                data << m_uint32Values[index];
             }
         }
     }

@@ -75,7 +75,7 @@ struct BonusData
     int32 RequiredLevel;
     int32 ItemStatType[MAX_ITEM_PROTO_STATS];
     int32 ItemStatValue[MAX_ITEM_PROTO_STATS];
-    int32 ItemStatAllocation[MAX_ITEM_PROTO_STATS];
+    int32 StatPercentEditor[MAX_ITEM_PROTO_STATS];
     float ItemStatSocketCostMultiplier[MAX_ITEM_PROTO_STATS];
     uint32 SocketColor[MAX_ITEM_PROTO_SOCKETS];
     ItemBondingType Bonding;
@@ -93,11 +93,7 @@ struct BonusData
     int32 RequiredLevelCurve;
     uint16 PvpItemLevel;
     int16 PvpItemLevelBonus;
-    uint32 ItemLevelOffsetCurveId;
-    uint32 ItemLevelOffsetItemLevel;
     int32 ItemLevelOffset;
-    uint32 ItemSquishEraID;
-    int32 ScalingConfigCraftingQualityItemLevelBonus;
     int32 ScalingConfigItemLevelBonus;
     std::array<ItemEffectEntry const*, 13> Effects;
     std::size_t EffectCount;
@@ -108,7 +104,6 @@ struct BonusData
     bool CanRecraft;
     bool HasFixedLevel;
     bool CannotTradeBindOnPickup;
-    bool IgnoreSquish;
     bool RestrictScalingToContentTuning;
     bool ScalingConfigUsesPlayerLevel;
 
@@ -135,7 +130,6 @@ private:
         bool HasItemLimitCategory;
     } _state;
 };
-
 
 struct ArtifactPowerData
 {
@@ -247,7 +241,7 @@ class TC_GAME_API Item : public Object
 
         void AddBonuses(uint32 bonusListID);
         std::vector<uint32> const& GetBonusListIDs() const { return GetDynamicValues(ITEM_DYNAMIC_FIELD_BONUS_LIST_IDS); }
-        void SetBonuses(std::vector<int32> bonusListIDs);
+        void SetBonuses(std::vector<uint32> const& bonusListIDs);
         void ClearBonuses();
 
         static void DeleteFromDB(CharacterDatabaseTransaction trans, ObjectGuid::LowType itemGuid);
@@ -329,6 +323,7 @@ class TC_GAME_API Item : public Object
         void SendTimeUpdate(Player* owner);
         void UpdateDuration(Player* owner, uint32 diff);
         void SetCreatePlayedTime(uint32 createPlayedTime) { SetUInt32Value(ITEM_FIELD_CREATE_PLAYED_TIME, createPlayedTime); }
+        uint32 GetCreatePlayedTime() { return GetUInt32Value(ITEM_FIELD_CREATE_PLAYED_TIME); }
         // spell charges (signed but stored as unsigned)
         int32 GetSpellCharges(uint8 index/*0..5*/ = 0) const { return GetInt32Value(ITEM_FIELD_SPELL_CHARGES + index); }
         void SetSpellCharges(uint8 index/*0..5*/, int32 value) { SetInt32Value(ITEM_FIELD_SPELL_CHARGES + index, value); }
@@ -356,10 +351,10 @@ class TC_GAME_API Item : public Object
         uint32 GetQuality() const { return _bonusData.Quality; }
         uint32 GetItemLevel(Player const* owner) const;
         static uint32 GetItemLevel(ItemTemplate const* itemTemplate, BonusData const& bonusData, uint32 level, uint32 fixedLevel,
-            uint32 minItemLevel, uint32 minItemLevelCutoff, uint32 maxItemLevel, bool pvpBonus, uint32 azeriteLevel);
+            uint32 minItemLevel, uint32 minItemLevelCutoff, uint32 maxItemLevel, bool pvpBonus, uint32 upgradeId);
         int32 GetRequiredLevel() const;
         int32 GetItemStatType(uint32 index) const { ASSERT(index < MAX_ITEM_PROTO_STATS); return _bonusData.ItemStatType[index]; }
-        int32 GetItemStatValue(uint32 index, Player const* owner) const;
+        float GetItemStatValue(uint32 index, Player const* owner) const;
         SocketColor GetSocketColor(uint32 index) const { ASSERT(index < MAX_ITEM_PROTO_SOCKETS); return SocketColor(_bonusData.SocketColor[index]); }
         uint32 GetAppearanceModId() const { return GetUInt32Value(ITEM_FIELD_APPEARANCE_MOD_ID); }
         void SetAppearanceModId(uint32 appearanceModId) { SetUInt32Value(ITEM_FIELD_APPEARANCE_MOD_ID, appearanceModId); }
@@ -370,8 +365,9 @@ class TC_GAME_API Item : public Object
         float GetRepairCostMultiplier() const { return _bonusData.RepairCostMultiplier; }
         uint32 GetScalingStatDistribution() const { return _bonusData.ScalingStatDistribution; }
         uint32 GetSandboxScalingId() const { return _bonusData.SandboxScalingId; }
-        ItemDisenchantLootEntry const* GetDisenchantLoot(Player const* owner) const;
-        static ItemDisenchantLootEntry const* GetDisenchantLoot(ItemTemplate const* itemTemplate, uint32 quality, uint32 itemLevel);
+        Optional<uint32> GetDisenchantLootId() const;
+        Optional<uint16> GetDisenchantSkillRequired() const;
+        static ItemDisenchantLootEntry const* GetBaseDisenchantLoot(ItemTemplate const* itemTemplate, uint32 quality, uint32 itemLevel);
         void SetFixedLevel(uint8 level);
         std::span<ItemEffectEntry const* const> GetEffects() const { return { _bonusData.Effects.data(), _bonusData.EffectCount }; }
         uint32 GetItemLimitCategory() const { return _bonusData.LimitCategory; }
@@ -412,6 +408,7 @@ class TC_GAME_API Item : public Object
 
         uint32 GetVisibleEntry(Player const* owner) const;
         uint16 GetVisibleAppearanceModId(Player const* owner) const;
+        uint32 GetVisibleModifiedAppearanceId(Player const* owner) const;
         uint32 GetVisibleEnchantmentId(Player const* owner) const;
         uint16 GetVisibleItemVisual(Player const* owner) const;
 

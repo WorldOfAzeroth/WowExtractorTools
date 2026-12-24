@@ -643,7 +643,7 @@ class TC_GAME_API Spell
 
             struct
             {
-                uint32 Data[3];
+                uint32 Data[2];
             } Raw;
         } m_misc;
         std::any m_customArg;

@@ -383,8 +383,6 @@ class TC_GAME_API Object
         virtual std::string GetDebugInfo() const;
         virtual Loot* GetLootForPlayer([[maybe_unused]] Player const* player) const { return nullptr; }
 
-        virtual SpawnTrackingStateData const* GetSpawnTrackingStateDataForPlayer([[maybe_unused]] Player const* player) const { return nullptr; }
-
     protected:
         Object();
 

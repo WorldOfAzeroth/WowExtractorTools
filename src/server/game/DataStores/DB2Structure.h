@@ -395,6 +395,21 @@ struct BroadcastTextEntry
     uint32 SoundEntriesID[2];
 };
 
+struct Cfg_CategoriesEntry
+{
+    uint32 ID;
+    LocalizedString Name;
+    uint16 LocaleMask;
+    uint8 CreateCharsetMask;
+    uint8 ExistingCharsetMask;
+    uint8 Flags;
+    int8 Order;
+
+    EnumFlag<CfgCategoriesCharsets> GetCreateCharsetMask() const { return static_cast<CfgCategoriesCharsets>(CreateCharsetMask); }
+    EnumFlag<CfgCategoriesCharsets> GetExistingCharsetMask() const { return static_cast<CfgCategoriesCharsets>(ExistingCharsetMask); }
+    EnumFlag<CfgCategoriesFlags> GetFlags() const { return static_cast<CfgCategoriesFlags>(Flags); }
+};
+
 struct Cfg_RegionsEntry
 {
     uint32 ID;
@@ -1514,7 +1529,7 @@ struct ItemBagFamilyEntry
 struct ItemBonusEntry
 {
     uint32 ID;
-    int32 Value[3];
+    std::array<int32, 3> Value;
     uint16 ParentItemBonusListID;
     uint8 Type;
     uint8 OrderIndex;
@@ -1551,6 +1566,18 @@ struct ItemClassEntry
     float PriceModifier;
     int8 ClassID;
     uint8 Flags;
+};
+
+
+struct ItemContextPickerEntryEntry
+{
+    uint32 ID;
+    uint8 ItemCreationContext;
+    uint8 OrderIndex;
+    int32 PVal;
+    int32 Flags;
+    uint32 PlayerConditionID;
+    uint32 ItemContextPickerID;
 };
 
 struct ItemCurrencyCostEntry
@@ -1713,7 +1740,7 @@ struct ItemRandomSuffixEntry
 
 struct ItemSearchNameEntry
 {
-    Trinity::RaceMask<int64> AllowableRace;
+    Trinity::RaceMask<int32, 2> AllowableRace;
     LocalizedString Display;
     uint32 ID;
     int32 Flags[3];
@@ -1753,7 +1780,7 @@ struct ItemSetSpellEntry
 struct ItemSparseEntry
 {
     uint32 ID;
-    Trinity::RaceMask<int64> AllowableRace;
+    Trinity::RaceMask<int32, 2> AllowableRace;
     LocalizedString Display;
     LocalizedString Display1;
     LocalizedString Display2;
@@ -1780,7 +1807,7 @@ struct ItemSparseEntry
     uint16 RequiredSkill;
     uint16 RequiredSkillRank;
     uint16 MinFactionID;
-    int16 ItemStatValue[MAX_ITEM_PROTO_STATS];
+    int16 StatModifierBonusAmount[MAX_ITEM_PROTO_STATS];
     uint16 ScalingStatDistributionID;
     uint16 ItemDelay;
     uint16 PageID;
@@ -2136,6 +2163,15 @@ struct MapDifficultyEntry
         return 0;
     }
     EnumFlag<MapDifficultyFlags> GetFlags() const { return static_cast<MapDifficultyFlags>(Flags); }
+};
+
+struct MapDifficultyXConditionEntry
+{
+    uint32 ID;
+    LocalizedString FailureDescription;
+    uint32 PlayerConditionID;
+    int32 OrderIndex;
+    uint32 MapDifficultyID;
 };
 
 struct ModifierTreeEntry

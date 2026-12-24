@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2008-2018 TrinityCore <https://www.trinitycore.org/>
+ * This file is part of the TrinityCore Project. See AUTHORS file for Copyright information
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License as published by the
@@ -15,17 +15,17 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef ItemPacketsCommon_h__
-#define ItemPacketsCommon_h__
+#ifndef TRINITYCORE_ITEM_PACKETS_COMMON_H
+#define TRINITYCORE_ITEM_PACKETS_COMMON_H
 
 #include "ItemDefines.h"
-#include "Loot.h"
 #include "PacketUtilities.h"
 #include "Optional.h"
 #include <vector>
 
 class ByteBuffer;
 class Item;
+struct LootItem;
 struct ItemDynamicFieldGems;
 struct VoidStorageItem;
 enum class ItemContext : uint8;
@@ -103,4 +103,4 @@ ByteBuffer& operator>>(ByteBuffer& data, WorldPackets::Item::ItemGemData& itemGe
 
 ByteBuffer& operator>>(ByteBuffer& data, WorldPackets::Item::InvUpdate& invUpdate);
 
-#endif // ItemPacketsCommon_h__
+#endif // TRINITYCORE_ITEM_PACKETS_COMMON_H
